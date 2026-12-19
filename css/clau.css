@@ -79,22 +79,23 @@ body{
     background-color: var(--negro-claro);
     color: var(--blanco);
     font-family: var(--main-font);
-    padding: 3rem 2rem 2rem 2rem;
+    padding: 3rem 1.5rem 2rem;
     box-sizing: border-box;
     width: 100%;
+    max-width: none;
     margin-top: 2rem;
     overflow: hidden;
 }
 .footer-wrapped{
-    max-width: 90rem;
+    width: 100%;
     margin: 0 auto;
-    box-sizing: border-box;
+    max-width: 90rem;
 }
 .footer-logo-container{
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 2rem;
     width: 100%;
-    padding-bottom: 2.5rem;
+    padding-bottom: 2rem;
     border-bottom: 1px solid var(--blanco);
 }
 .footer-logo{
@@ -107,17 +108,18 @@ body{
     margin: 0;
 }
 .footer-content{
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr;
     gap: 2.5rem;
-    padding-bottom: 2.5rem;
+    padding: 2.5rem 0;
     border-bottom: 1px solid var(--blanco);
 }
 .footer-newsletter{
    display: flex;
    flex-direction: column;
    width: 100%;
-   max-width: 34rem;
+   max-width: 100%;
+   min-width: 0;
 }
 .newsletter-intro{
     font-size: 0.95rem;
@@ -127,6 +129,8 @@ body{
 }
 .newsletter-form{
     margin-top: 0.5rem;
+    max-width: 100%;
+   min-width: 0;
 }
 .newsletter-group-input{
     display: flex;
@@ -134,15 +138,16 @@ body{
     border: 1px solid var(--blanco);
     border-radius: 0.25rem;
     overflow: hidden;
-    max-width: 34rem;
+    max-width: 100%;
     width: 100%;
+    min-width:0;
 }
 .newsletter-group-input input{
     flex: 1;
     background: transparent;
     border: none;
-    padding: 1rem 1.2rem;
-    font-size: 0.95rem;
+    padding: 0.9rem 0.85rem;
+    font-size: 0.9rem;
     font-family: var(--main-font);
     color: var(--blanco);
     outline: none;
@@ -155,14 +160,16 @@ body{
     background-color: var(--mercurio);
     border: none;
     border-left: 1px solid var(--blanco);
-    padding: 0 1.6rem;
-    font-size: 0.9rem;
+    padding: 0 0.9rem;
+    font-size: 0.8rem;
     font-family: var(--title-font);
     color: var(--blanco);
     cursor: pointer;
     white-space: nowrap;
+   flex-shrink: 0;
     transition: var(--background-color-transition), var(--color-transition), var(--transform-transition);
 }
+
 .newsletter-btn:hover{
     background-color: var(--blanco);
     color: var(--tierra);
@@ -208,7 +215,7 @@ body{
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-    align-items: center;
+    justify-content: center;
     gap: 1.25rem;
     width: 100%;
 }
@@ -216,6 +223,7 @@ body{
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     width:2.5rem;
     height: 2.5rem;
     border-radius: 50%;
@@ -230,11 +238,11 @@ body{
     transform: translateY(-2px);
 }
 .footer-bottom{
-    padding-top: 2rem;
-    border-top: 1px solid var(--blanco);
     text-align: center;
+    padding-top: 2.5rem;
     font-size: 0.85rem;
     color: var(--blanco);
+    padding: 2.25rem 0 1rem;
     font-family: var(--title-font);
 }
 .footer-bottom p{
@@ -243,13 +251,62 @@ body{
 
 /* Tablet */
 
-@media (min-with:768px) {
+@media (min-width:768px) {
     #footer{
         padding: 3rem 2.5rem 2.25rem;
-        margin-top: 4rem;
+        width: calc(100% - 4rem);
+        max-width: 90rem;
+        margin: 4rem auto;
     }
-    .footer-logo-container{
-        margin-bottom: 3.5rem;
+    .footer-logo{
+        font-size: 4.5rem;
     }
-    
+    .footer-content{
+        grid-template-columns:1fr 1fr ;
+        align-items: center;
+        gap: 3rem;
+        padding: 3rem 0;
+    }
+    .footer-social-media{
+        justify-content: center;
+        width: 100%;
+    }
+
+}
+
+/* Ordenador  */
+
+@media (min-width:1024px) {
+    .footer-logo{
+        font-size:6.3rem;
+    }
+    .footer-newsletter{
+        max-width: 38rem;
+    }
+    .newsletter-intro{
+        font-size: 1.15rem;
+    }
+    .newsletter-group-input input{
+        font-size: 1.1rem;
+        padding: 1.15rem 1.4rem;
+    }
+    .newsletter-btn{
+        padding: 0 2rem;
+        font-size: 1.05rem;
+    }
+    .newsletter-privacy{
+        font-size: 1rem;
+    }
+    .footer-social-media{
+        gap: 1.75rem;
+    }
+    .social-media-link{
+        width: 3.35rem;
+        height: 3.35rem;
+        font-size: 1.45rem;
+    }
+    .footer-bottom{
+        padding-top: 2rem;
+        font-size: 1.05rem;
+    }
 }
