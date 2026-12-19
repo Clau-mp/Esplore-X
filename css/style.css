@@ -50,11 +50,13 @@
     --urano:#67e8f9;
     --neptuno:#4f46e5;
 
-   --background-color-transition:background-color 0.2s ease;
+    
+    --background-color-transition:background-color 0.2s ease;
     --color-transition:color 0.2s ease;
-    --transform-transition: 0.12s ease;
+    --transform-transition:transform 0.12s ease;
     --btn-scale-transition:scale(1.04);
     --btn-opacity-transition:opacity 0.2s ease;
+
 
 
 }
