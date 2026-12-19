@@ -1,0 +1,42 @@
+@font-face {
+    font-family: "Rostex";
+    src: url(../media/fonts/Rostex-Regular.ttf);
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family:"Rostex Oblique" ;
+    src: url(../media/fonts/Rostex-Oblique.ttf);
+    font-weight: 400;
+    font-style: oblique;
+    font-display: swap;
+}
+@font-face {
+    font-family:"Rostex Outline" ;
+    src: url(../media/fonts/Rostex-Outline.ttf);
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Rostex Outline Oblique";
+    src: url(../media/fonts/Rostex-ObliqueOutline.ttf);
+    font-weight: 400;
+    font-style: oblique;
+    font-display: swap;
+}
+@font-face {
+    font-family:"Quantix" ;
+    src: url(../media/fonts/Quantix-Regular.ttf);
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family:"Quantix ExtraBold" ;
+    src: url(../media/fonts/Quantix-ExtraBold.ttf);
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
