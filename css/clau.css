@@ -39,6 +39,7 @@
     --main-font-extraBold:'Quantix ExtraBold';
 
     --negro: #131313;
+    --negro-claro:#242323;
     --blanco: #FFFFFF;
     --mercurio: #9da3ad;
     --venus: #f2c57c; 
@@ -49,6 +50,11 @@
     --urano:#67e8f9;
     --neptuno:#4f46e5;
 
+    --background-color-transition:background-color 0.2s ease;
+    --color-transition:color 0.2s ease;
+    --transform-transition:transform 0.12s ease;
+    --btn-scale-transition:scale(1.04);
+    --btn-opacity-transition:opacity 0.2s ease;
 
 
 }
@@ -67,3 +73,183 @@ body{
 }
 
 
+/* FOOTER */
+
+#footer{
+    background-color: var(--negro-claro);
+    color: var(--blanco);
+    font-family: var(--main-font);
+    padding: 3rem 2rem 2rem 2rem;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 2rem;
+    overflow: hidden;
+}
+.footer-wrapped{
+    max-width: 90rem;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+.footer-logo-container{
+    text-align: center;
+    margin-bottom: 3rem;
+    width: 100%;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--blanco);
+}
+.footer-logo{
+    font-family: var(--title-font);
+    font-size: 2rem;
+    font-weight: normal;
+    line-height: 1;
+    color: var(--blanco);
+    text-transform: uppercase;
+    margin: 0;
+}
+.footer-content{
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--blanco);
+}
+.footer-newsletter{
+   display: flex;
+   flex-direction: column;
+   width: 100%;
+   max-width: 34rem;
+}
+.newsletter-intro{
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--blanco);
+    margin-bottom: 1.25rem;
+}
+.newsletter-form{
+    margin-top: 0.5rem;
+}
+.newsletter-group-input{
+    display: flex;
+    background-color: var(--mercurio);
+    border: 1px solid var(--blanco);
+    border-radius: 0.25rem;
+    overflow: hidden;
+    max-width: 34rem;
+    width: 100%;
+}
+.newsletter-group-input input{
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 1rem 1.2rem;
+    font-size: 0.95rem;
+    font-family: var(--main-font);
+    color: var(--blanco);
+    outline: none;
+    min-width: 0;
+}
+.newsletter-group-input input::placeholder{
+    color: var(--blanco);
+}
+.newsletter-btn{
+    background-color: var(--mercurio);
+    border: none;
+    border-left: 1px solid var(--blanco);
+    padding: 0 1.6rem;
+    font-size: 0.9rem;
+    font-family: var(--title-font);
+    color: var(--blanco);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--background-color-transition), var(--color-transition), var(--transform-transition);
+}
+.newsletter-btn:hover{
+    background-color: var(--blanco);
+    color: var(--tierra);
+}
+.newsletter-btn:active{
+    transform: var(--btn-scale-transition);
+}
+#newsletter-error{
+    display: none;
+    color: var(--blanco);
+    font-size: 0.82rem;
+    margin-top: 0.6rem;
+}
+#newsletter-error.visible{
+    display: block;
+}
+.newsletter-privacy{
+    font-size: 0.85rem;
+    color: var(--blanco);
+    margin-top: 1.1rem;
+}
+.newsletter-privacy a{
+    position: relative;
+    color: var(--blanco);
+    text-decoration: none;
+    display: inline-block;
+}
+.newsletter-privacy a::after{
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--blanco);
+    transition:  width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.newsletter-privacy a:hover::after{
+    width: 100%;
+}
+.footer-social-media{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+}
+.social-media-link{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width:2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: var(--blanco);
+    color: var(--negro-claro);
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: var(--btn-opacity-transition), var(--transform-transition);
+}
+.social-media-link:hover{
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+.footer-bottom{
+    padding-top: 2rem;
+    border-top: 1px solid var(--blanco);
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--blanco);
+    font-family: var(--title-font);
+}
+.footer-bottom p{
+    margin: 0;
+}
+
+/* Tablet */
+
+@media (min-with:768px) {
+    #footer{
+        padding: 3rem 2.5rem 2.25rem;
+        margin-top: 4rem;
+    }
+    .footer-logo-container{
+        margin-bottom: 3.5rem;
+    }
+    
+}

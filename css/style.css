@@ -39,6 +39,7 @@
     --main-font-extraBold:'Quantix ExtraBold';
 
     --negro: #131313;
+    --negro-claro:#242323;
     --blanco: #FFFFFF;
     --mercurio: #9da3ad;
     --venus: #f2c57c; 
@@ -49,6 +50,11 @@
     --urano:#67e8f9;
     --neptuno:#4f46e5;
 
+   --background-color-transition:background-color 0.2s ease;
+    --color-transition:color 0.2s ease;
+    --transform-transition: 0.12s ease;
+    --btn-scale-transition:scale(1.04);
+    --btn-opacity-transition:opacity 0.2s ease;
 
 
 }
