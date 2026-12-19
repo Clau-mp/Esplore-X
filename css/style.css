@@ -38,5 +38,30 @@
     --main-font:'Quantix';
     --main-font-extraBold:'Quantix ExtraBold';
 
+    --negro: #131313;
+    --blanco: #FFFFFF;
+    --mercurio: #9da3ad;
+    --venus: #f2c57c; 
+    --tierra:#3b82f6;
+    --marte: #e05a47;
+    --jupiter: #d99b66;
+    --saturno: #e6cf9c;
+    --urano:#67e8f9;
+    --neptuno:#4f46e5;
 
+
+
+}
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+body{
+    background-color: var(--negro);
 }
