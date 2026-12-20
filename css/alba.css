@@ -166,7 +166,7 @@
     text-align: left;
     cursor: pointer;
     transition: 0.35s;
-    margin-top: 23px;
+    /* margin-top: 23px; */
 
 }
 
@@ -187,6 +187,10 @@
 /* RESPUESTA TEST */
 
 #answer-question-trivial {
+    display: none;
+}
+
+#answer-question-trivial.visible {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -202,7 +206,6 @@
     font-family: var(--main-font-extraBold);
     font-weight: 700;
     font-size: 18px;
-    /* text-transform: uppercase; */
     color: var(--marte);
 }
 
