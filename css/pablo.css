@@ -1,215 +1,96 @@
-/* NAVBAR */
+@font-face {
+    font-family:'Rostex';
+    src: url(../media/fonts/Rostex-Regular.ttf);
+    font-display: swap;
+}
+@font-face {
+    font-family:'Rostex Oblique' ;
+    src: url(../media/fonts/Rostex-Oblique.ttf);
+    font-display: swap;
+}
+@font-face {
+    font-family:'Rostex Outline';
+    src: url(../media/fonts/Rostex-Outline.ttf);
+    font-display: swap;
+}
+@font-face {
+    font-family:'Rostex Outline Oblique';
+    src: url(../media/fonts/Rostex-ObliqueOutline.ttf);
+    font-display: swap;
+}
+@font-face {
+    font-family:'Quantix' ;
+    src: url(../media/fonts/Quantix-Regular.ttf);
+    font-display: swap;
+}
+@font-face {
+    font-family:'Quantix ExtraBold' ;
+    src: url(../media/fonts/Quantix-ExtraBold.ttf);
+    font-display: swap;
+}
 
-.navbar {
-    width: 100%;
-    height: 6rem;
-    padding: 0 5%;
+:root{
+
+    --title-font:'Rostex', sans-serif;
+    --title-font-outline: 'Rostex Outline', sans-serif;
+    --title-font-oblique:'Rostex Oblique', sans-serif;
+    --title-font-outline-oblique:'Rostex Outline Oblique', sans-serif;
+    --main-font:'Quantix';
+    --main-font-extraBold:'Quantix ExtraBold';
+
+    --negro: #131313;
+    --negro-claro:#242323;
+    --blanco: #FFFFFF;
+    --mercurio: #9da3ad;
+    --venus: #f2c57c; 
+    --tierra:#3b82f6;
+    --marte: #e05a47;
+    --jupiter: #d99b66;
+    --saturno: #e6cf9c;
+    --urano:#67e8f9;
+    --neptuno:#4f46e5;
+
+    --background-color-transition:background-color 0.2s ease;
+    --color-transition:color 0.2s ease;
+    --transform-transition:transform 0.12s ease;
+    --btn-scale-transition:scale(1.04);
+    --btn-opacity-transition:opacity 0.2s ease;
+
+
+}
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+body{
+    background-color: var(--negro);
+}
+
+/* =================================================== */
+
+
+/* HOME */
+
+body.home {
+    height: 100dvh;
+    overflow: hidden;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    position: sticky;
-    top: 0;
-    z-index: 100;
-
-    /* EFECTO CRISTAL */
-
-    background-color: rgba(255, 255, 255, 0.025);
-
-    backdrop-filter: blur(1.25rem) saturate(160%);
-    -webkit-backdrop-filter: blur(1.25rem) saturate(160%);
-    
-    border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.08);
-
-    box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.15);
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    text-decoration: none;
-    color: var(--blanco);
-}
-
-.logo img {
-    display: block;
-    width: 4.5rem;
-    height: auto;
-    transition: transform 0.4s ease;
-}
-
-.logo span {
-    font-family: var(--title-font);
-    font-size: 1.5rem;
-}
-
-.logo:hover img {
-    transform: rotate(-10deg);
-}
-
-.nav-menu {
-    display: flex;
-    align-items: center;
-    gap: 3rem;
-}
-
-.nav-menu a {
-    font-family: var(--main-font-extraBold);
-    font-size: 0.9rem;
-    color: var(--blanco);
-    text-decoration: none;
-    text-transform: uppercase;
-    position: relative;
-}
-
-/* ANIMACIÓN ENLACES */
-
-.nav-menu a::after {
-    content: "";
-    position: absolute;
-    bottom: -0.4rem;
-    left: 0;
-    width: 100%;
-    height: 0.1rem;
-    background-color: var(--blanco);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.3s ease;
-}
-
-.nav-menu a:hover::after,
-.nav-menu a:focus-visible::after {
-    transform: scaleX(1);
-    transform-origin: left;
-}
-
-/* MENÚ HAMBURGUESA */
-
-.hamburger {
-    display: none;
-    width: 3rem;
-    height: 3rem;
-    background: none;
-    border: none;
-    cursor: pointer;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 0.5rem;
 }
 
-.hamburger span {
-    width: 2rem;
-    height: 0.125rem;
-    background-color: var(--blanco);
-    transition: transform 0.3s ease;
+.home main {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
 }
 
-/* ANIMACIÓN HAMBURGUESA */
-
-.hamburger.active span:first-child {
-    transform: translateY(0.3125rem) rotate(45deg);
-}
-
-.hamburger.active span:last-child {
-    transform: translateY(-0.3125rem) rotate(-45deg);
-}
-
-
-
-
-
-
-
-/* RESPONSIVE TABLET */
-
-@media (max-width: 1024px) {
-
-    .navbar {
-        height: 5rem;
-    }
-
-    .logo img {
-        width: 4rem;
-    }
-
-    .logo span {
-        font-size: 1.3rem;
-    }
-
-    .hamburger {
-        display: flex;
-    }
-
-    .nav-menu {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        height: calc(100dvh - 5rem);
-        background-color: var(--negro);
-        flex-direction: column;
-        justify-content: center;
-        gap: 3rem;
-        overflow-y: auto;
-
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(-1rem);
-
-        transition: opacity 0.35s ease,
-                    transform 0.35s ease,
-                    visibility 0.35s;
-    }
-
-    .nav-menu.active {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-    }
-
-    .nav-menu a {
-        font-family: var(--title-font);
-        font-size: 2.5rem;
-    }
-
-    body.menu-open {
-        overflow: hidden;
-    }
-}
-
-
-/* RESPONSIVE MÓVIL */
-
-@media (max-width: 480px) {
-
-    .navbar {
-        height: 4.5rem;
-    }
-
-    .logo {
-        gap: 0.5rem;
-    }
-
-    .logo img {
-        width: 3.5rem;
-    }
-
-    .logo span {
-        font-size: 1rem;
-    }
-
-    .nav-menu {
-        height: calc(100dvh - 4.5rem);
-        gap: 2.5rem;
-    }
-
-    .nav-menu a {
-        font-size: 1.8rem;
-    }
-
-    .hamburger span {
-        width: 1.75rem;
-    }
+.home .navbar {
+    flex-shrink: 0;
 }
