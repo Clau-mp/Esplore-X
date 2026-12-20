@@ -1,80 +1,3 @@
-@font-face {
-    font-family:'Rostex';
-    src: url(../media/fonts/Rostex-Regular.ttf);
-    font-display: swap;
-}
-@font-face {
-    font-family:'Rostex Oblique' ;
-    src: url(../media/fonts/Rostex-Oblique.ttf);
-    font-display: swap;
-}
-@font-face {
-    font-family:'Rostex Outline';
-    src: url(../media/fonts/Rostex-Outline.ttf);
-    font-display: swap;
-}
-@font-face {
-    font-family:'Rostex Outline Oblique';
-    src: url(../media/fonts/Rostex-ObliqueOutline.ttf);
-    font-display: swap;
-}
-@font-face {
-    font-family:'Quantix' ;
-    src: url(../media/fonts/Quantix-Regular.ttf);
-    font-display: swap;
-}
-@font-face {
-    font-family:'Quantix ExtraBold' ;
-    src: url(../media/fonts/Quantix-ExtraBold.ttf);
-    font-display: swap;
-}
-
-:root{
-
-    --title-font:'Rostex', sans-serif;
-    --title-font-outline: 'Rostex Outline', sans-serif;
-    --title-font-oblique:'Rostex Oblique', sans-serif;
-    --title-font-outline-oblique:'Rostex Outline Oblique', sans-serif;
-    --main-font:'Quantix';
-    --main-font-extraBold:'Quantix ExtraBold';
-
-    --negro: #131313;
-    --negro-claro:#242323;
-    --blanco: #FFFFFF;
-    --mercurio: #9da3ad;
-    --venus: #f2c57c; 
-    --tierra:#3b82f6;
-    --marte: #e05a47;
-    --jupiter: #d99b66;
-    --saturno: #e6cf9c;
-    --urano:#67e8f9;
-    --neptuno:#4f46e5;
-
-    --background-color-transition:background-color 0.2s ease;
-    --color-transition:color 0.2s ease;
-    --transform-transition:transform 0.12s ease;
-    --btn-scale-transition:scale(1.04);
-    --btn-opacity-transition:opacity 0.2s ease;
-
-
-}
-
-*{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html{
-    scroll-behavior: smooth;
-}
-body{
-    background-color: var(--negro);
-}
-
-/* =================================================== */
-
-
 /* HOME */
 
 body.home {
@@ -93,4 +16,538 @@ body.home {
 
 .home .navbar {
     flex-shrink: 0;
+}
+
+
+
+/* CARRUSEL DE PLANETAS */
+
+.planet-slider {
+    --planet-color: var(--tierra);
+    --planet-size: min(145vw, 95dvh);
+
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    color: var(--blanco);
+}
+
+
+/* NOMBRE DEL PLANETA */
+
+.planet-title {
+    position: absolute;
+    top: 34%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 100%;
+
+    font-family: var(--title-font);
+    font-size: clamp(2rem, 11vw, 5rem);
+    font-weight: normal;
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    color: var(--blanco);
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+
+/* ANIMACIÓN DEL NOMBRE */
+
+.planet-title span {
+    display: inline-block;
+}
+
+
+/* NOMBRES DE PLANETAS LARGOS */
+
+.planet-title.long-title {
+    font-size: min(8vw, 13dvh);
+}
+
+
+/* SWIPER */
+
+.planet-swiper {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    z-index: 2;
+
+    touch-action: pan-y;
+}
+
+.planet-swiper .swiper-wrapper {
+    align-items: center;
+
+    transition-timing-function:
+        cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.planet-swiper .swiper-slide {
+    position: relative;
+
+    width: 48%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: visible;
+}
+
+
+/* IMÁGENES DE LOS PLANETAS */
+
+.planet-image {
+    --image-scale: 1.33;
+
+    position: absolute;
+    top: 40%;
+    left: 50%;
+
+    width: var(--planet-size);
+    height: var(--planet-size);
+
+    object-fit: contain;
+    max-width: none;
+
+    transform:
+        translate(-50%, -50%)
+        translateY(0)
+        scale(0.25)
+        rotate(-20deg)
+        scale(var(--image-scale));
+
+    opacity: 0;
+
+    pointer-events: none;
+    user-select: none;
+
+    transition:
+        transform 0.75s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.5s ease;
+}
+
+
+/* AJUSTES INDIVIDUALES DE LOS PLANETAS */
+
+.swiper-slide[data-planet="tierra"] .planet-image {
+    --image-scale: 1;
+}
+
+.swiper-slide[data-planet="venus"] .planet-image {
+    --image-scale: 1.11;
+}
+
+.swiper-slide[data-planet="saturno"] .planet-image {
+    --image-scale: 1.08;
+}
+
+
+/* PLANETA CENTRAL */
+
+.planet-swiper .swiper-slide-active {
+    z-index: 3;
+}
+
+.swiper-slide-active .planet-image {
+    opacity: 1;
+
+    transform:
+        translate(-50%, -50%)
+        translateY(calc(var(--planet-size) * 0.47))
+        scale(1)
+        rotate(0deg)
+        scale(var(--image-scale));
+}
+
+
+/* PLANETAS LATERALES */
+
+.planet-swiper .swiper-slide-prev,
+.planet-swiper .swiper-slide-next {
+    z-index: 2;
+}
+
+.swiper-slide-prev .planet-image {
+    opacity: 0.85;
+
+    transform:
+        translate(-50%, -50%)
+        translateY(0)
+        scale(0.25)
+        rotate(-20deg)
+        scale(var(--image-scale));
+}
+
+.swiper-slide-next .planet-image {
+    opacity: 0.85;
+
+    transform:
+        translate(-50%, -50%)
+        translateY(0)
+        scale(0.25)
+        rotate(20deg)
+        scale(var(--image-scale));
+}
+
+
+/* CONTROLES DEL CARRUSEL */
+
+.planet-controls {
+    position: absolute;
+    top: 56%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 88%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    pointer-events: none;
+    z-index: 5;
+}
+
+
+/* FLECHAS DE NAVEGACIÓN */
+
+.planet-prev,
+.planet-next {
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgba(0, 0, 0, 0.35);
+
+    backdrop-filter: blur(0.35rem);
+    -webkit-backdrop-filter: blur(0.35rem);
+
+    border: 0.125rem solid var(--blanco);
+    border-radius: 50%;
+
+    color: var(--blanco);
+
+    cursor: pointer;
+    pointer-events: auto;
+
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.planet-prev svg,
+.planet-next svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.planet-prev:active,
+.planet-next:active {
+    transform: scale(0.92);
+}
+
+
+/* BOTÓN DISCOVER */
+
+.discover-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 0.8rem 1.6rem;
+
+    font-family: var(--main-font-extraBold);
+    font-size: 1rem;
+
+    text-decoration: none;
+    text-transform: uppercase;
+
+    color: var(--planet-color);
+
+    background-color: rgba(0, 0, 0, 0.65);
+
+    backdrop-filter: blur(0.5rem);
+    -webkit-backdrop-filter: blur(0.5rem);
+
+    border: 0.15rem solid var(--planet-color);
+    border-radius: 5rem;
+
+    cursor: pointer;
+    pointer-events: auto;
+
+    transition:
+        color 0.35s ease,
+        border-color 0.35s ease,
+        background-color 0.35s ease,
+        transform 0.3s ease;
+}
+
+.discover-button:active {
+    transform: scale(0.95);
+}
+
+
+/* EFECTOS HOVER */
+
+@media (hover: hover) {
+
+    .planet-prev:hover,
+    .planet-next:hover {
+        background-color: var(--blanco);
+        color: var(--negro);
+        transform: scale(1.08);
+    }
+
+    .discover-button:hover {
+        background-color: var(--planet-color);
+        color: var(--negro);
+        transform: scale(1.05);
+    }
+
+}
+
+
+/* DEGRADADO INFERIOR */
+
+.planet-slider::after {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 38%;
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.85),
+        rgba(0, 0, 0, 0.45),
+        transparent
+    );
+
+    pointer-events: none;
+    z-index: 3;
+}
+
+
+/* INFORMACIÓN DEL PLANETA */
+
+.planet-info {
+    position: absolute;
+    bottom: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 92%;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1.5rem;
+
+    text-align: center;
+
+    pointer-events: none;
+    z-index: 4;
+}
+
+.planet-stat {
+    width: 33.333%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.planet-stat dt {
+    font-family: var(--main-font-extraBold);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+
+    color: var(--blanco);
+}
+
+.planet-stat dd {
+    font-family: var(--main-font);
+    font-size: 0.8rem;
+
+    color: var(--blanco);
+}
+
+
+
+/* RESPONSIVE TABLET */
+
+@media (min-width: 768px) {
+
+    .planet-slider {
+        --planet-size: min(110vw, 105dvh);
+    }
+
+    .planet-title {
+        top: 35%;
+        font-size: 10vw;
+    }
+
+    .planet-swiper .swiper-slide {
+        width: 46%;
+    }
+
+    .planet-controls {
+        width: 78%;
+        top: 54%;
+    }
+
+    .planet-prev,
+    .planet-next {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .planet-prev svg,
+    .planet-next svg {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .discover-button {
+        padding: 1rem 2.5rem;
+        font-size: 1.4rem;
+        border-width: 0.2rem;
+    }
+
+    .planet-info {
+        width: 92%;
+        bottom: 8%;
+        flex-wrap: nowrap;
+    }
+
+    .planet-stat {
+        width: 20%;
+        gap: 0.6rem;
+    }
+
+    .planet-stat dt {
+        font-size: 0.9rem;
+    }
+
+    .planet-stat dd {
+        font-size: 0.9rem;
+    }
+
+}
+
+
+
+/* RESPONSIVE DESKTOP */
+
+@media (min-width: 1024px) {
+
+    .planet-slider {
+        --planet-size: min(73vw, 120dvh);
+    }
+
+    .planet-title {
+        top: 39%;
+        font-size: min(10vw, 16dvh);
+    }
+
+    .planet-image {
+        top: 45%;
+    }
+
+    .swiper-slide-prev .planet-image {
+        transform:
+            translate(-50%, -50%)
+            translateY(0)
+            scale(0.38)
+            rotate(-20deg)
+            scale(var(--image-scale));
+    }
+
+    .swiper-slide-next .planet-image {
+        transform:
+            translate(-50%, -50%)
+            translateY(0)
+            scale(0.38)
+            rotate(20deg)
+            scale(var(--image-scale));
+    }
+
+    .planet-controls {
+        width: 64%;
+        max-width: 75rem;
+        top: 56%;
+    }
+
+    .planet-prev,
+    .planet-next {
+        width: 5.5rem;
+        height: 5.5rem;
+        border-width: 0.18rem;
+    }
+
+    .planet-prev svg,
+    .planet-next svg {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .discover-button {
+        padding: 1.2rem 3rem;
+        font-size: 1.8rem;
+        border-width: 0.25rem;
+    }
+
+    .planet-info {
+        width: 88%;
+        max-width: 90rem;
+        bottom: 9%;
+    }
+
+    .planet-stat {
+        gap: 0.8rem;
+    }
+
+    .planet-stat dt {
+        font-size: 1.25rem;
+    }
+
+    .planet-stat dd {
+        font-size: 1.1rem;
+    }
+
+    .planet-slider::after {
+        height: 32%;
+    }
+
 }

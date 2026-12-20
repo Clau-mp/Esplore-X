@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="510" viewBox="0 0 840 510">
 <g transform="translate(420 255) rotate(-9)">
-<path fill="#FFFFFF" d="M-200 -13 A200.42 200.42 0 0 1 200 -13 A203.57 203.57 0 0 0 -200 -13Z"/>
-<path fill="#FFFFFF" d="M200 13 A200.42 200.42 0 0 1 -200 13 A203.57 203.57 0 0 0 200 13Z"/>
-<path fill="#9454FF" d="M-395 0 Q0 -14.72 395 0 Q0 14.72 -395 0Z"/>
+<path fill="#FFFFFF" d="M-200 -13 A200.42 200.42 0 0 1 200 -13 A204.96 204.96 0 0 0 -200 -13Z"/>
+<path fill="#FFFFFF" d="M200 13 A200.42 200.42 0 0 1 -200 13 A204.96 204.96 0 0 0 200 13Z"/>
+<path fill="#9454FF" d="M-395 0 Q0 -18.40 395 0 Q0 18.40 -395 0Z"/>
 </g></svg>
