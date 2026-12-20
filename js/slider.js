@@ -5,6 +5,12 @@ $(document).ready(function () {
 
     if (!slider.length) return;
 
+    const title = $(".planet-title span");
+    const stats = $(".planet-stat dd");
+
+    let animation;
+    let currentPlanet;
+
 
     /* CONFIGURACIÓN DE SWIPER */
     new Swiper(".planet-swiper", {
@@ -44,14 +50,11 @@ $(document).ready(function () {
 
         const data = activeSlide.dataset;
 
+        if (currentPlanet === data.planet) return;
 
-        /* ACTUALIZAR NOMBRE */
-        $(".planet-title").text(data.name);
+        const firstLoad = !currentPlanet;
 
-        $(".planet-title").toggleClass(
-            "long-title",
-            data.name.length >= 7
-        );
+        currentPlanet = data.planet;
 
 
         /* ACTUALIZAR COLOR */
@@ -62,6 +65,111 @@ $(document).ready(function () {
         $(".discover-button").attr(
             "href",
             `planets.html?planet=${data.name.toLowerCase()}`
+        );
+
+
+        /* PRIMERA CARGA */
+        if (firstLoad || typeof gsap === "undefined") {
+
+            updateContent(data);
+            return;
+
+        }
+
+
+        /* DETENER ANIMACIÓN ANTERIOR */
+        if (animation) {
+
+            animation.kill();
+
+        }
+
+
+        /* ANIMACIÓN DE CAMBIO DE PLANETA */
+        animation = gsap.timeline();
+
+
+        /* OCULTAR NOMBRE */
+        animation.to(title, {
+
+            y: -20,
+            opacity: 0,
+            duration: 0.2,
+            ease: "power2.in"
+
+        });
+
+
+        /* OCULTAR DATOS */
+        animation.to(stats, {
+
+            y: -8,
+            opacity: 0,
+            duration: 0.15,
+            ease: "power2.in"
+
+        }, 0);
+
+
+        /* CAMBIAR INFORMACIÓN */
+        animation.call(function () {
+
+            updateContent(data);
+
+        });
+
+
+        /* MOSTRAR NUEVO NOMBRE */
+        animation.fromTo(title,
+
+            {
+                y: 30,
+                opacity: 0
+            },
+
+            {
+                y: 0,
+                opacity: 1,
+                duration: 0.5,
+                ease: "power3.out"
+            }
+
+        );
+
+
+        /* MOSTRAR NUEVOS DATOS */
+        animation.fromTo(stats,
+
+            {
+                y: 12,
+                opacity: 0
+            },
+
+            {
+                y: 0,
+                opacity: 1,
+                duration: 0.35,
+                stagger: 0.05,
+                ease: "power2.out"
+            },
+
+            0.3
+
+        );
+
+    }
+
+
+    /* ACTUALIZAR CONTENIDO */
+    function updateContent(data) {
+
+        title.text(data.name);
+
+
+        /* AJUSTAR NOMBRES LARGOS */
+        $(".planet-title").toggleClass(
+            "long-title",
+            data.name.length >= 7
         );
 
 

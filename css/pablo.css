@@ -66,6 +66,13 @@ body.home {
 }
 
 
+/* ANIMACIÓN DEL NOMBRE */
+
+.planet-title span {
+    display: inline-block;
+}
+
+
 /* NOMBRES DE PLANETAS LARGOS */
 
 .planet-title.long-title {
@@ -236,7 +243,11 @@ body.home {
     justify-content: center;
     align-items: center;
 
-    background-color: transparent;
+    background-color: rgba(0, 0, 0, 0.35);
+
+    backdrop-filter: blur(0.35rem);
+    -webkit-backdrop-filter: blur(0.35rem);
+
     border: 0.125rem solid var(--blanco);
     border-radius: 50%;
 
@@ -280,7 +291,10 @@ body.home {
 
     color: var(--planet-color);
 
-    background-color: rgba(0, 0, 0, 0.3);
+    background-color: rgba(0, 0, 0, 0.65);
+
+    backdrop-filter: blur(0.5rem);
+    -webkit-backdrop-filter: blur(0.5rem);
 
     border: 0.15rem solid var(--planet-color);
     border-radius: 5rem;
