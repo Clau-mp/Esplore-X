@@ -249,9 +249,91 @@ body{
     margin: 0;
 }
 
+
+/* PLANETS */
+.planets-hero{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 5.5rem 1.25rem 2.5rem;
+    background-image: url(../media/img/fondo-espacio-portada-planetas.webp);
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+.planets-hero::after{
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 46%;
+    min-height: 13rem;
+    background: linear-gradient( to bottom, transparent 0%, color-mix(in srgb, var(--negro) 80%, transparent) 65%, var(--negro)100%);
+    pointer-events: none;
+    z-index: 1;
+}
+.hero-planets-visual{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 0;
+}
+.hero-planet-title{
+    position: relative;
+    z-index: 1;
+    font-family: var(--title-font);
+    font-size:clamp(3.5rem, 16vw, 5.2rem);
+    align-items: center;
+    text-transform: uppercase;
+    color: var(--blanco);
+    user-select: none;
+}
+.hero-planet-img{
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    max-width: 26rem;
+    height: auto;
+    margin-top: -1rem;
+    display: block;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom,#000 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+}
+.hero-planets-intro{
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 90rem;
+    margin: -5.5rem auto 0 0;
+    text-align: left;
+}
+.hero-planet-into-title{
+    font-family: var(--main-font-extraBold);
+    font-size: 0.92rem;
+    text-transform: uppercase;
+    color: var(--blanco);
+    margin-bottom: 0.6rem;
+}
+.hero-planet-accent{
+    color: var(--tierra);
+}
+.hero-planet-intro{
+    font-family: var(--main-font-extraBold);
+    font-size: 0.73rem;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--blanco);
+}
+
+
+
 /* Tablet */
 
 @media (min-width:768px) {
+
+    /* FOOTER */
     #footer{
         padding: 3rem 2.5rem 2.25rem;
         width: calc(100% - 4rem);
@@ -271,6 +353,33 @@ body{
         justify-content: center;
         width: 100%;
     }
+    /* PLANETS */
+   .planets-hero{
+        padding: 6.5rem 3rem 3rem;
+   }
+   .planets-hero::after{
+        height: 22%;
+        min-height: 8.5rem;
+   }
+   .hero-planet-title{
+        font-size: 6rem;
+   }
+   .hero-planet-img{
+     max-width: 36rem;
+     margin-top: -1.8rem;
+   }
+   .hero-planets-intro{
+
+        margin-top: -8rem;
+   }
+   .hero-planet-intro-title{
+        font-size: 1.2rem;
+   }
+   .hero-planet-intro{
+        font-size:0.9rem ;
+        max-width: 90rem;
+   }
+
 
 }
 
@@ -309,4 +418,32 @@ body{
         padding-top: 2rem;
         font-size: 1.05rem;
     }
+
+     /* PLANETS */
+   
+    .planets-hero{
+        padding: 7rem 3.5rem 3rem;
+    }
+   .planets-hero::after{
+        height: 20%;
+        min-height: 10rem;
+    }
+   .hero-planet-title{
+        font-size:8.9rem;
+    }
+   .hero-planet-img{
+     max-width: 46rem;
+     margin-top: -2.8rem;
+    }
+   .hero-planets-intro{
+       margin-top: -10.5rem;
+    }
+   .hero-planet-into-title{
+        font-size: 1.8rem;
+    }
+   .hero-planet-intro{
+        font-size:1rem ;
+        max-width: 130rem;
+    }
+
 }
