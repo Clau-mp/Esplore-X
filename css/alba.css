@@ -91,8 +91,8 @@
     position: relative;
     width: 100%;
     max-width: 920px;
-    background: var(--card);
-    border: 1px solid var(--border);
+    background: var(--negro-claro);
+    border: 1px solid var(--blanco);
     border-radius: 28px;
 }
 
@@ -111,7 +111,6 @@
 }
 
 #subtitle-question-trivial {
-    /* color: var(--blanco); */
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -125,4 +124,51 @@
     background: var(--negro);
     padding: 8px 14px;
     border-radius: 999px;
+}
+
+#subtitle-question-trivial > #pointer-question-trivial {
+    color: var(--mercurio);
+    font-size: 13px;
+}
+
+#promt-question-trivial {
+    font-family: var(--main-font);
+    font-size: 25px;
+    color: var(--blanco);
+    /* margin-top: 32px; */
+
+}
+
+#options-question-trivial {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    /* margin-top: 32px; */
+}
+
+#options-question-trivial > .choice-question-trivial {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 20px;
+    height: 74px;
+    background: var(--negro);
+    border: 1px solid var(--blanco);
+    border-radius: 15px;
+    color: var(--blanco);
+    font-family: var(--main-font);
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, color .2s;
+}
+
+.option-letter {
+    border: 1px solid var(--blanco);
+    border-radius: 15px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
