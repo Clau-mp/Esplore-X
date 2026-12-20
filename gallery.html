@@ -65,25 +65,49 @@
 
         <!-- REJILLA PRINCIPAL DE IMÁGENES -->
         <section class="gallery-content" aria-label="Space photo gallery">
-            <!-- Cargando, error o sin resultados -->
+            <!-- Contenedor estados -->
             <div id="gallery-status" class="gallery-status" aria-live="polite"></div>
 
-            <!-- JS pinta tarjetas API -->
+            <!-- JS tarjetas     -->
             <div id="gallery-grid" class="gallery-grid"></div>
+
+            <!-- Botón para cargar más fotos de la API -->
+            <div class="load-more-container">
+                <button type="button" id="load-more-btn" class="load-more-btn">LOAD MORE PHOTOS</button>
+            </div>
         </section>
 
-        <!-- MORE-->
-        <section class="gallery-more" aria-label="More space images">
+        <!-- SECCIÓN OTROS APARTADOS -->
+        <section class="gallery-more" aria-label="Explore other sections">
             <div class="more-divider">
                 <span class="divider-line"></span>
-                <button type="button" id="load-more-btn" class="more-btn">MORE</button>
+                <h2 class="more-heading">EXPLORE</h2>
                 <span class="divider-line"></span>
             </div>
 
-            <div id="more-grid" class="more-grid"></div>
-        </section>
+            <div class="more-grid">
+                <a href="index.html" class="more-card" data-aos="fade-up">
+                    <img src="media/img/planets.jpg" alt="Explore Planets">
+                    <div class="more-card-overlay">
+                        <h3>PLANETS</h3>
+                    </div>
+                </a>
 
-    </main>
+                <a href="game.html" class="more-card" data-aos="fade-up" data-aos-delay="150">
+                    <img src="media/img/trivia.jpg" alt="Space Trivia Game">
+                    <div class="more-card-overlay">
+                        <h3>GAME</h3>
+                    </div>
+                </a>
+
+                <a href="about.html" class="more-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="media/img/about.jpg" alt="About ESPLORE-X">
+                    <div class="more-card-overlay">
+                        <h3>ABOUT</h3>
+                    </div>
+                </a>
+            </div>
+        </section>
 
     <!-- MODAL DE FOTOS-->
     <div id="image-modal" class="modal" aria-hidden="true">
@@ -105,28 +129,7 @@
             </div>
         </div>
     </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    
 
     <!-- FOOTER -->
 
@@ -158,9 +161,12 @@
                 <p>© ESPLORE-X 2026</p>
             </div>
         </div>
-    </footer>  
+    </footer>
+
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@3.0.0/dist/typed.umd.js"></script>
     <script src="js/mario.js"></script>
 </body>
 </html>
