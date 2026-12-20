@@ -1,6 +1,6 @@
 /* TITULO */
 
-body {
+#game {
     padding: 64px 24px;
     max-width: 920px;
     margin: 0 auto;
@@ -54,3 +54,31 @@ body {
     background: var(--negro);
     border-color: var(--venus);
   }
+
+  /* STATS */
+
+  #counter-trivial {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+    color: var(--blanco);
+  }
+
+  .stat-trivial {
+    background: var(--negro-claro);
+    border: 1px solid var(--blanco);
+    border-radius: 18px;
+    padding: 22px 17px 18px;
+  }
+
+  .title-stat-trivial {
+    font-family: var(--main-font);
+    margin-bottom: 10px;
+  }
+
+  .value-stat-trivial {
+    font-family: var(--title-font);
+    font-size: 30px;
+  }
+

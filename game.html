@@ -6,11 +6,38 @@
     <title>Game</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pablo.css">
     <link rel="stylesheet" href="css/alba.css">
 
 </head>
 <body>
-    <section id="header-trivial">
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            <img src="media/img/logo.svg" alt=""> <span>ESPLORE-X</span>
+        </a>
+
+        <button class="hamburger" type="button"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="nav-menu">
+
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <nav class="nav-menu" id="nav-menu">
+            <a href="index.html">Planets</a>
+            <a href="game.html">Game</a>
+            <a href="about.html">About</a>
+            <a href="gallery.html">Gallery</a>
+        </nav>
+
+    </header>
+
+    <section id="game">
+        <section id="header-trivial">
         <div id="title-header-trivial">
             <h1>SPACE TRIVIAL</h1>
         </div>
@@ -23,20 +50,20 @@
 
     <section id="counter-trivial">
         <div class="stat-trivial">
-            <p class="title-stat-trivial"></p>
-            <p class="value-stat-trivial"></p>
+            <p class="title-stat-trivial">Progreso</p>
+            <p class="value-stat-trivial">1/10</p>
         </div>
         <div class="stat-trivial">
-            <p class="title-stat-trivial"></p>
-            <p class="value-stat-trivial"></p>
+            <p class="title-stat-trivial">Tiempo</p>
+            <p class="value-stat-trivial">30 s</p>
         </div>
         <div class="stat-trivial">
-            <p class="title-stat-trivial"></p>
-            <p class="value-stat-trivial"></p>
+            <p class="title-stat-trivial">Racha</p>
+            <p class="value-stat-trivial">0</p>
         </div>
         <div class="stat-trivial">
-            <p class="title-stat-trivial"></p>
-            <p class="value-stat-trivial"></p>
+            <p class="title-stat-trivial">Precisión</p>
+            <p class="value-stat-trivial">0 %</p>
         </div>
     </section>
 
@@ -77,6 +104,10 @@
             </button>
         </div>
     </section>
+
+
+    </section>
+    
 
 </body>
 </html>
