@@ -1,10 +1,11 @@
-/* TITULO */
-
 #game {
     padding: 64px 24px;
     max-width: 920px;
     margin: 0 auto;
+    margin-top: 40px;
 }
+
+/* TITULO */
 
 #header-trivial > #title-header-trivial {
     display: flex;
@@ -14,6 +15,7 @@
     /* margin-top: 40px; */
     font-family: var(--title-font);
     color: var(--blanco);
+    font-size: 23px;
 }
 
 #header-trivial > #subtitle-header-trivial {
@@ -47,8 +49,8 @@
     transition: border-color .2s, background .2s;
 }
 
-#header-trivial > #filter-header-trivial > .pill:hover { border-color: var(--venus); }
-  #header-trivial > #filter-header-trivial > .pill--active {
+#header-trivial > #filter-header-trivial > .pill:hover { border-color: var(--venus); color: var(--venus); }
+#header-trivial > #filter-header-trivial > .pill--active {
     font-weight: 800;
     color: var(--venus);
     background: var(--negro);
@@ -57,28 +59,70 @@
 
   /* STATS */
 
-  #counter-trivial {
+#counter-trivial {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
     margin-top: 40px;
     color: var(--blanco);
-  }
+}
 
-  .stat-trivial {
+.stat-trivial {
     background: var(--negro-claro);
     border: 1px solid var(--blanco);
     border-radius: 18px;
     padding: 22px 17px 18px;
-  }
+}
 
-  .title-stat-trivial {
+.title-stat-trivial {
     font-family: var(--main-font);
     margin-bottom: 10px;
-  }
+}
 
-  .value-stat-trivial {
+.value-stat-trivial {
     font-family: var(--title-font);
     font-size: 30px;
-  }
+}
 
+/* PREGUNTA BLOQUE */
+
+#question-trivial {
+    margin-top: 40px;
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+}
+
+.progress {
+    height: 4px;
+    background: var(--negro);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 50%;
+    color: var(--urano);
+    border-radius: 999px;
+}
+
+#subtitle-question-trivial {
+    /* color: var(--blanco); */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--main-font);
+}
+
+#subtitle-question-trivial > #category-question-trivial {
+    color: var(--urano);
+    font-size: 13px;
+    border: 1px solid var(--urano);
+    background: var(--negro);
+    padding: 8px 14px;
+    border-radius: 999px;
+}
