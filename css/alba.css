@@ -94,6 +94,7 @@
     background: var(--negro-claro);
     border: 1px solid var(--blanco);
     border-radius: 28px;
+    padding: 17px;
 }
 
 .progress {
@@ -139,6 +140,8 @@
 
 }
 
+/* PREGUNTAS TEST */
+
 #options-question-trivial {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -172,3 +175,9 @@
     align-items: center;
     justify-content: center;
 }
+
+#options-question-trivial > .choice-question-trivial:hover {
+    background-color: var(--mercurio);
+}
+
+/* RESPUESTA TEST */
