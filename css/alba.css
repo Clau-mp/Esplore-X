@@ -300,6 +300,10 @@
         text-align: left;
     }
 
+    #options-question-trivial > .choice-question-trivial:hover {
+    background-color: var(--mercurio);
+}
+
     .choice-question-trivial p { margin: 0; }
     .option-letter { flex-shrink: 0; }
 
