@@ -4,8 +4,8 @@ const Planets_hero_data = {
         img: "media/img/mercurio-portada.webp",
         alt: "Mercury",
         colorVar: "--mercurio",
-        introPrefix: "EXPLORE",
-        introHighlight: "MERCURY ",
+        introPrefix: "EXPLORE ",
+        introHighlight: "MERCURY",
         intro: "MERCURY IS THE SMALLEST PLANET IN OUR SOLAR SYSTEM AND THE CLOSEST TO THE SUN, WITH A CRATERED, ROCKY SURFACE SHAPED BY EXTREME TEMPERATURE SWINGS AND NO SUBSTANTIAL ATMOSPHERE TO RETAIN HEAT. ITS RAPID ORBIT AND ENORMOUS IRON CORE MAKE IT ONE OF THE MOST DENSE AND EXTREME WORLDS WE KNOW."
     },
     venus:{
@@ -84,8 +84,52 @@ const Planets_hero_data = {
 function getHeroPlanetInfo(){
     const parametros = new URLSearchParams(window.location.search);
     const planetaPlantilla = (parametros.get("planet") || "earth").toLowerCase().trim();
-    return Object.prototype.hasOwnProperty.call(Planets_hero_data, rawSlug) ? rawSlug : "earth";
+    return Object.prototype.hasOwnProperty.call(Planets_hero_data, planetaPlantilla) ? planetaPlantilla : "earth";
 }
-function setHeroIntroHeading(contendor, elementoDestacado, prefijo, destacado){
-    
+function setHeroIntroHeading($container, $accent, prefix, higlight){
+    if (!$container.length || !$accent.length) return;
+    const textNodes = $container.contents().filter(function (){
+        return this.nodeType === Node.TEXT_NODE;
+    });
+    if (textNodes.length){
+        textNodes.first()[0].nodeValue = prefix;
+    } else{
+        $container.prepend(document.createTextNode(prefix));
+    }
+    $accent.text(higlight);
 }
+
+function initPlanetHero(){
+    const planet = getHeroPlanetInfo();
+    const data = Planets_hero_data[planet];
+
+    const $heroSection = $(".planets-hero");
+    const $title = $("#hero-planet-title");
+    const $image = $("#planet-hero-img");
+    const $introTitle = $("#hero-planet-intro-title");
+    const $introAccent = $("#hero-planet-accent");
+    const $intro = $("#hero-planet-intro");
+
+    $title.text(data.title);
+    $intro.text(data.intro);
+
+    setHeroIntroHeading($introTitle, $introAccent, data.introPrefix, data.introHighlight);
+
+    if($image.length){
+        $image.attr({
+            src: data.img,
+            alt: data.alt
+        });
+    }
+    if ($heroSection.length && data.colorVar){
+        $heroSection[0].style.setProperty("--planet-accent", `var(${data.colorVar})`);
+    }
+    $("html").attr("data-planet", planet);
+    document.title = `${data.title} | Explore-X`;
+
+    $(document).trigger("planet-hero:ready", {planet, data});
+
+}
+$(function(){
+    initPlanetHero();
+});

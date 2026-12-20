@@ -56,7 +56,7 @@
     --btn-scale-transition:scale(1.04);
     --btn-opacity-transition:opacity 0.2s ease;
 
-
+    --planet-accent: var(--tierra);
 }
 
 *{
@@ -317,7 +317,7 @@ body{
     margin-bottom: 0.6rem;
 }
 .hero-planet-accent{
-    color: var(--tierra);
+    color: var(--planet-accent);
 }
 .hero-planet-intro{
     font-family: var(--main-font-extraBold);
