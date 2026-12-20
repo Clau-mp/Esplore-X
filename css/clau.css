@@ -327,7 +327,113 @@ body{
     color: var(--blanco);
 }
 
-
+.planets-about{
+    background-color: var(--negro);
+    color: var(--blanco);
+    padding: 5.2rem 1.25rem 3.5rem;
+}
+.planets-about-wrapped{
+    width: 100%;
+    max-width: 90rem;
+    margin: 0 auto;
+}
+.planets-about-top-title{
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 1.75rem;
+}
+.planets-about-line{
+    flex: 1;
+    height: 1px;
+    background-color: var(--blanco);
+}
+.planets-about-title{
+    font-family: var(--main-font-extraBold);
+    font-size: 1.65rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    color: var(--planet-accent);
+    white-space: nowrap;
+}
+.planet-about-description{
+    font-family: var(--main-font);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--blanco);
+    margin-bottom: 2.5rem;
+}
+.planets-about-showcase{
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    margin-bottom: 4.75rem;
+}
+.about-globe-wrap{
+    display: flex;
+    justify-content: center;
+}
+.about-globe-img{
+    width: 100%;
+    max-width: 21rem;
+    height: auto;
+    display: block;
+    animation: about-float 4s ease-in-out infinite;
+    will-change: tramsform;
+}
+@keyframes about-float {
+    0%, 100%{
+        transform: translateY(0);
+    }
+    50%{
+        transform: translateY(-5rem);
+    }
+}
+.about-callouts{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3.75rem;
+}
+.about-callouts-item{
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+}
+.about-callouts-line{
+    display: none;
+}
+.about-callouts-content{
+    min-width: 0;
+}
+.about-callouts-title{
+    font-family: var(--main-font-extraBold);
+    font-size:  0.9rem;
+    text-transform: uppercase;
+    color: var(--planet-accent);
+    margin-bottom: 0.35rem;
+}
+.about-callouts-text{
+    font-family: var(--main-font);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--blanco);
+}
+.about-quote{
+    font-family: var(--main-font-extraBold);
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    text-align:  right;
+    color: var(--planet-accent);
+    margin-bottom: 0.5rem;
+    max-width: 100%;
+}
+.about-footer-copy{
+    font-family: var(--main-font);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--blanco);
+}
 
 /* Tablet */
 
@@ -378,6 +484,69 @@ body{
    .hero-planet-intro{
         font-size:0.9rem ;
         max-width: 90rem;
+   }
+   .planets-about{
+        padding: 6.5rem 3rem 5rem;
+   }
+   .planets-about-top-title{
+        gap: 1.5rem;
+        margin-bottom: 2.25rem;
+   }
+   .planets-about-title{
+        font-size: 2.3rem;
+   }
+   .planets-about-description{
+        font-size: 0.95rem;
+        max-width: 68rem;
+   }
+   .planets-about-showcase{
+        display: grid;
+        grid-template-columns: minmax(18rem, 1.05fr) minmax(20rem, 1.15fr);
+        align-items: center;
+        gap: 1.5rem;
+   }
+   .about-globe-wrap{
+    justify-content: flex-start;
+   }
+   .about-callouts-item{
+     align-items: flex-start;
+     gap: 0.9rem;
+   }
+   .about-globe-img{
+     max-width: 100%;
+   }
+   .about-callouts{
+        gap: 3.75rem;
+   }
+   .about-callouts-line{
+        display: block;
+        width: clamp(6rem, 14vw, 13rem);
+        height: 1px;
+        margin-top: 0.65rem;
+        flex-shrink: 0;
+        background-color: var(--blanco);
+        transform-origin: right center;
+   }
+   .about-callouts > :nth-child(1) .about-callouts-line{
+        transform: translateY(0.35rem) rotate(-13deg);
+   }
+   .about-callouts > :nth-child(2) .about-callouts-line{
+        transform: rotate(0deg);
+   }
+   .about-callouts > :nth-child(3) .about-callouts-line{
+        transform: translateY(-0.35rem)  rotate(13deg);
+   }
+   .about-quote{
+        font-size: 1.65rem;
+        text-align: right;
+        max-width: 40rem;
+        margin: 0 0 1.5rem auto;
+        width: 100%;
+        margin-top: 7rem;
+   }
+   .about-footer-copy{
+        font-size: 0.9rem;
+        max-width: 36rem;
    }
 
 
@@ -444,6 +613,64 @@ body{
    .hero-planet-intro{
         font-size:1rem ;
         max-width: 130rem;
+    }
+    .planets-about{
+        padding: 7.5rem 4rem 5.5rem;
+    }
+    .planets-about-top-title{
+        gap: 2rem;
+        margin-bottom: 3.75rem;
+    }
+    .planets-about-title{
+        font-size: 2.9rem;
+    }
+   .planets-about-description{
+        font-size: 1rem;
+        line-height: 1.75;
+        max-width: 73rem;
+        margin-bottom: 6rem;
+   }
+   .planets-about-showcase{
+        position: relative;
+        grid-template-columns: minmax(22rem, 1.05fr) minmax(24rem, 1.15fr);
+        align-items: center;
+        gap: 2rem;
+   }
+   .about-globe-img{
+        max-width: 37rem;
+   }
+   .about-callouts{
+     gap: 5rem;
+   }
+   .about-callouts-item{
+        position: relative;
+        gap: 1.25rem;
+   }
+   .about-callouts-line{
+        display: block;
+        width: clamp(10rem, 16vw, 17rem);
+        height: 1px;
+        margin-top: 0.7rem;
+        flex-shrink: 0;
+        transform-origin: right center;
+    }
+    .about-callouts-title{
+        font-size: 1.08rem;
+    }
+    .about-callouts-text{
+        font-size: 0.92rem;
+        max-width: 28rem;
+    }
+    .about-quote{
+        font-size: 2.2rem;
+        max-width: 80rem;
+        margin: 0 0 1.5rem auto;
+        margin-top: 10rem;
+
+    }
+    .about-footer-copy{
+        font-size: 1rem;
+        max-width: 60rem;
     }
 
 }
