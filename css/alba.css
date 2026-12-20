@@ -46,7 +46,7 @@
     padding: 0 22px;
     height: 38px;
     cursor: pointer;
-    transition: border-color .2s, background .2s;
+    transition: 0.35s;
 }
 
 #header-trivial > #filter-header-trivial > .pill:hover { border-color: var(--venus); color: var(--venus); }
@@ -99,15 +99,16 @@
 
 .progress {
     height: 4px;
-    background: var(--negro);
+    background-color: var(--negro);
     border-radius: 999px;
     overflow: hidden;
+    margin-top: 23px;
 }
 
 .progress-bar {
     height: 100%;
-    width: 50%;
-    color: var(--urano);
+    width: 10%;
+    background-color: var(--urano);
     border-radius: 999px;
 }
 
@@ -116,6 +117,7 @@
     align-items: center;
     justify-content: space-between;
     font-family: var(--main-font);
+    margin-top: 23px;
 }
 
 #subtitle-question-trivial > #category-question-trivial {
@@ -136,7 +138,7 @@
     font-family: var(--main-font);
     font-size: 25px;
     color: var(--blanco);
-    /* margin-top: 32px; */
+    margin-top: 23px;
 
 }
 
@@ -146,7 +148,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
-    /* margin-top: 32px; */
+    margin-top: 23px;
 }
 
 #options-question-trivial > .choice-question-trivial {
@@ -163,7 +165,9 @@
     font-size: 15px;
     text-align: left;
     cursor: pointer;
-    transition: border-color .2s, background .2s, color .2s;
+    transition: 0.35s;
+    margin-top: 23px;
+
 }
 
 .option-letter {
@@ -181,3 +185,45 @@
 }
 
 /* RESPUESTA TEST */
+
+#answer-question-trivial {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 23px;
+    padding: 22px 20px;
+    background: var(--negro);
+    border: 1px solid var(--blanco);
+    border-radius: 18px;
+}
+
+#answer-question-trivial > #clar-answer-question-trivial > #correct-incorrect {
+    font-family: var(--main-font-extraBold);
+    font-weight: 700;
+    font-size: 18px;
+    /* text-transform: uppercase; */
+    color: var(--marte);
+}
+
+#answer-question-trivial > #clar-answer-question-trivial {
+    color: var(--blanco);
+    font-family: var(--main-font);
+    font-size: 14px;
+}
+
+#answer-question-trivial > #next-question {
+    flex: none;
+    font-family: var(--main-font-extraBold);
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--negro);
+    background: var(--urano);
+    border-color: var(--urano);
+    border-radius: 999px;
+    padding: 10px 32px;
+    cursor: pointer;
+    transition: 0.35s;
+}
+
+#answer-question-trivial > #next-question:hover {background: 50%; color: var(--urano);}
