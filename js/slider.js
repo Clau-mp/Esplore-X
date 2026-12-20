@@ -18,12 +18,6 @@ $(document).ready(function () {
         spaceBetween: 0,
 
 
-        /* NAVEGACIÓN POR TECLADO */
-        keyboard: {
-            enabled: true
-        },
-
-
         /* FLECHAS DE NAVEGACIÓN */
         navigation: {
             nextEl: ".planet-next",
@@ -53,6 +47,11 @@ $(document).ready(function () {
 
         /* ACTUALIZAR NOMBRE */
         $(".planet-title").text(data.name);
+
+        $(".planet-title").toggleClass(
+            "long-title",
+            data.name.length >= 7
+        );
 
 
         /* ACTUALIZAR COLOR */

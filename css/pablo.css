@@ -1,80 +1,3 @@
-@font-face {
-    font-family:'Rostex';
-    src: url(../media/fonts/Rostex-Regular.ttf);
-    font-display: swap;
-}
-@font-face {
-    font-family:'Rostex Oblique' ;
-    src: url(../media/fonts/Rostex-Oblique.ttf);
-    font-display: swap;
-}
-@font-face {
-    font-family:'Rostex Outline';
-    src: url(../media/fonts/Rostex-Outline.ttf);
-    font-display: swap;
-}
-@font-face {
-    font-family:'Rostex Outline Oblique';
-    src: url(../media/fonts/Rostex-ObliqueOutline.ttf);
-    font-display: swap;
-}
-@font-face {
-    font-family:'Quantix' ;
-    src: url(../media/fonts/Quantix-Regular.ttf);
-    font-display: swap;
-}
-@font-face {
-    font-family:'Quantix ExtraBold' ;
-    src: url(../media/fonts/Quantix-ExtraBold.ttf);
-    font-display: swap;
-}
-
-:root{
-
-    --title-font:'Rostex', sans-serif;
-    --title-font-outline: 'Rostex Outline', sans-serif;
-    --title-font-oblique:'Rostex Oblique', sans-serif;
-    --title-font-outline-oblique:'Rostex Outline Oblique', sans-serif;
-    --main-font:'Quantix';
-    --main-font-extraBold:'Quantix ExtraBold';
-
-    --negro: #131313;
-    --negro-claro:#242323;
-    --blanco: #FFFFFF;
-    --mercurio: #9da3ad;
-    --venus: #f2c57c; 
-    --tierra:#3b82f6;
-    --marte: #e05a47;
-    --jupiter: #d99b66;
-    --saturno: #e6cf9c;
-    --urano:#67e8f9;
-    --neptuno:#4f46e5;
-
-    --background-color-transition:background-color 0.2s ease;
-    --color-transition:color 0.2s ease;
-    --transform-transition:transform 0.12s ease;
-    --btn-scale-transition:scale(1.04);
-    --btn-opacity-transition:opacity 0.2s ease;
-
-
-}
-
-*{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html{
-    scroll-behavior: smooth;
-}
-body{
-    background-color: var(--negro);
-}
-
-/* =================================================== */
-
-
 /* HOME */
 
 body.home {
@@ -140,6 +63,13 @@ body.home {
 
     pointer-events: none;
     z-index: 1;
+}
+
+
+/* NOMBRES DE PLANETAS LARGOS */
+
+.planet-title.long-title {
+    font-size: min(8vw, 13dvh);
 }
 
 
@@ -300,6 +230,7 @@ body.home {
 .planet-next {
     width: 3rem;
     height: 3rem;
+    flex-shrink: 0;
 
     display: flex;
     justify-content: center;
