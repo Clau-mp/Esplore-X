@@ -1,7 +1,13 @@
 /* CARRUSEL DE PLANETAS */
 $(document).ready(function () {
 
-    const planetSlider = new Swiper(".planet-swiper", {
+    const slider = $(".planet-slider");
+
+    if (!slider.length) return;
+
+
+    /* CONFIGURACIÓN DE SWIPER */
+    new Swiper(".planet-swiper", {
 
         slidesPerView: "auto",
         centeredSlides: true,
@@ -11,48 +17,62 @@ $(document).ready(function () {
         grabCursor: true,
         spaceBetween: 0,
 
+
         /* NAVEGACIÓN POR TECLADO */
         keyboard: {
             enabled: true
         },
 
+
         /* FLECHAS DE NAVEGACIÓN */
         navigation: {
             nextEl: ".planet-next",
-            prevEl: ".planet-prev"
+            prevEl: ".planet-prev",
+            addIcons: false
         },
 
-        /* CAMBIO DE PLANETA */
+
+        /* EVENTOS DEL CARRUSEL */
         on: {
-
-            slideChange: function () {
-
-                const activeSlide = this.slides[this.activeIndex];
-
-                if (!activeSlide) return;
-
-                const planetName = activeSlide.dataset.name;
-                const planetColor = activeSlide.dataset.planet;
-
-                /* ACTUALIZAR NOMBRE */
-                $(".planet-title").text(planetName);
-
-                /* ACTUALIZAR COLOR */
-                $(".planet-slider").css(
-                    "--planet-color",
-                    `var(--${planetColor})`
-                );
-
-                /* ACTUALIZAR ENLACE */
-                $(".discover-button").attr(
-                    "href",
-                    `planets.html?planet=${planetName.toLowerCase()}`
-                );
-
-            }
-
+            init: updatePlanet,
+            slideChange: updatePlanet
         }
 
     });
+
+
+    /* ACTUALIZAR PLANETA */
+    function updatePlanet(swiper) {
+
+        const activeSlide = swiper.slides[swiper.activeIndex];
+
+        if (!activeSlide) return;
+
+        const data = activeSlide.dataset;
+
+
+        /* ACTUALIZAR NOMBRE */
+        $(".planet-title").text(data.name);
+
+
+        /* ACTUALIZAR COLOR */
+        slider.css("--planet-color", `var(--${data.planet})`);
+
+
+        /* ACTUALIZAR ENLACE DISCOVER */
+        $(".discover-button").attr(
+            "href",
+            `planets.html?planet=${data.name.toLowerCase()}`
+        );
+
+
+        /* ACTUALIZAR DATOS CIENTÍFICOS */
+        $("#planet-radius").text(data.radius);
+        $("#planet-gravity").text(data.gravity);
+        $("#planet-temperature").text(data.temperature);
+        $("#planet-orbit").text(data.orbit);
+        $("#planet-moons").text(data.moons);
+
+    }
 
 });
