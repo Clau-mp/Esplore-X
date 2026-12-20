@@ -37,7 +37,7 @@
         </button>
 
         <nav class="nav-menu" id="nav-menu">
-            <a href="index.html">Planets</a>
+            <a href="index.html" aria-current="page">Planets</a>
             <a href="game.html">Game</a>
             <a href="about.html">About</a>
             <a href="gallery.html">Gallery</a>
@@ -51,8 +51,262 @@
 
     <main>
 
-        <!-- PLANET SLIDER -->
+        <!-- CARRUSEL DE PLANETAS -->
 
+        <section class="planet-slider" aria-label="Explore the planets">
+
+            <!-- NOMBRE DEL PLANETA -->
+
+            <h1 class="planet-title" aria-live="polite">
+                <span>Earth</span>
+            </h1>
+
+
+            <!-- SWIPER -->
+
+            <div class="swiper planet-swiper">
+
+                <div class="swiper-wrapper">
+                
+                    <!-- MERCURY -->
+                
+                    <div class="swiper-slide"
+                        data-name="Mercury"
+                        data-planet="mercurio"
+                        data-radius="2,439 km"
+                        data-gravity="3.70 m/s²"
+                        data-temperature="167 °C"
+                        data-orbit="88 days"
+                        data-moons="0">
+                
+                        <img src="media/img/planets/mercurio.png"
+                            alt="Mercury"
+                            class="planet-image"
+                            loading="lazy"
+                            decoding="async">
+                
+                    </div>
+                
+                
+                    <!-- VENUS -->
+                
+                    <div class="swiper-slide"
+                        data-name="Venus"
+                        data-planet="venus"
+                        data-radius="6,052 km"
+                        data-gravity="8.87 m/s²"
+                        data-temperature="464 °C"
+                        data-orbit="225 days"
+                        data-moons="0">
+                
+                        <img src="media/img/planets/venus.png"
+                            alt="Venus"
+                            class="planet-image"
+                            decoding="async">
+                
+                    </div>
+                
+                
+                    <!-- EARTH -->
+                
+                    <div class="swiper-slide"
+                        data-name="Earth"
+                        data-planet="tierra"
+                        data-radius="6,371 km"
+                        data-gravity="9.80 m/s²"
+                        data-temperature="15 °C"
+                        data-orbit="365 days"
+                        data-moons="1">
+                
+                        <img src="media/img/planets/tierra.png"
+                            alt="Earth"
+                            class="planet-image"
+                            fetchpriority="high"
+                            decoding="async">
+                
+                    </div>
+                
+                
+                    <!-- MARS -->
+                
+                    <div class="swiper-slide"
+                        data-name="Mars"
+                        data-planet="marte"
+                        data-radius="3,390 km"
+                        data-gravity="3.71 m/s²"
+                        data-temperature="-65 °C"
+                        data-orbit="687 days"
+                        data-moons="2">
+                
+                        <img src="media/img/planets/marte.png"
+                            alt="Mars"
+                            class="planet-image"
+                            decoding="async">
+                
+                    </div>
+                
+                
+                    <!-- JUPITER -->
+                
+                    <div class="swiper-slide"
+                        data-name="Jupiter"
+                        data-planet="jupiter"
+                        data-radius="69,911 km"
+                        data-gravity="24.79 m/s²"
+                        data-temperature="-110 °C"
+                        data-orbit="11.86 years"
+                        data-moons="115">
+                
+                        <img src="media/img/planets/jupiter.png"
+                            alt="Jupiter"
+                            class="planet-image"
+                            loading="lazy"
+                            decoding="async">
+                
+                    </div>
+                
+                
+                    <!-- SATURN -->
+                
+                    <div class="swiper-slide"
+                        data-name="Saturn"
+                        data-planet="saturno"
+                        data-radius="58,232 km"
+                        data-gravity="10.44 m/s²"
+                        data-temperature="-140 °C"
+                        data-orbit="29.45 years"
+                        data-moons="293">
+                
+                        <img src="media/img/planets/saturno.png"
+                            alt="Saturn"
+                            class="planet-image"
+                            loading="lazy"
+                            decoding="async">
+                
+                    </div>
+                
+                
+                    <!-- URANUS -->
+                
+                    <div class="swiper-slide"
+                        data-name="Uranus"
+                        data-planet="urano"
+                        data-radius="25,362 km"
+                        data-gravity="8.87 m/s²"
+                        data-temperature="-195 °C"
+                        data-orbit="84 years"
+                        data-moons="29">
+                
+                        <img src="media/img/planets/urano.png"
+                            alt="Uranus"
+                            class="planet-image"
+                            loading="lazy"
+                            decoding="async">
+                
+                    </div>
+                
+                
+                    <!-- NEPTUNE -->
+                
+                    <div class="swiper-slide"
+                        data-name="Neptune"
+                        data-planet="neptuno"
+                        data-radius="24,622 km"
+                        data-gravity="11.15 m/s²"
+                        data-temperature="-200 °C"
+                        data-orbit="164.79 years"
+                        data-moons="16">
+                
+                        <img src="media/img/planets/neptuno.png"
+                            alt="Neptune"
+                            class="planet-image"
+                            loading="lazy"
+                            decoding="async">
+                
+                    </div>
+                
+                </div>
+
+            </div>
+
+
+            <!-- CONTROLES DEL CARRUSEL -->
+
+            <div class="planet-controls">
+
+                <button class="planet-prev" type="button"
+                    aria-label="Previous planet">
+
+                    <svg width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M15 18L9 12L15 6"/>
+
+                    </svg>
+
+                </button>
+
+
+                <a href="planets.html?planet=earth"
+                    class="discover-button">
+
+                    Discover
+
+                </a>
+
+
+                <button class="planet-next" type="button"
+                    aria-label="Next planet">
+
+                    <svg width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M9 18L15 12L9 6"/>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+
+
+            <!-- INFORMACIÓN DEL PLANETA -->
+
+            <dl class="planet-info">
+            
+                <div class="planet-stat">
+                    <dt>Radius</dt>
+                    <dd id="planet-radius">6,371 km</dd>
+                </div>
+            
+                <div class="planet-stat">
+                    <dt>Gravity</dt>
+                    <dd id="planet-gravity">9.80 m/s²</dd>
+                </div>
+            
+                <div class="planet-stat">
+                    <dt>Temperature</dt>
+                    <dd id="planet-temperature">15 °C</dd>
+                </div>
+            
+                <div class="planet-stat">
+                    <dt>Orbital period</dt>
+                    <dd id="planet-orbit">365 days</dd>
+                </div>
+            
+                <div class="planet-stat">
+                    <dt>Moons</dt>
+                    <dd id="planet-moons">1</dd>
+                </div>
+            
+            </dl>
+
+        </section>
 
     </main>
 
@@ -66,6 +320,8 @@
     <!-- SWIPER -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
 
+    <!-- GSAP -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 
     <!-- JAVASCRIPT -->
     <script src="js/navbar.js"></script>
