@@ -121,8 +121,9 @@ function initPlanetHero(){
             alt: data.alt
         });
     }
-    if ($heroSection.length && data.colorVar){
+    if (data.colorVar){
         $heroSection[0].style.setProperty("--planet-accent", `var(${data.colorVar})`);
+        $(".planets-about").css("--planet-accent", `var(${data.colorVar})`);
     }
     $("html").attr("data-planet", planet);
     document.title = `${data.title} | Explore-X`;
@@ -130,9 +131,6 @@ function initPlanetHero(){
     $(document).trigger("planet-hero:ready", {planet, data});
 
 }
-$(function(){
-    initPlanetHero();
-});
 
 const Planets_about_data = {
     mercury: {
@@ -198,114 +196,160 @@ const Planets_about_data = {
         quote: "A DYNAMIC OCEAN WORLD WITH A STEADY COMPANION",
         footerCopy: "Earth is the only planet with a single moon—a collision-born body that stabilizes our axial tilt and helps moderate long-term climate—and has no rings, though it occasionally captures temporary asteroid visitors. Its active geology, liquid oceans, and protective magnetic shield work together to keep surface conditions habitable over deep time.",
     },
-    earth: {
-        description: "",
-        globeImg:"media/img/tierra-holograma.webp",
-        globeAlt: "Earth hologram",
+    mars: {
+        description: "Named by the ancient Romans for their god of war because its iron-rich dust evokes blood, Mars is the most thoroughly explored planet beyond Earth. Spacecraft and rovers have uncovered ancient river valleys, lakebeds, and water-altered minerals showing that the Red Planet was once much warmer and wetter under a thicker atmosphere. Today, scientists search its rocks for signs of ancient microbial life rather than thriving modern ecosystems.",
+        globeImg:"media/img/marte-holograma.webp",
+        globeAlt: "Mars hologram",
         callouts: [
             {
                 title: "STRUCTURE",
-                text: "",
+                text: "Mars consists of a dense iron, nickel, and sulfur core surrounded by a rocky mantle and a crust rich in iron, magnesium, aluminum, calcium, and potassium, retaining patches of ancient crustal magnetism.",
             },
             {
                 title: "SURFACE",
-                text: "",
+                text: "Oxidized iron gives the regolith and dust its rust-red hue across a varied terrain featuring Valles Marineris, the colossal volcano Olympus Mons, polar water-ice caps, and seasonal briny flows.",
             },
             {
                 title: "ATMOSPHERE AND MAGNETOSPHERE",
-                text: "",
+                text: "A thin carbon-dioxide atmosphere lets heat escape rapidly, offers minimal protection from impacts, and fuels regional or global dust storms beneath a hazy reddish sky.",
             }
         ],
-        quote: "",
-        footerCopy: "",
+        quote: "RUSTED CANYONS, VOLCANOES, AND TWO SMALL MOONS",
+        footerCopy: "Mars is orbited by two small, potato-shaped moons—Phobos and Deimos—has no rings today, and combines an Earth-like tilt with an elongated path that makes its seasons uneven. Ancient river valleys, deltas, and minerals point to a much wetter past, which is why missions continue probing its soil and ice for signs of ancient life.",
     },
-    earth: {
-        description: "",
-        globeImg:"media/img/tierra-holograma.webp",
-        globeAlt: "Earth hologram",
+    jupiter: {
+        description: "Named for the king of the ancient Roman gods, Jupiter gathered most of the material left over after the Sun formed, accumulating more than twice the mass of all other planets combined. It contains the same primary ingredients as a star without growing massive enough to ignite. While Jupiter itself is far too extreme and volatile for life, its icy moons—particularly Europa, which hides a subsurface ocean—rank among the top targets in the search for habitability.",
+        globeImg:"media/img/jupiter-holograma.webp",
+        globeAlt: "Jupiter hologram",
         callouts: [
             {
                 title: "STRUCTURE",
-                text: "",
+                text: "Composed mostly of hydrogen and helium, Jupiter compresses gas into a vast liquid metallic-hydrogen ocean that acts as an electrical dynamo around a large, partially dissolved 'fuzzy' core.",
             },
             {
                 title: "SURFACE",
-                text: "",
+                text: "As a gas giant, Jupiter has no solid surface to land on—only progressively denser, hotter layers of swirling gas and fluid that would crush and vaporize any descending probe.",
             },
             {
                 title: "ATMOSPHERE AND MAGNETOSPHERE",
-                text: "",
+                text: "Ammonia and water clouds form counter-flowing belts and zones, polar cyclone polygons, and the centuries-old Great Red Spot, all inside an enormous magnetosphere that generates intense radiation belts and brilliant aurorae.",
             }
         ],
-        quote: "",
-        footerCopy: "",
+        quote: "A COLOSSAL DYNAMO WITH MOONS AND FAINT RINGS",
+        footerCopy: "Jupiter is circled by a faint, dust-fed ring system and dozens of moons led by the Galilean satellites—volcanic Io, ocean-bearing Europa, giant Ganymede, and ancient Callisto. Its rapid spin, deep metallic-hydrogen interior, and intense radiation belts turn the Jovian system into a miniature planetary laboratory.",
     },
-    earth: {
-        description: "",
-        globeImg:"media/img/tierra-holograma.webp",
-        globeAlt: "Earth hologram",
+    saturn: {
+        description: "The farthest planet easily visible to the unaided human eye, Saturn takes its name from the Roman god of agriculture and wealth. Like Jupiter, it is a massive ball of hydrogen and helium whose extreme internal pressures make the planet itself inhospitable to life. Yet its diverse family of moons—including geyser-spewing Enceladus and haze-shrouded, methane-lake-dotted Titan—makes the Saturnian system one of the richest frontiers in planetary science.",
+        globeImg:"media/img/saturno-holograma.webp",
+        globeAlt: "Saturn hologram",
         callouts: [
             {
                 title: "STRUCTURE",
-                text: "",
+                text: "An iron-nickel and rocky core sits beneath liquid metallic hydrogen and outer hydrogen layers, giving Saturn an average density lower than water.",
             },
             {
                 title: "SURFACE",
-                text: "",
+                text: "Lacking any true solid ground, Saturn transitions continuously from upper cloud decks into super-pressurized swirling fluids deep within its interior.",
             },
             {
                 title: "ATMOSPHERE AND MAGNETOSPHERE",
-                text: "",
+                text: "Subtle yellow-gold bands, fierce equatorial jet streams, a persistent six-sided polar vortex, and a powerful magnetosphere shape its weather and non-solar-driven aurorae.",
             }
         ],
-        quote: "",
-        footerCopy: "",
+        quote: "BROAD ICY RINGS AND A VAST SATELLITE FAMILY",
+        footerCopy: "Saturn's main rings are paper-thin sheets of ice and rock sculpted by orbital resonances and gaps like the Cassini Division, accompanied by a massive collection of confirmed moons. From geyser-active Enceladus to haze-draped Titan, the Saturnian system holds some of the most compelling targets for studying moons with subsurface oceans.",
     },
-    earth: {
-        description: "",
-        globeImg:"media/img/tierra-holograma.webp",
-        globeAlt: "Earth hologram",
+    uranus: {
+        description: "Discovered in 1781 with a telescope and named for the Greek god of the sky, Uranus was the first planet found beyond the worlds known since antiquity. It is a cold, windy ice giant whose extreme axial tilt—nearly perpendicular to its orbital plane, likely from an ancient giant impact—produces decades-long seasons of continuous sunlight or darkness at each pole. Its volatile, high-pressure environment is far too extreme for life as we know it.",
+        globeImg:"media/img/urano-holograma.webp",
+        globeAlt: "Uranus hologram",
         callouts: [
             {
                 title: "STRUCTURE",
-                text: "",
+                text: "More than four-fifths of Uranus's mass is a hot, dense fluid of water, methane, and ammonia ices surrounding a small rocky core, making it the second least dense planet.",
             },
             {
                 title: "SURFACE",
-                text: "",
+                text: "With no solid crust, Uranus consists of swirling fluids and deep, high-pressure layers where no spacecraft could land or pass intact.",
             },
             {
                 title: "ATMOSPHERE AND MAGNETOSPHERE",
-                text: "",
+                text: "Hydrogen, helium, and red-absorbing methane create its pale blue-green color, paired with fast winds and a heavily tilted, off-center magnetic field twisted into a corkscrew tail.",
             }
         ],
-        quote: "",
-        footerCopy: "",
+        quote: "SIDEWAYS ROTATION AND NARROW OUTER RINGS",
+        footerCopy: "Uranus rotates in retrograde like Venus, is encircled by two sets of narrow, dark and dusty rings, and hosts moons uniquely named after characters from Shakespeare and Alexander Pope. Its extreme sideways tilt drives decades-long polar seasons while a lopsided, corkscrewed magnetosphere sweeps across the outer solar system.",
     },
-    earth: {
-        description: "",
-        globeImg:"media/img/tierra-holograma.webp",
-        globeAlt: "Earth hologram",
+    neptune: {
+        description: "Neptune is the eighth and most distant planet—a dark, cold ice giant lashed by the fastest winds in the solar system.",
+        globeImg:"media/img/neptuno-holograma.webp",
+        globeAlt: "Neptune hologram",
         callouts: [
             {
                 title: "STRUCTURE",
-                text: "",
+                text: "Like Uranus, Neptune is an ice giant composed mainly of a hot, dense fluid of water, methane, and ammonia above a heavier Earth-mass rocky core, making it the densest giant planet.",
             },
             {
                 title: "SURFACE",
-                text: "",
+                text: "There is no solid surface—its deep hydrogen, helium, and methane atmosphere merges gradually into melted ices and high-pressure fluid layers.",
             },
             {
                 title: "ATMOSPHERE AND MAGNETOSPHERE",
-                text: "",
+                text: "Methane lends a vivid blue tint while supersonic winds whip frozen methane clouds and transient dark storms across the globe inside a sharply tilted magnetic field.",
             }
         ],
-        quote: "",
-        footerCopy: "",
+        quote: "CLUMPED RING ARCS AND A CAPTURED GIANT MOON",
+        footerCopy: "Neptune features five main rings with mysterious dust arcs stabilized by inner moons, alongside retrograde, geyser-active Triton and a distant orbit that periodically places it outside Pluto's path. Even in dim twilight far from the Sun, internal heat powers fierce storms and shifting atmospheric bands across its icy depths.",
     },
-}
+};
 
-$(".planet-title").toggleClass(
-            "long-title",
-            data.name.length >= 7
-        );
+(function($){
+    function getPlanetKey(planet){
+        if (!planet) return "earth";
+        return String(planet).trim().toLocaleLowerCase();
+    }
+    function resultAboutData(planetKey){
+        if(typeof Planets_about_data === "undefined") return null;
+        return Planets_about_data[planetKey] || Planets_about_data.earth || null;
+    }
+    function initPlanetAbout(planet, heroData){
+        const key = getPlanetKey(planet);
+        const data = resultAboutData(key);
+        if (!data) return;
+        $("#planet-about-description").text(data.description || "");
+        
+        const $globe= $("#about-globe-img");
+        if ($globe.length && data.globeImg){
+            const fallbackAlt = (heroData && heroData.title) || key;
+            $globe.attr({
+                src: data.globeImg,
+                alt: data.globeAlt || `${fallbackAlt} hologram`
+            });
+        }
+        const callouts = Array.isArray(data.callouts) ? data.callouts : [];
+        for (let i = 0; i < 3; i += 1){
+            const item = callouts[i] || {};
+            const idx = i + 1;
+            $(`#about-callouts-title-${idx}`).text(item.title || "");
+            $(`#about-callouts-text-${idx}`).text(item.text || "")
+        }
+
+        $("#about-quote").text(data.quote || "");
+        $("#about-footer-copy").text(data.footerCopy || "");
+    }
+    $(document).on("planet-hero:ready", function(_event, payload){
+        if (!payload || !payload.planet) return;
+        initPlanetAbout(payload.planet , payload.data || {});
+    });
+    
+})(jQuery);
+
+$(function(){
+    initPlanetHero();
+});
+
+
+$(" #hero-planet-title, .planet-title").toggleClass(
+    "long-title",
+    data.name.length >= 7
+);
