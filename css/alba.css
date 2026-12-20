@@ -1,0 +1,56 @@
+/* TITULO */
+
+body {
+    padding: 64px 24px;
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+#header-trivial > #title-header-trivial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    /* margin-top: 40px; */
+    font-family: var(--title-font);
+    color: var(--blanco);
+}
+
+#header-trivial > #subtitle-header-trivial {
+    font-family: var(--main-font);
+    max-width: 640px;
+    margin: 0 auto 0;
+    text-align: center;
+    font-size: 18px;
+    color: var(--blanco);
+    margin-top: 40px;
+}
+
+#header-trivial > #filter-header-trivial {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 40px;
+}
+
+#header-trivial > #filter-header-trivial > .pill {
+    font-family: var(--main-font);
+    font-size: 13px;
+    color: var(--blanco);
+    background: transparent;
+    border: 1px solid var(--blanco);
+    border-radius: 999px;
+    padding: 0 22px;
+    height: 38px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+}
+
+#header-trivial > #filter-header-trivial > .pill:hover { border-color: var(--venus); }
+  #header-trivial > #filter-header-trivial > .pill--active {
+    font-weight: 800;
+    color: var(--venus);
+    background: var(--negro);
+    border-color: var(--venus);
+  }
