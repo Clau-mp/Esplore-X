@@ -51,8 +51,221 @@
 
     <main>
 
-        <!-- PLANET SLIDER -->
+        <!-- CARRUSEL DE PLANETAS -->
 
+        <section class="planet-slider">
+
+            <!-- NOMBRE DEL PLANETA -->
+
+            <h1 class="planet-title" aria-live="polite">
+                Earth
+            </h1>
+
+
+            <!-- SWIPER -->
+
+            <div class="swiper planet-swiper">
+
+                <div class="swiper-wrapper">
+
+                    <!-- MERCURY -->
+
+                    <div class="swiper-slide"
+                        data-name="Mercury"
+                        data-planet="mercurio">
+
+                        <img src="media/img/planets/mercurio.png"
+                            alt="Mercury"
+                            class="planet-image"
+                            loading="lazy"
+                            decoding="async">
+
+                    </div>
+
+
+                    <!-- VENUS -->
+
+                    <div class="swiper-slide"
+                        data-name="Venus"
+                        data-planet="venus">
+
+                        <img src="media/img/planets/venus.png"
+                            alt="Venus"
+                            class="planet-image"
+                            decoding="async">
+
+                    </div>
+
+
+                    <!-- EARTH -->
+
+                    <div class="swiper-slide"
+                        data-name="Earth"
+                        data-planet="tierra">
+
+                        <img src="media/img/planets/tierra.png"
+                            alt="Earth"
+                            class="planet-image"
+                            fetchpriority="high"
+                            decoding="async">
+
+                    </div>
+
+
+                    <!-- MARS -->
+
+                    <div class="swiper-slide"
+                        data-name="Mars"
+                        data-planet="marte">
+
+                        <img src="media/img/planets/marte.png"
+                            alt="Mars"
+                            class="planet-image"
+                            decoding="async">
+
+                    </div>
+
+
+                    <!-- JUPITER -->
+
+                    <div class="swiper-slide"
+                        data-name="Jupiter"
+                        data-planet="jupiter">
+
+                        <img src="media/img/planets/jupiter.png"
+                            alt="Jupiter"
+                            class="planet-image"
+                            loading="lazy"
+                            decoding="async">
+
+                    </div>
+
+
+                    <!-- SATURN -->
+
+                    <div class="swiper-slide"
+                        data-name="Saturn"
+                        data-planet="saturno">
+
+                        <img src="media/img/planets/saturno.png"
+                            alt="Saturn"
+                            class="planet-image"
+                            loading="lazy"
+                            decoding="async">
+
+                    </div>
+
+
+                    <!-- URANUS -->
+
+                    <div class="swiper-slide"
+                        data-name="Uranus"
+                        data-planet="urano">
+
+                        <img src="media/img/planets/urano.png"
+                            alt="Uranus"
+                            class="planet-image"
+                            loading="lazy"
+                            decoding="async">
+
+                    </div>
+
+
+                    <!-- NEPTUNE -->
+
+                    <div class="swiper-slide"
+                        data-name="Neptune"
+                        data-planet="neptuno">
+
+                        <img src="media/img/planets/neptuno.png"
+                            alt="Neptune"
+                            class="planet-image"
+                            loading="lazy"
+                            decoding="async">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTROLES DEL CARRUSEL -->
+
+            <div class="planet-controls">
+
+                <button class="planet-prev" type="button"
+                    aria-label="Previous planet">
+
+                    <svg width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M15 18L9 12L15 6"/>
+
+                    </svg>
+
+                </button>
+
+
+                <a href="planets.html?planet=earth"
+                    class="discover-button">
+
+                    Discover
+
+                </a>
+
+
+                <button class="planet-next" type="button"
+                    aria-label="Next planet">
+
+                    <svg width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M9 18L15 12L9 6"/>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+
+            <!-- INFORMACIÓN DEL PLANETA -->
+
+            <dl class="planet-info">
+
+                <div class="planet-stat">
+                    <dt>Radius</dt>
+                    <dd id="planet-radius">-</dd>
+                </div>
+
+                <div class="planet-stat">
+                    <dt>Gravity</dt>
+                    <dd id="planet-gravity">-</dd>
+                </div>
+
+                <div class="planet-stat">
+                    <dt>Temperature</dt>
+                    <dd id="planet-temperature">-</dd>
+                </div>
+
+                <div class="planet-stat">
+                    <dt>Orbital period</dt>
+                    <dd id="planet-orbit">-</dd>
+                </div>
+
+                <div class="planet-stat">
+                    <dt>Moons</dt>
+                    <dd id="planet-moons">-</dd>
+                </div>
+
+            </dl>
+
+        </section>
 
     </main>
 
@@ -69,6 +282,7 @@
 
     <!-- JAVASCRIPT -->
     <script src="js/navbar.js"></script>
+    <script src="js/planets-api.js"></script>
     <script src="js/slider.js"></script>
 </body>
 </html>
