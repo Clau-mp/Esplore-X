@@ -5,6 +5,11 @@ body.home {
     overflow: hidden;
     display: flex;
     flex-direction: column;
+
+    background-image: url("../media/img/fondo-espacio-portada-planetas.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .home main {
