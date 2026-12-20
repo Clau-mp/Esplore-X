@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GALLERY</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mario.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            <img src="media/img/logo.svg" alt=""> <span>ESPLORE-X</span>
+        </a>
+
+        <button class="hamburger" type="button"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="nav-menu">
+
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <nav class="nav-menu" id="nav-menu">
+            <a href="index.html">Planets</a>
+            <a href="game.html">Game</a>
+            <a href="about.html">About</a>
+            <a href="gallery.html">Gallery</a>
+        </nav>
+
+    </header>  
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="gallery-main">
+
+        <!-- GALERÍA Y FILTROS -->
+        <section class="gallery-header">
+            <h1 class="gallery-title" data-aos="fade-up">EXPLORE THE<br>SPACE</h1>
+
+            <!-- Filtros-->
+            <div class="gallery-filters" role="group" aria-label="Filter space images by category">
+                <button type="button" class="filter-btn active" data-category="Solar System">All</button>
+                <button type="button" class="filter-btn" data-category="Planets of the Solar System">Planets</button>
+                <button type="button" class="filter-btn" data-category="Nebulae">Nebulae</button>
+                <button type="button" class="filter-btn" data-category="Galaxies">Galaxies</button>
+                <button type="button" class="filter-btn" data-category="Moons">Moons</button>
+                <button type="button" class="filter-btn" data-category="Sun">Sun &amp; Stars</button>
+                <button type="button" class="filter-btn" data-category="Spacecraft">Missions</button>
+            </div>
+
+            <!-- Buscador en la API -->
+            <form id="gallery-search-form" class="gallery-search">
+                <input type="text" id="gallery-search-input" placeholder="Search Saturn, Hubble, Mars..." aria-label="Search space photos">
+                <button type="submit" class="search-btn">SEARCH</button>
+            </form>
+        </section>
+
+        <!-- REJILLA PRINCIPAL DE IMÁGENES -->
+        <section class="gallery-content" aria-label="Space photo gallery">
+            <!-- Contenedor estados -->
+            <div id="gallery-status" class="gallery-status" aria-live="polite"></div>
+
+            <!-- JS tarjetas     -->
+            <div id="gallery-grid" class="gallery-grid"></div>
+
+            <!-- Botón para cargar más fotos de la API -->
+            <div class="load-more-container">
+                <button type="button" id="load-more-btn" class="load-more-btn">LOAD MORE PHOTOS</button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN OTROS APARTADOS -->
+        <section class="gallery-more" aria-label="Explore other sections">
+            <div class="more-divider">
+                <span class="divider-line"></span>
+                <h2 class="more-heading">EXPLORE</h2>
+                <span class="divider-line"></span>
+            </div>
+
+            <div class="more-grid">
+                <a href="index.html" class="more-card" data-aos="fade-up">
+                    <img src="media/img/planets.jpg" alt="Explore Planets">
+                    <div class="more-card-overlay">
+                        <h3>PLANETS</h3>
+                    </div>
+                </a>
+
+                <a href="game.html" class="more-card" data-aos="fade-up" data-aos-delay="150">
+                    <img src="media/img/trivia.jpg" alt="Space Trivia Game">
+                    <div class="more-card-overlay">
+                        <h3>GAME</h3>
+                    </div>
+                </a>
+
+                <a href="about.html" class="more-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="media/img/about.jpg" alt="About ESPLORE-X">
+                    <div class="more-card-overlay">
+                        <h3>ABOUT</h3>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    <!-- MODAL DE FOTOS-->
+    <div id="image-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" id="modal-close" class="modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-image-wrapper">
+                    <img id="modal-img" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modal-title"></h2>
+                    <p id="modal-description"></p>
+                    <ul class="modal-meta">
+                        <li><strong>Author / Agency:</strong> <span id="modal-artist"></span></li>
+                        <li><strong>License:</strong> <span id="modal-license"></span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <!-- FOOTER -->
+
+    <footer id="footer">
+        <div class="footer-wrapped">
+            <div class="footer-logo-container">
+                <h2 class="footer-logo">ESPLORE-X</h2>
+            </div>
+            <div class="footer-content">
+                <div class="footer-newsletter">
+                    <p class="newsletter-intro">Join us to support our project and don't miss anything!</p>   
+                    <form id="newsletter-form" class="newsletter-form" novalidate>
+                        <div class="newsletter-group-input"> 
+                            <input type="email" id="newsletter-email" placeholder="Email address" required>
+                            <button type="submit" class="newsletter-btn">SUBSCRIBE</button>
+                        </div>
+                        <p id="newsletter-error" role="alert"></p>
+                    </form>
+                    <p class="newsletter-privacy">By signing up, you agree to our <a href="#">Privacy Policy*</a></p>
+                </div>
+                <div class="footer-social-media">
+                    <a href="#" class="social-media-link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-media-link"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-media-link"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" class="social-media-link"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© ESPLORE-X 2026</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@3.0.0/dist/typed.umd.js"></script>
+    <script src="js/mario.js"></script>
+</body>
+</html>
