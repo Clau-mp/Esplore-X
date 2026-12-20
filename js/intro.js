@@ -45,7 +45,7 @@
     const launchMessage = "INITIATING LAUNCH\nSEQUENCE...";
 
     const timer = {
-        value: 200
+        value: 300
     };
 
     const writing = {
@@ -221,7 +221,7 @@
     animation.to(timer, {
 
         value: 0,
-        duration: 2,
+        duration: 3,
         ease: "none",
         onUpdate: updateCountdown
 
