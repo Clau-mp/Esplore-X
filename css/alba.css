@@ -1,18 +1,32 @@
 #game {
-    padding: 64px 24px;
+    padding: 0 24px 0;
     max-width: 920px;
     margin: 0 auto;
     margin-top: 40px;
 }
 
+/* CTO trivial */
+
+#CTO-trivial{
+    font-family: var(--title-font);
+    color: var(--blanco);
+    font-size: 5rem;
+}
+
+
+
 /* TITULO */
+
+#header-trivial {
+    margin-top: 40px;
+
+}
 
 #header-trivial > #title-header-trivial {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 32px;
-    /* margin-top: 40px; */
     font-family: var(--title-font);
     color: var(--blanco);
     font-size: 23px;
@@ -21,11 +35,10 @@
 #header-trivial > #subtitle-header-trivial {
     font-family: var(--main-font);
     max-width: 640px;
-    margin: 0 auto 0;
+    margin: 20px;
     text-align: center;
     font-size: 18px;
     color: var(--blanco);
-    margin-top: 40px;
 }
 
 #header-trivial > #filter-header-trivial {
@@ -230,3 +243,65 @@
 }
 
 #answer-question-trivial > #next-question:hover {background: 50%; color: var(--urano);}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    #game {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .logo span { font-size: 1rem; }
+    .logo img  { height: 28px; width: auto; }
+
+    #CTO-trivial h1 { 
+        font-size: 2rem;
+        padding: 0 5px 0;
+ }
+
+    #title-header-trivial h1 { font-size: 1.6rem; }
+    #subtitle-header-trivial { font-size: .95rem; }
+
+    #filter-header-trivial { flex-direction: column; }
+    #filter-header-trivial .pill { width: 100%; }
+
+    #counter-trivial { gap: 8px; }
+    .stat-trivial { padding: 10px 8px; }
+    .title-stat-trivial { font-size: .75rem; }
+    .value-stat-trivial { font-size: 1.1rem; }
+
+    #subtitle-question-trivial {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: space-between;
+        font-size: .85rem;
+    }
+
+    #promt-question-trivial {
+        font-size: 1.15rem;
+        line-height: 1.35;
+    }
+
+    #options-question-trivial {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .choice-question-trivial {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        min-height: 52px;
+        padding: 10px 14px;
+        text-align: left;
+    }
+
+    .choice-question-trivial p { margin: 0; }
+    .option-letter { flex-shrink: 0; }
+
+    #explanation { font-size: .9rem; }
+}

@@ -1,3 +1,7 @@
+// TRIVIAL PREGUNTAS
+
+
+
 // RESPUESTA TRIVIAL
 
 $(document).ready(function () {
