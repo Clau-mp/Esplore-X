@@ -1,0 +1,225 @@
+{
+  "tema": "Space",
+  "preguntas": [
+    {
+      "id": 1,
+      "pregunta": "Which is the largest planet in the solar system?",
+      "opciones": [
+        "Saturn",
+        "Jupiter",
+        "Neptune",
+        "Uranus"
+      ],
+      "respuesta_correcta": "Jupiter"
+    },
+    {
+      "id": 2,
+      "pregunta": "Which planet is closest to the Sun?",
+      "opciones": [
+        "Venus",
+        "Mars",
+        "Mercury",
+        "Earth"
+      ],
+      "respuesta_correcta": "Mercury"
+    },
+    {
+      "id": 3,
+      "pregunta": "Which is the hottest planet in the solar system?",
+      "opciones": [
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter"
+      ],
+      "respuesta_correcta": "Venus"
+    },
+    {
+      "id": 4,
+      "pregunta": "Which planet is known as the Red Planet?",
+      "opciones": [
+        "Mars",
+        "Jupiter",
+        "Venus",
+        "Saturn"
+      ],
+      "respuesta_correcta": "Mars"
+    },
+    {
+      "id": 5,
+      "pregunta": "What is the name of our galaxy?",
+      "opciones": [
+        "Andromeda",
+        "Triangulum",
+        "Milky Way",
+        "Sombrero"
+      ],
+      "respuesta_correcta": "Milky Way"
+    },
+    {
+      "id": 6,
+      "pregunta": "What type of celestial body is the Sun?",
+      "opciones": [
+        "A planet",
+        "A star",
+        "A comet",
+        "A nebula"
+      ],
+      "respuesta_correcta": "A star"
+    },
+    {
+      "id": 7,
+      "pregunta": "Roughly how long does sunlight take to reach Earth?",
+      "opciones": [
+        "8 seconds",
+        "8 minutes",
+        "8 hours",
+        "8 days"
+      ],
+      "respuesta_correcta": "8 minutes"
+    },
+    {
+      "id": 8,
+      "pregunta": "Who was the first human to travel into space?",
+      "opciones": [
+        "Neil Armstrong",
+        "Yuri Gagarin",
+        "Buzz Aldrin",
+        "John Glenn"
+      ],
+      "respuesta_correcta": "Yuri Gagarin"
+    },
+    {
+      "id": 9,
+      "pregunta": "In what year did humans first walk on the Moon?",
+      "opciones": [
+        "1961",
+        "1965",
+        "1969",
+        "1972"
+      ],
+      "respuesta_correcta": "1969"
+    },
+    {
+      "id": 10,
+      "pregunta": "What was the first artificial satellite?",
+      "opciones": [
+        "Sputnik 1",
+        "Explorer 1",
+        "Vostok 1",
+        "Apollo 1"
+      ],
+      "respuesta_correcta": "Sputnik 1"
+    },
+    {
+      "id": 11,
+      "pregunta": "Which is the largest moon in the solar system?",
+      "opciones": [
+        "Titan",
+        "Europa",
+        "Ganymede",
+        "The Moon"
+      ],
+      "respuesta_correcta": "Ganymede"
+    },
+    {
+      "id": 12,
+      "pregunta": "Which planet has the most visible rings?",
+      "opciones": [
+        "Uranus",
+        "Saturn",
+        "Neptune",
+        "Jupiter"
+      ],
+      "respuesta_correcta": "Saturn"
+    },
+    {
+      "id": 13,
+      "pregunta": "What does a light-year measure?",
+      "opciones": [
+        "Time",
+        "Distance",
+        "Speed",
+        "Brightness"
+      ],
+      "respuesta_correcta": "Distance"
+    },
+    {
+      "id": 14,
+      "pregunta": "Which object has gravity so strong that not even light can escape it?",
+      "opciones": [
+        "White dwarf",
+        "Pulsar",
+        "Black hole",
+        "Quasar"
+      ],
+      "respuesta_correcta": "Black hole"
+    },
+    {
+      "id": 15,
+      "pregunta": "Which planet spins tilted almost on its side?",
+      "opciones": [
+        "Uranus",
+        "Neptune",
+        "Mars",
+        "Venus"
+      ],
+      "respuesta_correcta": "Uranus"
+    },
+    {
+      "id": 16,
+      "pregunta": "The main asteroid belt lies between which two planets?",
+      "opciones": [
+        "Earth and Mars",
+        "Mars and Jupiter",
+        "Jupiter and Saturn",
+        "Venus and Earth"
+      ],
+      "respuesta_correcta": "Mars and Jupiter"
+    },
+    {
+      "id": 17,
+      "pregunta": "Which is the closest star to Earth after the Sun?",
+      "opciones": [
+        "Sirius",
+        "Proxima Centauri",
+        "Betelgeuse",
+        "Vega"
+      ],
+      "respuesta_correcta": "Proxima Centauri"
+    },
+    {
+      "id": 18,
+      "pregunta": "In what year was Pluto reclassified as a dwarf planet?",
+      "opciones": [
+        "1999",
+        "2003",
+        "2006",
+        "2010"
+      ],
+      "respuesta_correcta": "2006"
+    },
+    {
+      "id": 19,
+      "pregunta": "Which space telescope, launched in 2021, observes mainly in infrared?",
+      "opciones": [
+        "Hubble",
+        "Kepler",
+        "James Webb",
+        "Chandra"
+      ],
+      "respuesta_correcta": "James Webb"
+    },
+    {
+      "id": 20,
+      "pregunta": "What is the most widely accepted theory of the origin of the universe?",
+      "opciones": [
+        "Big Bang",
+        "Steady State",
+        "Big Crunch",
+        "Static Universe"
+      ],
+      "respuesta_correcta": "Big Bang"
+    }
+  ]
+}

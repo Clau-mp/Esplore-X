@@ -1,8 +1,8 @@
-// Todo va dentro de una función para no pisar el $ de jQuery ni variables de pablo.js
 (() => {
 var API = "https://the-trivia-api.com/v2/questions?limit=10&categories=science";
 var TIEMPO = 20;
 var PUNTOS = 100;
+var API = "preguntas_espacio.json";
 
 var q$ = (s) => document.querySelector(s);
 var barraCont = q$("#question-trivial .progress");
@@ -23,7 +23,7 @@ var actual = 0, aciertos = 0, racha = 0, puntos = 0, restante = TIEMPO;
 var respondido = true, timer = null, carga = 0;
 
 async function iniciar() {
-  var estaCarga = ++carga; // evita que dos cargas se mezclen
+  var estaCarga = ++carga;
   clearInterval(timer);
   preguntas = [];
   actual = aciertos = racha = puntos = 0;
@@ -45,8 +45,12 @@ async function iniciar() {
     if (!res.ok) throw new Error(res.status);
     var datos = await res.json();
     if (estaCarga !== carga) return;
-    if (!datos.length) throw new Error("Sin preguntas");
-    preguntas = datos;
+    if (!datos.preguntas?.length) throw new Error("Sin preguntas");
+    preguntas = mezclar(datos.preguntas).slice(0, 10).map((p) => ({
+    question: { text: p.pregunta },
+    correctAnswer: p.respuesta_correcta,
+    incorrectAnswers: p.opciones.filter((o) => o !== p.respuesta_correcta),
+    }));
     mostrar();
   } catch (e) {
     if (estaCarga !== carga) return;
@@ -139,7 +143,7 @@ function fin() {
   elPregunta.textContent = `Fin del juego: ${aciertos} de ${preguntas.length} aciertos`;
   elPuntos.textContent = `${puntos} pt`;
   contOpc.hidden = true;
-  preguntas = []; // el siguiente clic inicia una partida nueva
+  preguntas = [];
   mostrarPanel("¡GRACIAS POR JUGAR!", `Has conseguido ${puntos} puntos.`, "JUGAR DE NUEVO");
 }
 
