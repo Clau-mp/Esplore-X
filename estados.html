@@ -67,76 +67,44 @@
             <!-- SIN RESULTADOS -->
 
             <div class="api-state" id="state-empty" hidden>
-
-                <svg class="state-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true">
-
-                    <circle cx="10" cy="10" r="7"/>
-
-                    <path d="M15 15L21 21"/>
-
-                    <path d="M8 8L12 12M12 8L8 12"/>
-
-                </svg>
-
+            
+                <img src="media/img/astronaut.svg"
+                    alt=""
+                    class="state-illustration">
+            
                 <h2 class="state-title">
-                    No results found
+                    Lost in space
                 </h2>
-
+            
                 <p class="state-description">
-                    Try searching for another planet or keyword.
+                    We couldn't find anything matching your search.
+                    Try another planet or keyword.
                 </p>
-
+            
             </div>
-
-
+            
+            
             <!-- ERROR DE CONEXIÓN -->
-
+            
             <div class="api-state" id="state-error" hidden>
-
-                <svg class="state-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true">
-
-                    <path d="M2 2L22 22"/>
-
-                    <path d="M8.5 5.2A16 16 0 0 1 22 9"/>
-
-                    <path d="M2 9A16 16 0 0 1 5 7"/>
-
-                    <path d="M5 13A11 11 0 0 1 9 10.5"/>
-
-                    <path d="M14 10.5A11 11 0 0 1 19 13"/>
-
-                    <path d="M8.5 16.5A5 5 0 0 1 15.5 16.5"/>
-
-                    <circle cx="12" cy="20" r="0.6"/>
-
-                </svg>
-
+            
+                <img src="media/img/satellite.svg"
+                    alt=""
+                    class="state-illustration">
+            
                 <h2 class="state-title">
                     Signal lost
                 </h2>
-
+            
                 <p class="state-description">
-                    We couldn't load the data. Please try again.
+                    We've lost contact with Earth.
+                    Please try again.
                 </p>
-
+            
                 <button class="state-retry" type="button">
                     Try again
                 </button>
-
+            
             </div>
 
         </section>
