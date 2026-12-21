@@ -39,144 +39,148 @@
 
     </header>
 
-    <section id="game">
+    <main class="gallery-main">
 
-        <div id="CTO-trivial">
-            <h1>TEST YOUR<br>KNOWLEDGE</h1>
+        <section id="game">
+
+            <div id="CTO-trivial">
+                <h1>TEST YOUR<br>KNOWLEDGE</h1>
+            </div>
+
+            <section id="header-trivial">
+                <div id="title-header-trivial">
+                    <h1>SPACE TRIVIAL</h1>
+                </div>
+                <h3 id="subtitle-header-trivial">Show off your knowledge of the cosmos. Take the challenge or filter for questions about your chosen planet using the menu.</h3>
+                <div id="filter-header-trivial">
+                    <button class="pill pill--active" type="button" id="btn-general">General knowledge</button>
+                    <details class="dropdown">
+                    <summary class="pill">Choose a planet</summary>
+                        <ul>
+                            <li><button type="button" data-planet="mercury">Mercury</button></li>
+                            <li><button type="button" data-planet="venus">Venus</button></li>
+                            <li><button type="button" data-planet="earth">Earth</button></li>
+                            <li><button type="button" data-planet="mars">Mars</button></li>
+                            <li><button type="button" data-planet="jupiter">Jupiter</button></li>
+                            <li><button type="button" data-planet="saturn">Saturn</button></li>
+                            <li><button type="button" data-planet="uranus">Uranus</button></li>
+                            <li><button type="button" data-planet="neptune">Neptune</button></li>
+                        </ul>
+                    </details>                
+                </div>
+            </section>
+
+            <section id="counter-trivial">
+                <div class="stat-trivial">
+                    <p class="title-stat-trivial">Progress</p>
+                    <p class="value-stat-trivial">1/10</p>
+                </div>
+                <div class="stat-trivial">
+                    <p class="title-stat-trivial">Timer</p>
+                    <p class="value-stat-trivial value-time">20 s</p>
+                </div>
+                <div class="stat-trivial">
+                    <p class="title-stat-trivial">Streak</p>
+                    <p class="value-stat-trivial">0</p>
+                </div>
+                <div class="stat-trivial">
+                    <p class="title-stat-trivial">Precision</p>
+                    <p class="value-stat-trivial">0,0%</p>
+                </div>
+            </section>
+
+            <section id="question-trivial">
+                <div class="progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress-bar"></div>
+                </div>
+                <div id="subtitle-question-trivial">
+                    <div id="category-question-trivial">
+                        <p>Space</p>
+                    </div>
+                    <div id="pointer-question-trivial">
+                        <p>+100 pt</p>
+                    </div>
+                </div>
+                <h2 id="promt-question-trivial">Loading questions...</h2>
+                <div id="options-question-trivial">
+                    <button class="choice-question-trivial" type="button" disabled>
+                        <span><p class="option-letter">A</p></span><span class="option-text"></span>
+                    </button>
+                    <button class="choice-question-trivial" type="button" disabled>
+                        <span><p class="option-letter">B</p></span><span class="option-text"></span>
+                    </button>
+                    <button class="choice-question-trivial" type="button" disabled>
+                        <span><p class="option-letter">C</p></span><span class="option-text"></span>
+                    </button>
+                    <button class="choice-question-trivial" type="button" disabled>
+                        <span><p class="option-letter">D</p></span><span class="option-text"></span>
+                    </button>
+                </div>
+                <div id="answer-question-trivial" aria-live="polite">
+                    <div id="clar-answer-question-trivial">
+                        <p id="correct-incorrect"></p>
+                        <p id="explanation"></p>
+                    </div>
+                    <button id="next-question" type="button">
+                        <p>Next -></p> 
+                    </button>
+                </div>
+            </section>
+
+        </section>
+
+        <section class="gallery-more" aria-label="Explore other sections">
+                <div class="more-divider">
+                    <span class="divider-line"></span>
+                    <h2 class="more-heading">EXPLORE</h2>
+                    <span class="divider-line"></span>
+                </div>
+
+                <div class="more-grid">
+                    <a href="index.html" class="more-card" data-aos="fade-up">
+                        <img src="media/img/planets.jpg" alt="Explore Planets">
+                        <div class="more-card-overlay">
+                            <h3>PLANETS</h3>
+                        </div>
+                    </a>
+
+                    <a href="game.html" class="more-card" data-aos="fade-up" data-aos-delay="150">
+                        <img src="media/img/trivia.jpg" alt="Space Trivia Game">
+                        <div class="more-card-overlay">
+                            <h3>GAME</h3>
+                        </div>
+                    </a>
+
+                    <a href="about.html" class="more-card" data-aos="fade-up" data-aos-delay="300">
+                        <img src="media/img/about.jpg" alt="About ESPLORE-X">
+                        <div class="more-card-overlay">
+                            <h3>ABOUT</h3>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+        <div id="image-modal" class="modal" aria-hidden="true">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+                <button type="button" id="modal-close" class="modal-close" aria-label="Close modal">&times;</button>
+                <div class="modal-body">
+                    <div class="modal-image-wrapper">
+                        <img id="modal-img" src="" alt="">
+                    </div>
+                    <div class="modal-info">
+                        <h2 id="modal-title"></h2>
+                        <p id="modal-description"></p>
+                        <ul class="modal-meta">
+                            <li><strong>Author / Agency:</strong> <span id="modal-artist"></span></li>
+                            <li><strong>License:</strong> <span id="modal-license"></span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </div>
-
-        <section id="header-trivial">
-            <div id="title-header-trivial">
-                <h1>SPACE TRIVIAL</h1>
-            </div>
-            <h3 id="subtitle-header-trivial">Show off your knowledge of the cosmos. Take the challenge or filter for questions about your chosen planet using the menu.</h3>
-            <div id="filter-header-trivial">
-                <button class="pill pill--active" type="button" id="btn-general">General knowledge</button>
-                <details class="dropdown">
-                <summary class="pill">Choose a planet</summary>
-                    <ul>
-                        <li><button type="button" data-planet="mercury">Mercury</button></li>
-                        <li><button type="button" data-planet="venus">Venus</button></li>
-                        <li><button type="button" data-planet="earth">Earth</button></li>
-                        <li><button type="button" data-planet="mars">Mars</button></li>
-                        <li><button type="button" data-planet="jupiter">Jupiter</button></li>
-                        <li><button type="button" data-planet="saturn">Saturn</button></li>
-                        <li><button type="button" data-planet="uranus">Uranus</button></li>
-                        <li><button type="button" data-planet="neptune">Neptune</button></li>
-                    </ul>
-                </details>                
-            </div>
-        </section>
-
-        <section id="counter-trivial">
-            <div class="stat-trivial">
-                <p class="title-stat-trivial">Progress</p>
-                <p class="value-stat-trivial">1/10</p>
-            </div>
-            <div class="stat-trivial">
-                <p class="title-stat-trivial">Timer</p>
-                <p class="value-stat-trivial value-time">20 s</p>
-            </div>
-            <div class="stat-trivial">
-                <p class="title-stat-trivial">Streak</p>
-                <p class="value-stat-trivial">0</p>
-            </div>
-            <div class="stat-trivial">
-                <p class="title-stat-trivial">Precision</p>
-                <p class="value-stat-trivial">0,0%</p>
-            </div>
-        </section>
-
-        <section id="question-trivial">
-            <div class="progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                <div class="progress-bar"></div>
-            </div>
-            <div id="subtitle-question-trivial">
-                <div id="category-question-trivial">
-                    <p>Space</p>
-                </div>
-                <div id="pointer-question-trivial">
-                    <p>+100 pt</p>
-                </div>
-            </div>
-            <h2 id="promt-question-trivial">Loading questions...</h2>
-            <div id="options-question-trivial">
-                <button class="choice-question-trivial" type="button" disabled>
-                    <span><p class="option-letter">A</p></span><span class="option-text"></span>
-                </button>
-                <button class="choice-question-trivial" type="button" disabled>
-                    <span><p class="option-letter">B</p></span><span class="option-text"></span>
-                </button>
-                <button class="choice-question-trivial" type="button" disabled>
-                    <span><p class="option-letter">C</p></span><span class="option-text"></span>
-                </button>
-                <button class="choice-question-trivial" type="button" disabled>
-                    <span><p class="option-letter">D</p></span><span class="option-text"></span>
-                </button>
-            </div>
-            <div id="answer-question-trivial" aria-live="polite">
-                <div id="clar-answer-question-trivial">
-                    <p id="correct-incorrect"></p>
-                    <p id="explanation"></p>
-                </div>
-                <button id="next-question" type="button">
-                    <p>Next -></p> 
-                </button>
-            </div>
-        </section>
-
-    </section>
-
-    <section class="gallery-more" aria-label="Explore other sections">
-            <div class="more-divider">
-                <span class="divider-line"></span>
-                <h2 class="more-heading">EXPLORE</h2>
-                <span class="divider-line"></span>
-            </div>
-
-            <div class="more-grid">
-                <a href="index.html" class="more-card" data-aos="fade-up">
-                    <img src="media/img/planets.jpg" alt="Explore Planets">
-                    <div class="more-card-overlay">
-                        <h3>PLANETS</h3>
-                    </div>
-                </a>
-
-                <a href="game.html" class="more-card" data-aos="fade-up" data-aos-delay="150">
-                    <img src="media/img/trivia.jpg" alt="Space Trivia Game">
-                    <div class="more-card-overlay">
-                        <h3>GAME</h3>
-                    </div>
-                </a>
-
-                <a href="about.html" class="more-card" data-aos="fade-up" data-aos-delay="300">
-                    <img src="media/img/about.jpg" alt="About ESPLORE-X">
-                    <div class="more-card-overlay">
-                        <h3>ABOUT</h3>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-    <div id="image-modal" class="modal" aria-hidden="true">
-        <div class="modal-backdrop"></div>
-        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <button type="button" id="modal-close" class="modal-close" aria-label="Close modal">&times;</button>
-            <div class="modal-body">
-                <div class="modal-image-wrapper">
-                    <img id="modal-img" src="" alt="">
-                </div>
-                <div class="modal-info">
-                    <h2 id="modal-title"></h2>
-                    <p id="modal-description"></p>
-                    <ul class="modal-meta">
-                        <li><strong>Author / Agency:</strong> <span id="modal-artist"></span></li>
-                        <li><strong>License:</strong> <span id="modal-license"></span></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
+        
+    </main>
 
     <footer id="footer">
         <div class="footer-wrapped">
