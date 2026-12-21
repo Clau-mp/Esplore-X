@@ -18,6 +18,16 @@
     font-size: 5rem;
 }
 
+#CTO-trivial h1 {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    text-align: center;
+    line-height: 1.1;
+}
+#CTO-trivial { font-size: clamp(2rem, 8.5vw, 5.75rem); }
+#CTO-trivial h1 { font-size: 1em; }
+
 /* TITULO */
 
 #header-trivial {
@@ -37,13 +47,11 @@
 }
 
 #header-trivial > #subtitle-header-trivial {
-    display: flex;
-    font-family: var(--main-font);
-    justify-content: center;
     max-width: 640px;
-    margin: 20px 120px 20px;
+    margin: 20px auto;
+    font-family: var(--main-font);
+    font-size: clamp(0.95rem, 2.5vw, 1.125rem);
     text-align: center;
-    font-size: 18px;
     color: var(--blanco);
 }
 
@@ -68,6 +76,17 @@
     height: 38px;
     cursor: pointer;
     transition: 0.35s;
+}
+
+#filter-header-trivial .dropdown ul {
+    width: max-content;
+    min-width: 100%;
+    box-sizing: border-box;
+    padding-right: 1.5rem;
+}
+
+#filter-header-trivial .dropdown li button {
+    white-space: nowrap;
 }
 
 .dropdown { position: relative; }
@@ -106,14 +125,14 @@
   text-align: left;
   cursor: pointer;
 }
-.dropdown li button:hover { background: var(--negro); color: var(--venus); }
+.dropdown li button:hover { background: var(--negro); color: var(--urano); }
 
-#header-trivial > #filter-header-trivial > .pill:hover { border-color: var(--venus); color: var(--venus); }
+#header-trivial > #filter-header-trivial > .pill:hover { border-color: var(--urano); color: var(--urano); }
 #header-trivial > #filter-header-trivial > .pill--active {
     font-weight: 800;
-    color: var(--venus);
+    color: var(--urano);
     background: var(--negro);
-    border-color: var(--venus);
+    border-color: var(--urano);
   }
 
   /* STATS */

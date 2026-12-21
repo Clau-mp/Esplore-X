@@ -15,12 +15,18 @@ var panel = q$("#answer-question-trivial");
 var elResultado = q$("#correct-incorrect");
 var elExplic = q$("#explanation");
 var btnNext = q$("#next-question");
+var btnGeneral = q$("#btn-general");
+var dropdown = q$("#filter-header-trivial .dropdown");
+var resumen = dropdown.querySelector("summary");
+var botonesPlaneta = dropdown.querySelectorAll("[data-planet]");
 var [elProgreso, elTiempo, elRacha, elPrecision] =
   document.querySelectorAll("#counter-trivial .value-stat-trivial");
+var elCategoria = q$("#category-question-trivial p") || q$("#category-question-trivial");
 
 var preguntas = [], opciones = [];
 var actual = 0, aciertos = 0, racha = 0, puntos = 0, restante = TIEMPO;
 var respondido = true, timer = null, carga = 0;
+var planeta = null;
 
 async function iniciar() {
   var estaCarga = ++carga;
@@ -28,7 +34,7 @@ async function iniciar() {
   preguntas = [];
   actual = aciertos = racha = puntos = 0;
   respondido = true;
-  elPregunta.textContent = "Cargando preguntas...";
+  elPregunta.textContent = "Loading questions...";
   elPuntos.textContent = `+${PUNTOS} pt`;
   elTiempo.textContent = `${TIEMPO}s`;
   contOpc.hidden = false;
@@ -45,19 +51,36 @@ async function iniciar() {
     if (!res.ok) throw new Error(res.status);
     var datos = await res.json();
     if (estaCarga !== carga) return;
-    if (!datos.preguntas?.length) throw new Error("Sin preguntas");
-    preguntas = mezclar(datos.preguntas).slice(0, 10).map((p) => ({
-    question: { text: p.pregunta },
-    correctAnswer: p.respuesta_correcta,
-    incorrectAnswers: p.opciones.filter((o) => o !== p.respuesta_correcta),
+
+    var lista = datos.preguntas.filter(
+      (p) => !planeta || p.planet?.toLowerCase() === planeta
+    );
+    if (!lista.length) throw new Error("Sin preguntas");
+
+    preguntas = mezclar(lista).slice(0, 10).map((p) => ({
+      question: { text: p.pregunta },
+      correctAnswer: p.respuesta_correcta,
+      incorrectAnswers: p.opciones.filter((o) => o !== p.respuesta_correcta),
     }));
     mostrar();
   } catch (e) {
     if (estaCarga !== carga) return;
     console.error(e);
-    elPregunta.textContent = "No se pudieron cargar las preguntas.";
-    mostrarPanel("Error de conexión", "Revisa tu conexión y vuelve a intentarlo.", "REINTENTAR");
+    elPregunta.textContent = "The questions could not be loaded.";
+    mostrarPanel("Loading error", "Please try again.", "RETRY");
   }
+}
+
+function elegirFiltro(boton) {
+  planeta = boton ? boton.dataset.planet : null;
+  var nombre = boton ? boton.textContent.trim() : null;
+
+  elCategoria.textContent = nombre || "Space";
+  resumen.textContent = nombre || "Choose a planet";
+  resumen.classList.toggle("pill--active", !!boton);
+  btnGeneral.classList.toggle("pill--active", !boton);
+  dropdown.open = false;
+  iniciar();
 }
 
 function mezclar(lista) {
@@ -148,7 +171,8 @@ function fin() {
 }
 
 botones.forEach((b, i) => b.addEventListener("click", () => responder(i)));
-q$("#btn-general").addEventListener("click", iniciar);
+btnGeneral.addEventListener("click", () => elegirFiltro(null));
+botonesPlaneta.forEach((b) => b.addEventListener("click", () => elegirFiltro(b)));
 btnNext.addEventListener("click", () => {
   if (!preguntas.length) return iniciar();
   actual++;
