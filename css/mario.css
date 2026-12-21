@@ -318,12 +318,6 @@ body {
     color: var(--blanco);
 }
 
-.more-card-overlay p {
-    font-family: var(--main-font);
-    font-size: 0.9rem;
-    color: var(--mercurio);
-}
-
 /* MODAL DE DETALLE */
 
 .modal {
@@ -727,12 +721,6 @@ body {
     margin-top: 0.25rem;
 }
 
-.team-role {
-    font-family: var(--main-font);
-    font-size: 0.95rem;
-    color: var(--mercurio);
-}
-
 /* RESPONSIVE TABLET (768px) */
 
 @media (min-width: 768px) {
@@ -809,7 +797,4 @@ body {
         font-size: 1.75rem;
     }
 
-    .team-role {
-        font-size: 1.05rem;
-    }
 }
