@@ -7,6 +7,38 @@
     if (!intro) return;
 
 
+    /* COMPROBAR TIPO DE NAVEGACIÓN */
+
+    const parameters = new URLSearchParams(window.location.search);
+
+    const navigation = performance.getEntriesByType("navigation")[0];
+
+
+    /* OMITIR INTRO */
+
+    if (parameters.get("skipIntro") === "true" ||
+        navigation?.type === "back_forward") {
+
+        intro.remove();
+
+        parameters.delete("skipIntro");
+
+        const query = parameters.toString();
+
+        window.history.replaceState(
+            window.history.state,
+            "",
+            window.location.pathname +
+            (query ? "?" + query : "") +
+            window.location.hash
+        );
+
+        return;
+
+    }
+
+
+
     /* COMPROBAR GSAP */
 
     if (typeof gsap === "undefined") {
