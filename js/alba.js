@@ -111,6 +111,8 @@ function responder(i) {
     actual === preguntas.length - 1 ? "VER RESULTADO" : "NEXT"
   );
   actualizarStats(true);
+
+  elResultado.classList.toggle("es-correcta", acierto);
 }
 
 function mostrarPanel(titulo, texto, boton) {

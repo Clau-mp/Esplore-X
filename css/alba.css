@@ -1,3 +1,8 @@
+:root{
+    --acierto: #54FF73;
+    --error: #ff3939;
+}
+
 #game {
     padding: 0 24px 0;
     max-width: 920px;
@@ -217,7 +222,8 @@
     font-family: var(--main-font-extraBold);
     font-weight: 700;
     font-size: 18px;
-    color: var(--marte);
+    color: var(--error);
+    margin-bottom: 10px;
 }
 
 #answer-question-trivial > #clar-answer-question-trivial {
@@ -238,6 +244,10 @@
     padding: 10px 32px;
     cursor: pointer;
     transition: 0.35s;
+}
+
+#answer-question-trivial > #clar-answer-question-trivial > #correct-incorrect.es-correcta {
+    color: var(--acierto);
 }
 
 #answer-question-trivial > #next-question:hover {background: 50%; color: var(--urano);}
