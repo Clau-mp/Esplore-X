@@ -4,219 +4,412 @@
 
 $(document).ready(function () {
 
+
+    /* ANIMACIONES AOS */
+
     if (typeof AOS !== "undefined") {
+
         AOS.init({
             duration: 700,
             once: true
         });
+
     }
 
-    if (typeof Typed !== "undefined" && $("#typed-space").length > 0) {
-    new Typed("#typed-space", {
-        strings: ["SPACE", "PLANETS", "NEBULAE", "GALAXIES", "COSMOS"],
-        typeSpeed: 80,
-        backSpeed: 45,
-        backDelay: 1800,
-        loop: true
-        });
-    }
 
-    if ($("#gallery-grid").length === 0) {
-        return;
-    }
+    /* COMPROBAR GALERÍA */
 
-    var busquedaActual = "Solar System";
-    var offsetActual = 0;
-    var fotosGuardadas = {}; 
+    if ($("#gallery-grid").length === 0) return;
+
+
+    /* VARIABLES */
+
+    let busquedaActual = "Solar System";
+    let offsetActual = 0;
+    let fotosGuardadas = {};
+    let ultimaPeticion = 0;
+
+    const contenedor = $("#gallery-grid");
+    const botonMas = $("#load-more-btn");
+
+
+    /* LIMPIAR TEXTO DE LA API */
 
     function limpiarTexto(htmlTexto) {
-        if (!htmlTexto) {
-            return "";
-        }
-        return $("<div>").html(htmlTexto).text().trim();
+
+        if (!htmlTexto) return "";
+
+        const plantilla = document.createElement("template");
+
+        plantilla.innerHTML = htmlTexto;
+
+        return plantilla.content.textContent.trim();
+
     }
 
-    /* PRINCIPAL fetch */
-    function cargarImagenes(busqueda, limite, offset, esCargarMas) {
-        var contenedor = $("#gallery-grid");
 
-        //  Carga
-        if (!esCargarMas) {
-            $("#gallery-grid").empty();
-            $("#gallery-status").html("<p>Connecting to deep space...</p>");
-            $("#load-more-btn").hide();
-        } else {
-            $("#load-more-btn").text("LOADING...");
-        }
+    /* CARGAR IMÁGENES DESDE WIKIMEDIA COMMONS */
 
-        // URL Wikimedia Commons con tematica espacial
-        var consultaEspacial = "filetype:bitmap (space) " + busqueda;
+    function cargarImagenes() {
 
-        var url = "https://commons.wikimedia.org/w/api.php" +
+        ultimaPeticion++;
+
+        const peticion = ultimaPeticion;
+
+        const limite = offsetActual === 0 ? 12 : 6;
+
+
+        /* MOSTRAR ESTADO DE CARGA */
+
+        showLoading();
+
+        botonMas.prop("hidden", true);
+
+
+        /* URL DE LA API */
+
+        const consultaEspacial = "filetype:bitmap (space) " + busquedaActual;
+
+        const url = "https://commons.wikimedia.org/w/api.php" +
             "?action=query" +
             "&generator=search" +
             "&gsrnamespace=6" +
             "&gsrsearch=" + encodeURIComponent(consultaEspacial) +
             "&gsrlimit=" + limite +
-            "&gsroffset=" + offset +
+            "&gsroffset=" + offsetActual +
             "&prop=imageinfo" +
             "&iiprop=url|extmetadata" +
             "&iiurlwidth=600" +
             "&format=json" +
             "&origin=*";
 
-        fetch(url)
-            .then(function (respuesta) {
-                return respuesta.json();
-            })
-            .then(function (datos) {
-                $("#gallery-status").empty();
-                $("#load-more-btn").text("LOAD MORE").show();
 
-                // Vacio
-                if (!datos.query || !datos.query.pages) {
-                    if (!esCargarMas) {
-                        $("#gallery-status").html("<p>No space images found for \"" + busqueda + "\". Try another term!</p>");
-                    }
-                    return;
+        /* PETICIÓN A LA API */
+
+        fetch(url)
+
+            .then(function (respuesta) {
+
+                if (!respuesta.ok) {
+
+                    throw new Error("Connection error");
+
                 }
 
-                var paginas = datos.query.pages;
-                var ids = Object.keys(paginas);
+                return respuesta.json();
 
-                // Con datos
-                for (var i = 0; i < ids.length; i++) {
-                    var pagina = paginas[ids[i]];
+            })
 
-                    if (!pagina.imageinfo || pagina.imageinfo.length === 0) {
-                        continue;
+            .then(function (datos) {
+
+                /* IGNORAR BÚSQUEDAS ANTERIORES */
+
+                if (peticion !== ultimaPeticion) return;
+
+
+                /* COMPROBAR ERRORES DE LA API */
+
+                if (datos.error) {
+
+                    throw new Error("API error");
+
+                }
+
+
+                /* OCULTAR ESTADO DE CARGA */
+
+                hideStates();
+
+
+                /* COMPROBAR SI HAY RESULTADOS */
+
+                if (!datos.query || !datos.query.pages) {
+
+                    if (contenedor.children().length === 0) {
+
+                        showEmpty();
+
                     }
 
-                    var info = pagina.imageinfo[0];
-                    var meta = info.extmetadata || {};
+                    return;
 
-                    var tituloLimpio = pagina.title
+                }
+
+
+                /* OBTENER IMÁGENES */
+
+                const paginas = datos.query.pages;
+
+                const ids = Object.keys(paginas);
+
+
+                /* GENERAR TARJETAS */
+
+                for (let i = 0; i < ids.length; i++) {
+
+                    const pagina = paginas[ids[i]];
+
+                    if (!pagina.imageinfo || pagina.imageinfo.length === 0) {
+
+                        continue;
+
+                    }
+
+                    const info = pagina.imageinfo[0];
+
+                    if (!info.url) continue;
+
+                    const meta = info.extmetadata || {};
+
+
+                    /* INFORMACIÓN DE LA IMAGEN */
+
+                    const tituloLimpio = pagina.title
                         .replace("File:", "")
                         .replace(/\.[^/.]+$/, "");
 
-                    var descripcion = meta.ImageDescription
+                    const descripcion = meta.ImageDescription
                         ? limpiarTexto(meta.ImageDescription.value)
                         : "Space photograph from Wikimedia Commons.";
 
-                    var artista = meta.Artist
+                    const artista = meta.Artist
                         ? limpiarTexto(meta.Artist.value)
-                        : "NASA / ESA / Wikimedia Commons";
+                        : "Unknown author";
 
-                    var licencia = meta.LicenseShortName
+                    const licencia = meta.LicenseShortName
                         ? limpiarTexto(meta.LicenseShortName.value)
-                        : "Public Domain";
+                        : "License unavailable";
 
-                    var imagenMini = info.thumburl || info.url;
-                    var imagenGrande = info.url;
+                    const imagenMini = info.thumburl || info.url;
 
-                    // Datos modal
+                    const imagenGrande = info.url;
+
+
+                    /* GUARDAR DATOS PARA EL MODAL */
+
                     fotosGuardadas[pagina.pageid] = {
+
                         titulo: tituloLimpio,
                         descripcion: descripcion,
                         artista: artista,
                         licencia: licencia,
                         imagen: imagenGrande
+
                     };
 
-                    var tarjeta =
-                        "<article class='gallery-card' data-id='" + pagina.pageid + "' data-aos='fade-up'>" +
-                            "<img src='" + imagenMini + "' alt='" + tituloLimpio + "' loading='lazy'>" +
-                            "<div class='gallery-card-overlay'>" +
-                                "<h3 class='gallery-card-title'>" + tituloLimpio + "</h3>" +
-                            "</div>" +
-                        "</article>";
+
+                    /* CREAR TARJETA */
+
+                    const tarjeta = $("<article>")
+                        .addClass("gallery-card")
+                        .attr("data-id", pagina.pageid)
+                        .attr("data-aos", "fade-up");
+
+
+                    /* CREAR IMAGEN */
+
+                    const imagen = $("<img>")
+                        .attr("src", imagenMini)
+                        .attr("alt", tituloLimpio)
+                        .attr("loading", "lazy");
+
+
+                    /* CREAR INFORMACIÓN DE LA TARJETA */
+
+                    const overlay = $("<div>")
+                        .addClass("gallery-card-overlay");
+
+                    const titulo = $("<h3>")
+                        .addClass("gallery-card-title")
+                        .text(tituloLimpio);
+
+
+                    /* INSERTAR TARJETA EN LA GALERÍA */
+
+                    overlay.append(titulo);
+
+                    tarjeta.append(imagen, overlay);
 
                     contenedor.append(tarjeta);
+
                 }
+
+
+                /* MOSTRAR ESTADO SIN RESULTADOS */
+
+                if (contenedor.children().length === 0) {
+
+                    showEmpty();
+
+                    return;
+
+                }
+
+
+                /* COMPROBAR SI HAY MÁS IMÁGENES */
+
+                if (datos.continue &&
+                    typeof datos.continue.gsroffset === "number") {
+
+                    offsetActual = datos.continue.gsroffset;
+
+                    botonMas.prop("hidden", false);
+
+                }
+
+
+                /* ACTUALIZAR ANIMACIONES */
 
                 if (typeof AOS !== "undefined") {
-                    AOS.refresh();
+
+                    AOS.refreshHard();
+
                 }
+
             })
 
+
+            /* ERROR DE CONEXIÓN */
+
             .catch(function () {
-                // Error
-                $("#load-more-btn").text("MORE");
-                $("#gallery-status").html(
-                    "<p class='status-error'>Sorry, you returned to Earth. Could not load space images.</p>"
-                );
+
+                if (peticion !== ultimaPeticion) return;
+
+                showError();
+
+                botonMas.prop("hidden", true);
+
             });
+
     }
 
-    /* CARGA DE FOTOS */
-    cargarImagenes(busquedaActual, 12, 0, false);
-    offsetActual = 12;
+
+    /* REALIZAR NUEVA BÚSQUEDA */
+
+    function nuevaBusqueda(texto) {
+
+        busquedaActual = texto;
+
+        offsetActual = 0;
+
+        fotosGuardadas = {};
+
+        contenedor.empty();
+
+        cargarImagenes();
+
+    }
+
+
+    /* CARGA INICIAL */
+
+    cargarImagenes();
+
 
     /* FILTROS */
+
     $(".filter-btn").on("click", function () {
+
         $(".filter-btn").removeClass("active");
+
         $(this).addClass("active");
 
-        busquedaActual = $(this).attr("data-category");
-        offsetActual = 12;
         $("#gallery-search-input").val("");
 
-        cargarImagenes(busquedaActual, 12, 0, false);
+        const categoria = $(this).attr("data-category");
+
+        nuevaBusqueda(categoria);
+
     });
+
 
     /* BUSCADOR */
+
     $("#gallery-search-form").on("submit", function (event) {
+
         event.preventDefault();
 
-        var texto = $("#gallery-search-input").val().trim();
-        if (texto === "") {
-            return;
-        }
+        const texto = $("#gallery-search-input").val().trim();
+
+        if (texto === "") return;
 
         $(".filter-btn").removeClass("active");
-        busquedaActual = texto;
-        offsetActual = 12;
 
-        cargarImagenes(busquedaActual, 12, 0, false);
+        nuevaBusqueda(texto);
+
     });
 
-    /* BOTÓN LOAD MORE */
-    $("#load-more-btn").on("click", function () {
-        cargarImagenes(busquedaActual, 6, offsetActual, true);
-        offsetActual = offsetActual + 6;
-    });
 
-    /* ABRIR DETALLE */
+    /* BOTÓN CARGAR MÁS IMÁGENES */
+
+    botonMas.on("click", cargarImagenes);
+
+
+    /* BOTÓN REINTENTAR CONEXIÓN */
+
+    $(".state-retry").on("click", cargarImagenes);
+
+
+    /* ABRIR DETALLE DE LA IMAGEN */
+
     $(document).on("click", ".gallery-card", function () {
-        var id = $(this).attr("data-id");
-        var foto = fotosGuardadas[id];
 
-        if (!foto) {
-            return;
-        }
+        const id = $(this).attr("data-id");
 
-        $("#modal-img").attr("src", foto.imagen).attr("alt", foto.titulo);
+        const foto = fotosGuardadas[id];
+
+        if (!foto) return;
+
+        $("#modal-img")
+            .attr("src", foto.imagen)
+            .attr("alt", foto.titulo);
+
         $("#modal-title").text(foto.titulo);
+
         $("#modal-description").text(foto.descripcion);
+
         $("#modal-artist").text(foto.artista);
+
         $("#modal-license").text(foto.licencia);
 
-        $("#image-modal").addClass("open").attr("aria-hidden", "false");
+        $("#image-modal")
+            .addClass("open")
+            .attr("aria-hidden", "false");
+
         $("body").addClass("menu-open");
+
     });
 
+
     /* CERRAR MODAL */
+
     function cerrarModal() {
-        $("#image-modal").removeClass("open").attr("aria-hidden", "true");
+
+        $("#image-modal")
+            .removeClass("open")
+            .attr("aria-hidden", "true");
+
         $("body").removeClass("menu-open");
+
     }
+
+
+    /* CERRAR AL PULSAR FUERA O EN LA CRUZ */
 
     $("#modal-close, .modal-backdrop").on("click", cerrarModal);
 
+
+    /* CERRAR CON ESC */
+
     $(document).on("keydown", function (event) {
-        if (event.key === "Escape" && $("#image-modal").hasClass("open")) {
+
+        if (event.key === "Escape" &&
+            $("#image-modal").hasClass("open")) {
+
             cerrarModal();
+
         }
+
     });
 
 });

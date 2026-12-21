@@ -122,24 +122,6 @@ body {
     transform: var(--btn-scale-transition);
 }
 
-/* ESTADOS DE LA API (CARGANDO, ERROR, VACÍO) */
-
-.gallery-status {
-    text-align: center;
-    font-family: var(--main-font);
-    font-size: 1rem;
-    color: var(--mercurio);
-    margin: 1rem 0 2rem;
-}
-
-.gallery-status:empty {
-    display: none;
-}
-
-.gallery-status .status-error {
-    color: var(--marte);
-    font-family: var(--main-font-extraBold);
-}
 
 /* REJILLA PRINCIPAL DE IMÁGENES */
 
