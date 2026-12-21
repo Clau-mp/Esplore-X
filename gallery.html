@@ -70,17 +70,105 @@
         </section>
 
         <!-- REJILLA PRINCIPAL DE IMÁGENES -->
+
         <section class="gallery-content" aria-label="Space photo gallery">
-            <!-- Contenedor estados -->
-            <div id="gallery-status" class="gallery-status" aria-live="polite"></div>
-
-            <!-- JS tarjetas     -->
+        
+            <!-- TARJETAS GENERADAS DESDE LA API -->
+        
             <div id="gallery-grid" class="gallery-grid"></div>
-
-            <!-- Botón para cargar más fotos de la API -->
-            <div class="load-more-container">
-                <button type="button" id="load-more-btn" class="load-more-btn">LOAD MORE PHOTOS</button>
+        
+        
+            <!-- ESTADOS DE LA API -->
+        
+            <div class="api-states"
+                aria-live="polite"
+                aria-atomic="true">
+        
+        
+                <!-- CARGANDO -->
+        
+                <div class="api-state" id="state-loading" hidden>
+                
+                    <img src="media/img/logo.svg"
+                        alt=""
+                        class="state-logo">
+                
+                    <h2 class="state-title">
+                        SEARCHING THE UNIVERSE
+                    </h2>
+                
+                    <div class="loading-dots" aria-hidden="true">
+                    
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    
+                    </div>
+                
+                </div>
+            
+            
+                <!-- SIN RESULTADOS -->
+            
+                <div class="api-state" id="state-empty" hidden>
+                
+                    <img src="media/img/astronaut.svg"
+                        alt=""
+                        class="state-illustration">
+                
+                    <h2 class="state-title">
+                        LOST IN SPACE
+                    </h2>
+                
+                    <p class="state-description">
+                        WE COULDN'T FIND ANYTHING MATCHING YOUR SEARCH.
+                        TRY ANOTHER PLANET OR KEYWORD.
+                    </p>
+                
+                </div>
+            
+            
+                <!-- ERROR DE CONEXIÓN -->
+            
+                <div class="api-state" id="state-error" hidden>
+                
+                    <img src="media/img/satellite.svg"
+                        alt=""
+                        class="state-illustration">
+                
+                    <h2 class="state-title">
+                        SIGNAL LOST
+                    </h2>
+                
+                    <p class="state-description">
+                        WE'VE LOST CONTACT WITH EARTH.
+                        PLEASE TRY AGAIN.
+                    </p>
+                
+                    <button class="state-retry" type="button">
+                        TRY AGAIN
+                    </button>
+                
+                </div>
+            
             </div>
+        
+        
+            <!-- BOTÓN CARGAR MÁS IMÁGENES -->
+        
+            <div class="load-more-container">
+            
+                <button type="button"
+                    id="load-more-btn"
+                    class="load-more-btn"
+                    hidden>
+            
+                    LOAD MORE PHOTOS
+            
+                </button>
+            
+            </div>
+        
         </section>
 
         <!-- SECCIÓN OTROS APARTADOS -->
