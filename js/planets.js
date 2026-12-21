@@ -348,8 +348,231 @@ $(function(){
     initPlanetHero();
 });
 
+// Carrusel
 
-$(" #hero-planet-title, .planet-title").toggleClass(
-    "long-title",
-    data.name.length >= 7
-);
+(function($){
+    const Valid_img = /\.(jpe?g|png|webp)$/i;
+
+    function renderPhotos($track, urls){
+        $track.empty();
+
+        const bucle = [...urls, ...urls];
+        const fragment = document.createDocumentFragment();
+
+        bucle.forEach((src) => {
+            const card = document.createElement("div");
+            card.className = "planets-gallery-carrusel-item";
+
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = "";
+            img.loading = "lazy";
+            img.decoding = "async";
+
+            card.appendChild(img);
+            fragment.appendChild(card);
+        });
+        $track[0].appendChild(fragment);
+    }
+
+    async function  cargarCarruselPlaneta(planet, heroData) {
+        const key = String(planet || "earth").toLowerCase().trim();
+        const trackGalery = $("#planets-gallery-carrusel-track");
+
+        if(!trackGalery.length) return;
+        
+        const ask = `filetype:bitmap (space) ${key}`;
+        const url = "https://commons.wikimedia.org/w/api.php" + "?action=query&format=json&origin=*" + "&generator=search&gsrnamespace=6&gsrlimit=14" + `&gsrsearch=${encodeURIComponent(ask)}` + "&prop=imageinfo&iiprop=url&iiurlwidth=800";
+
+        try{
+            const res = await fetch(url);
+            if(!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
+
+            const urls = [...new Set(
+                pages
+                .map((p) => p?.imageinfo?.[0]?.thumburl || p?.imageinfo?.[0]?.url)
+                .filter((src) => src && Valid_img.test(src.split("?")[0]))
+            )];
+            if (!urls.length){
+                trackGalery.empty(); return
+            }
+            while (urls.length < 4){
+                urls.push(urls[urls.length % urls.length]);
+            }
+            renderPhotos(trackGalery, urls);
+        } catch (_err){
+            trackGalery.empty();
+        }
+    }
+    $(document).on("planet-hero:ready", function (_event, payload){
+        if (!payload || !payload.planet) return;
+        cargarCarruselPlaneta(payload.planet, payload.data || {});
+    });
+})(jQuery);
+
+/* DATOS DE LOS PLANETAS */
+
+const planetData = {
+
+    mercury: {
+        radius: "2,439",
+        gravity: "3.70",
+        temperature: "167",
+        orbit: "88",
+        orbitUnit: "DAYS",
+        moons: "0",
+        position: "01",
+        color: "--mercurio"
+    },
+
+    venus: {
+        radius: "6,052",
+        gravity: "8.87",
+        temperature: "464",
+        orbit: "225",
+        orbitUnit: "DAYS",
+        moons: "0",
+        position: "02",
+        color: "--venus"
+    },
+
+    earth: {
+        radius: "6,371",
+        gravity: "9.80",
+        temperature: "15",
+        orbit: "365",
+        orbitUnit: "DAYS",
+        moons: "1",
+        position: "03",
+        color: "--tierra"
+    },
+
+    mars: {
+        radius: "3,390",
+        gravity: "3.71",
+        temperature: "-65",
+        orbit: "687",
+        orbitUnit: "DAYS",
+        moons: "2",
+        position: "04",
+        color: "--marte"
+    },
+
+    jupiter: {
+        radius: "69,911",
+        gravity: "24.79",
+        temperature: "-110",
+        orbit: "11.86",
+        orbitUnit: "YEARS",
+        moons: "115",
+        position: "05",
+        color: "--jupiter"
+    },
+
+    saturn: {
+        radius: "58,232",
+        gravity: "10.44",
+        temperature: "-140",
+        orbit: "29.45",
+        orbitUnit: "YEARS",
+        moons: "293",
+        position: "06",
+        color: "--saturno"
+    },
+
+    uranus: {
+        radius: "25,362",
+        gravity: "8.87",
+        temperature: "-195",
+        orbit: "84",
+        orbitUnit: "YEARS",
+        moons: "29",
+        position: "07",
+        color: "--urano"
+    },
+
+    neptune: {
+        radius: "24,622",
+        gravity: "11.15",
+        temperature: "-200",
+        orbit: "164.79",
+        orbitUnit: "YEARS",
+        moons: "16",
+        position: "08",
+        color: "--neptuno"
+    }
+
+};
+
+
+/* MOSTRAR DATOS DEL PLANETA */
+
+function showPlanetData() {
+
+    const section = document.querySelector(".planet-data");
+
+    if (!section) return;
+
+
+    /* OBTENER PLANETA DESDE LA URL */
+
+    const parameters = new URLSearchParams(window.location.search);
+
+    let planet = (parameters.get("planet") || "earth")
+        .toLowerCase()
+        .trim();
+
+
+    /* COMPROBAR QUE EL PLANETA EXISTE */
+
+    if (!Object.hasOwn(planetData, planet)) {
+
+        planet = "earth";
+
+    }
+
+    const data = planetData[planet];
+
+
+    /* ACTUALIZAR COLOR */
+
+    section.style.setProperty("--data-color", `var(${data.color})`);
+
+
+    /* ACTUALIZAR DATOS */
+
+    document.querySelector("#data-radius").textContent = data.radius;
+
+    document.querySelector("#data-gravity").textContent = data.gravity;
+
+    document.querySelector("#data-temperature").textContent = data.temperature;
+
+    document.querySelector("#data-orbit").textContent = data.orbit;
+
+    document.querySelector("#data-orbit-unit").textContent = data.orbitUnit;
+
+    document.querySelector("#data-moons").textContent = data.moons;
+
+    document.querySelector("#data-position").textContent = data.position;
+
+}
+
+$(function (){
+    if (typeof AOS !== "undefined"){
+        AOS.init({
+            once: true,
+            duration: 650,
+            offset:40
+
+        });
+    }
+    initPlanetHero();
+});
+$(document).on("planet-hero:ready", function(){
+    if(typeof AOS === "undefined") return;
+    requestAnimationFrame(function(){
+        AOS.refreshHard();
+    });
+});
