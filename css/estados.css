@@ -1,0 +1,309 @@
+/* PÁGINA DE PRUEBA */
+
+.states-page {
+    background-color: var(--negro);
+}
+
+
+/* ESTADOS DE LA API */
+
+.api-states {
+    width: 100%;
+    color: var(--blanco);
+}
+
+.api-state {
+    width: 100%;
+    min-height: 22rem;
+    padding: 3rem 5%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    animation: state-entry 0.5s ease;
+}
+
+
+/* OCULTAR ESTADOS INACTIVOS */
+
+.api-state[hidden] {
+    display: none;
+}
+
+
+/* LOGO DE CARGA */
+
+.state-logo {
+    display: block;
+
+    width: 7rem;
+    height: auto;
+
+    margin-bottom: 1.5rem;
+
+    animation: rotate-logo 3s linear infinite;
+}
+
+
+/* ILUSTRACIONES DE LOS ESTADOS */
+
+.state-illustration {
+    display: block;
+
+    width: 12rem;
+    max-width: 100%;
+    height: auto;
+
+    margin-bottom: 1.5rem;
+}
+
+
+/* TÍTULOS */
+
+.state-title {
+    font-family: var(--title-font);
+    font-size: 1.15rem;
+    font-weight: normal;
+    line-height: 1.4;
+
+    text-transform: uppercase;
+    color: var(--blanco);
+}
+
+
+/* DESCRIPCIÓN */
+
+.state-description {
+    max-width: 24rem;
+    margin-top: 1rem;
+
+    font-family: var(--main-font);
+    font-size: 0.95rem;
+    line-height: 1.6;
+
+    color: var(--mercurio);
+}
+
+
+/* PUNTOS DE CARGA */
+
+.loading-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+
+    margin-top: 1.5rem;
+}
+
+.loading-dots span {
+    width: 0.45rem;
+    height: 0.45rem;
+
+    border-radius: 50%;
+    background-color: var(--blanco);
+
+    animation: loading-dots 1.2s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+
+/* BOTÓN DE REINTENTAR */
+
+.state-retry {
+    margin-top: 2rem;
+    padding: 0.9rem 2rem;
+
+    background-color: transparent;
+
+    border: 0.125rem solid var(--blanco);
+    border-radius: 5rem;
+
+    font-family: var(--main-font-extraBold);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+
+    color: var(--blanco);
+    cursor: pointer;
+
+    transition: var(--background-color-transition),
+                var(--color-transition),
+                var(--transform-transition);
+}
+
+.state-retry:hover {
+    background-color: var(--blanco);
+    color: var(--negro);
+}
+
+.state-retry:active {
+    transform: scale(0.96);
+}
+
+
+/* ANIMACIÓN DE ENTRADA */
+
+@keyframes state-entry {
+
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ANIMACIÓN DEL LOGO */
+
+@keyframes rotate-logo {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* ANIMACIÓN DE LOS PUNTOS */
+
+@keyframes loading-dots {
+
+    0%, 100% {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-0.4rem);
+    }
+
+}
+
+
+/* RESPONSIVE TABLET */
+
+@media (min-width: 768px) {
+
+    .api-state {
+        min-height: 28rem;
+        padding: 4rem 5%;
+    }
+
+    .state-logo {
+        width: 9rem;
+    }
+
+    .state-illustration {
+        width: 15rem;
+        margin-bottom: 2rem;
+    }
+
+    .state-title {
+        font-size: 1.7rem;
+    }
+
+    .state-description {
+        max-width: 32rem;
+        font-size: 1.1rem;
+    }
+
+    .state-retry {
+        padding: 1rem 2.5rem;
+        font-size: 1rem;
+    }
+
+}
+
+
+/* RESPONSIVE DESKTOP */
+
+@media (min-width: 1024px) {
+
+    .api-state {
+        min-height: 32rem;
+        padding: 5rem 5%;
+    }
+
+    .state-logo {
+        width: 11rem;
+    }
+
+    .state-illustration {
+        width: 18rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .state-title {
+        font-size: 2.2rem;
+    }
+
+    .state-description {
+        font-size: 1.2rem;
+    }
+
+    .state-retry {
+        padding: 1.1rem 3rem;
+        font-size: 1.1rem;
+    }
+
+}
+
+
+/* =================================================== */
+
+
+/* BOTONES DE PRUEBA */
+
+.state-test {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+
+    padding: 2rem 5%;
+}
+
+.state-test button {
+    background-color: transparent;
+
+    border: 1px solid var(--blanco);
+    border-radius: 5rem;
+
+    padding: 0.75rem 1.25rem;
+
+    color: var(--blanco);
+
+    font-family: var(--main-font);
+    font-size: 0.9rem;
+
+    cursor: pointer;
+
+    transition: var(--background-color-transition),
+                var(--color-transition);
+}
+
+.state-test button:hover {
+    background-color: var(--blanco);
+    color: var(--negro);
+}
