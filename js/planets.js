@@ -348,8 +348,74 @@ $(function(){
     initPlanetHero();
 });
 
+// Carrusel
+
+(function($){
+    const Valid_img = /\.(jpe?g|png|webp)$/i;
+
+    function renderPhotos($track, urls){
+        $track.empty();
+
+        const bucle = [...urls, ...urls];
+        const fragment = document.createDocumentFragment();
+
+        bucle.forEach((src) => {
+            const card = document.createElement("div");
+            card.className = "planets-gallery-carrusel-item";
+
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = "";
+            img.loading = "lazy";
+            img.decoding = "async";
+
+            card.appendChild(img);
+            fragment.appendChild(card);
+        });
+        $track[0].appendChild(fragment);
+    }
+
+    async function  cargarCarruselPlaneta(planet, heroData) {
+        const key = String(planet || "earth").toLowerCase().trim();
+        const trackGalery = $("#planets-gallery-carrusel-track");
+
+        if(!trackGalery.length) return;
+        
+        const ask = `filetype:bitmap (space) ${key}`;
+        const url = "https://commons.wikimedia.org/w/api.php" + "?action=query&format=json&origin=*" + "&generator=search&gsrnamespace=6&gsrlimit=14" + `&gsrsearch=${encodeURIComponent(ask)}` + "&prop=imageinfo&iiprop=url&iiurlwidth=800";
+
+        try{
+            const res = await fetch(url);
+            if(!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
+
+            const urls = [...new Set(
+                pages
+                .map((p) => p?.imageinfo?.[0]?.thumburl || p?.imageinfo?.[0]?.url)
+                .filter((src) => src && Valid_img.test(src.split("?")[0]))
+            )];
+            if (!urls.length){
+                trackGalery.empty(); return
+            }
+            while (urls.length < 4){
+                urls.push(urls[urls.length % urls.length]);
+            }
+            renderPhotos(trackGalery, urls);
+        } catch (_err){
+            trackGalery.empty();
+        }
+    }
+    $(document).on("planet-hero:ready", function (_event, payload){
+        if (!payload || !payload.planet) return;
+        cargarCarruselPlaneta(payload.planet, payload.data || {});
+    });
+})(jQuery);
 
 $(" #hero-planet-title, .planet-title").toggleClass(
     "long-title",
     data.name.length >= 7
 );
+
+
+ AOS.init();

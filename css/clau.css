@@ -263,6 +263,58 @@ body{
     color: var(--blanco);
 }
 
+.planets-gallery-carrusel{
+    width: 100%;
+    padding: 1.25rem 0;
+    overflow: hidden;
+}
+.planets-gallery-carrusel-viewport{
+    width: 100%;
+    overflow: hidden;
+}
+.planets-gallery-carrusel-track{
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: max-content;
+    animation: planet-carrusel-scroll 30s linear infinite;
+    will-change: transform;
+}
+.planets-gallery-carrusel-viewport:hover .planets-gallery-carrusel-track{
+    animation-play-state: paused;
+}
+.planets-gallery-carrusel-item{
+    flex: 0 0 auto;
+    width: clamp(14rem, 72vw, 17rem);
+    aspect-ratio: 4 / 3;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background: var(--blanco);
+}
+.planets-gallery-carrusel-item img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
+@keyframes planet-carrusel-scroll {
+    0%{
+        transform:translateX(0);
+    }
+    100%{
+        transform:translateX(-50%);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .planets-gallery-carrusel-track{
+        animation: none;
+        width: 100%;
+        overflow-x: auto;
+    }
+}
+
 /* Tablet */
 
 @media (min-width:768px) {
@@ -357,6 +409,18 @@ body{
         max-width: 36rem;
    }
 
+   .planets-gallery-carrusel{
+    padding: 1.75rem 0;
+   }
+   .planets-gallery-carrusel-track{
+        gap: 1rem;
+        animation-duration: 36s;
+   }
+   .planets-gallery-carrusel-item{
+    width: clamp(15rem, 34vw, 19rem);
+    border-radius: 0.625rem;
+   }
+
 
 }
 
@@ -383,7 +447,7 @@ body{
    .hero-planets-intro{
        margin-top: -10.5rem;
     }
-   .hero-planet-into-title{
+   .hero-planet-intro-title{
         font-size: 1.8rem;
     }
    .hero-planet-intro{
@@ -448,5 +512,23 @@ body{
         font-size: 1rem;
         max-width: 60rem;
     }
+    .planets-gallery-carrusel{
+        padding: 2.25rem 0;
+    }
+    .planets-gallery-carrusel-track{
+        gap: 1.25rem;
+        animation-duration: 42s;
+    }
+    .planets-gallery-carrusel-item{
+        width: clamp(17rem, 24vw, 22.5rem);
+    }
+    @keyframes planet-carrusel-scroll {
+        0%{
+            transform: translateX(0);
+        }100%{
+            transform: translateX(-50%);
+        }
+    }
+    
 
 }
