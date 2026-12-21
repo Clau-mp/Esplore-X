@@ -1,0 +1,1108 @@
+{
+  "tema": "Space",
+  "preguntas": [
+    {
+      "id": 1,
+      "pregunta": "Which is the largest planet in the solar system?",
+      "opciones": [
+        "Saturn",
+        "Jupiter",
+        "Neptune",
+        "Uranus"
+      ],
+      "respuesta_correcta": "Jupiter",
+      "planet": "Jupiter"
+    },
+    {
+      "id": 2,
+      "pregunta": "Which planet is closest to the Sun?",
+      "opciones": [
+        "Venus",
+        "Mars",
+        "Mercury",
+        "Earth"
+      ],
+      "respuesta_correcta": "Mercury",
+      "planet": "Mercury"
+    },
+    {
+      "id": 3,
+      "pregunta": "Which is the hottest planet in the solar system?",
+      "opciones": [
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter"
+      ],
+      "respuesta_correcta": "Venus",
+      "planet": "Venus"
+    },
+    {
+      "id": 4,
+      "pregunta": "Which planet is known as the Red Planet?",
+      "opciones": [
+        "Mars",
+        "Jupiter",
+        "Venus",
+        "Saturn"
+      ],
+      "respuesta_correcta": "Mars",
+      "planet": "Mars"
+    },
+    {
+      "id": 5,
+      "pregunta": "What is the name of our galaxy?",
+      "opciones": [
+        "Andromeda",
+        "Triangulum",
+        "Milky Way",
+        "Sombrero"
+      ],
+      "respuesta_correcta": "Milky Way"
+    },
+    {
+      "id": 6,
+      "pregunta": "What type of celestial body is the Sun?",
+      "opciones": [
+        "A planet",
+        "A star",
+        "A comet",
+        "A nebula"
+      ],
+      "respuesta_correcta": "A star"
+    },
+    {
+      "id": 7,
+      "pregunta": "Roughly how long does sunlight take to reach Earth?",
+      "opciones": [
+        "8 seconds",
+        "8 minutes",
+        "8 hours",
+        "8 days"
+      ],
+      "respuesta_correcta": "8 minutes"
+    },
+    {
+      "id": 8,
+      "pregunta": "Who was the first human to travel into space?",
+      "opciones": [
+        "Neil Armstrong",
+        "Yuri Gagarin",
+        "Buzz Aldrin",
+        "John Glenn"
+      ],
+      "respuesta_correcta": "Yuri Gagarin"
+    },
+    {
+      "id": 9,
+      "pregunta": "In what year did humans first walk on the Moon?",
+      "opciones": [
+        "1961",
+        "1965",
+        "1969",
+        "1972"
+      ],
+      "respuesta_correcta": "1969"
+    },
+    {
+      "id": 10,
+      "pregunta": "What was the first artificial satellite?",
+      "opciones": [
+        "Sputnik 1",
+        "Explorer 1",
+        "Vostok 1",
+        "Apollo 1"
+      ],
+      "respuesta_correcta": "Sputnik 1"
+    },
+    {
+      "id": 11,
+      "pregunta": "Which is the largest moon in the solar system?",
+      "opciones": [
+        "Titan",
+        "Europa",
+        "Ganymede",
+        "The Moon"
+      ],
+      "respuesta_correcta": "Ganymede",
+      "planet": "Jupiter"
+    },
+    {
+      "id": 12,
+      "pregunta": "Which planet has the most visible rings?",
+      "opciones": [
+        "Uranus",
+        "Saturn",
+        "Neptune",
+        "Jupiter"
+      ],
+      "respuesta_correcta": "Saturn",
+      "planet": "Saturn"
+    },
+    {
+      "id": 13,
+      "pregunta": "What does a light-year measure?",
+      "opciones": [
+        "Time",
+        "Distance",
+        "Speed",
+        "Brightness"
+      ],
+      "respuesta_correcta": "Distance"
+    },
+    {
+      "id": 14,
+      "pregunta": "Which object has gravity so strong that not even light can escape it?",
+      "opciones": [
+        "White dwarf",
+        "Pulsar",
+        "Black hole",
+        "Quasar"
+      ],
+      "respuesta_correcta": "Black hole"
+    },
+    {
+      "id": 15,
+      "pregunta": "Which planet spins tilted almost on its side?",
+      "opciones": [
+        "Uranus",
+        "Neptune",
+        "Mars",
+        "Venus"
+      ],
+      "respuesta_correcta": "Uranus",
+      "planet": "Uranus"
+    },
+    {
+      "id": 16,
+      "pregunta": "The main asteroid belt lies between which two planets?",
+      "opciones": [
+        "Earth and Mars",
+        "Mars and Jupiter",
+        "Jupiter and Saturn",
+        "Venus and Earth"
+      ],
+      "respuesta_correcta": "Mars and Jupiter"
+    },
+    {
+      "id": 17,
+      "pregunta": "Which is the closest star to Earth after the Sun?",
+      "opciones": [
+        "Sirius",
+        "Proxima Centauri",
+        "Betelgeuse",
+        "Vega"
+      ],
+      "respuesta_correcta": "Proxima Centauri"
+    },
+    {
+      "id": 18,
+      "pregunta": "In what year was Pluto reclassified as a dwarf planet?",
+      "opciones": [
+        "1999",
+        "2003",
+        "2006",
+        "2010"
+      ],
+      "respuesta_correcta": "2006"
+    },
+    {
+      "id": 19,
+      "pregunta": "Which space telescope, launched in 2021, observes mainly in infrared?",
+      "opciones": [
+        "Hubble",
+        "Kepler",
+        "James Webb",
+        "Chandra"
+      ],
+      "respuesta_correcta": "James Webb"
+    },
+    {
+      "id": 20,
+      "pregunta": "What is the most widely accepted theory of the origin of the universe?",
+      "opciones": [
+        "Big Bang",
+        "Steady State",
+        "Big Crunch",
+        "Static Universe"
+      ],
+      "respuesta_correcta": "Big Bang"
+    },
+    {
+      "id": 21,
+      "planet": "Mercury",
+      "pregunta": "How long does Mercury take to orbit the Sun?",
+      "opciones": [
+        "About 687 days",
+        "About 88 days",
+        "About 365 days",
+        "About 225 days"
+      ],
+      "respuesta_correcta": "About 88 days"
+    },
+    {
+      "id": 22,
+      "planet": "Mercury",
+      "pregunta": "How many moons does Mercury have?",
+      "opciones": [
+        "Four",
+        "One",
+        "None",
+        "Two"
+      ],
+      "respuesta_correcta": "None"
+    },
+    {
+      "id": 23,
+      "planet": "Mercury",
+      "pregunta": "What is Mercury's surface mostly covered with?",
+      "opciones": [
+        "Impact craters",
+        "Ice sheets",
+        "Oceans",
+        "Dense forests"
+      ],
+      "respuesta_correcta": "Impact craters"
+    },
+    {
+      "id": 24,
+      "planet": "Mercury",
+      "pregunta": "Which NASA probe was the first to orbit Mercury?",
+      "opciones": [
+        "Cassini",
+        "Voyager 2",
+        "MESSENGER",
+        "Juno"
+      ],
+      "respuesta_correcta": "MESSENGER"
+    },
+    {
+      "id": 25,
+      "planet": "Mercury",
+      "pregunta": "How does Mercury's size compare with other planets?",
+      "opciones": [
+        "It is the same size as Mars",
+        "It is bigger than Earth",
+        "It is the largest",
+        "It is the smallest"
+      ],
+      "respuesta_correcta": "It is the smallest"
+    },
+    {
+      "id": 26,
+      "planet": "Venus",
+      "pregunta": "What is the main gas in Venus's atmosphere?",
+      "opciones": [
+        "Hydrogen",
+        "Oxygen",
+        "Nitrogen",
+        "Carbon dioxide"
+      ],
+      "respuesta_correcta": "Carbon dioxide"
+    },
+    {
+      "id": 27,
+      "planet": "Venus",
+      "pregunta": "What are Venus's thick clouds mainly made of?",
+      "opciones": [
+        "Water",
+        "Sulfuric acid",
+        "Ammonia",
+        "Methane"
+      ],
+      "respuesta_correcta": "Sulfuric acid"
+    },
+    {
+      "id": 28,
+      "planet": "Venus",
+      "pregunta": "How does Venus rotate compared with most planets?",
+      "opciones": [
+        "It does not rotate",
+        "In the same direction but faster",
+        "Much faster",
+        "In the opposite direction"
+      ],
+      "respuesta_correcta": "In the opposite direction"
+    },
+    {
+      "id": 29,
+      "planet": "Venus",
+      "pregunta": "How many moons does Venus have?",
+      "opciones": [
+        "One",
+        "Two",
+        "Three",
+        "None"
+      ],
+      "respuesta_correcta": "None"
+    },
+    {
+      "id": 30,
+      "planet": "Venus",
+      "pregunta": "Which is longer on Venus?",
+      "opciones": [
+        "One year is far longer than one rotation",
+        "One rotation is longer than one year",
+        "Both last 24 hours",
+        "Both last 30 days"
+      ],
+      "respuesta_correcta": "One rotation is longer than one year"
+    },
+    {
+      "id": 31,
+      "planet": "Earth",
+      "pregunta": "Roughly how much of Earth's surface is covered by water?",
+      "opciones": [
+        "31%",
+        "71%",
+        "51%",
+        "91%"
+      ],
+      "respuesta_correcta": "71%"
+    },
+    {
+      "id": 32,
+      "planet": "Earth",
+      "pregunta": "What is the most abundant gas in Earth's atmosphere?",
+      "opciones": [
+        "Nitrogen",
+        "Carbon dioxide",
+        "Argon",
+        "Oxygen"
+      ],
+      "respuesta_correcta": "Nitrogen"
+    },
+    {
+      "id": 33,
+      "planet": "Earth",
+      "pregunta": "What is the name of Earth's natural satellite?",
+      "opciones": [
+        "Titan",
+        "The Moon",
+        "Europa",
+        "Phobos"
+      ],
+      "respuesta_correcta": "The Moon"
+    },
+    {
+      "id": 34,
+      "planet": "Earth",
+      "pregunta": "What mainly causes the seasons on Earth?",
+      "opciones": [
+        "The tilt of its axis",
+        "Sunspots",
+        "Ocean tides",
+        "Its distance from the Moon"
+      ],
+      "respuesta_correcta": "The tilt of its axis"
+    },
+    {
+      "id": 35,
+      "planet": "Earth",
+      "pregunta": "Which layer of the atmosphere contains most of the ozone?",
+      "opciones": [
+        "Mesosphere",
+        "Thermosphere",
+        "Troposphere",
+        "Stratosphere"
+      ],
+      "respuesta_correcta": "Stratosphere"
+    },
+    {
+      "id": 36,
+      "planet": "Mars",
+      "pregunta": "What are the names of Mars's two moons?",
+      "opciones": [
+        "Phobos and Deimos",
+        "Oberon and Titania",
+        "Titan and Rhea",
+        "Io and Europa"
+      ],
+      "respuesta_correcta": "Phobos and Deimos"
+    },
+    {
+      "id": 37,
+      "planet": "Mars",
+      "pregunta": "What is the largest volcano on Mars?",
+      "opciones": [
+        "Mount Etna",
+        "Mauna Loa",
+        "Maxwell Montes",
+        "Olympus Mons"
+      ],
+      "respuesta_correcta": "Olympus Mons"
+    },
+    {
+      "id": 38,
+      "planet": "Mars",
+      "pregunta": "What gives Mars its reddish colour?",
+      "opciones": [
+        "Liquid lava",
+        "Iron oxide",
+        "Copper",
+        "Red clouds"
+      ],
+      "respuesta_correcta": "Iron oxide"
+    },
+    {
+      "id": 39,
+      "planet": "Mars",
+      "pregunta": "What is the huge canyon system on Mars called?",
+      "opciones": [
+        "Valles Marineris",
+        "Mariana Trench",
+        "Grand Canyon",
+        "Caloris Basin"
+      ],
+      "respuesta_correcta": "Valles Marineris"
+    },
+    {
+      "id": 40,
+      "planet": "Mars",
+      "pregunta": "Which NASA rover landed on Mars in 2021?",
+      "opciones": [
+        "Curiosity",
+        "Perseverance",
+        "Spirit",
+        "Opportunity"
+      ],
+      "respuesta_correcta": "Perseverance"
+    },
+    {
+      "id": 41,
+      "planet": "Jupiter",
+      "pregunta": "What is Jupiter's Great Red Spot?",
+      "opciones": [
+        "An ocean",
+        "A volcano",
+        "A giant storm",
+        "A crater"
+      ],
+      "respuesta_correcta": "A giant storm"
+    },
+    {
+      "id": 42,
+      "planet": "Jupiter",
+      "pregunta": "Which gas is most abundant on Jupiter?",
+      "opciones": [
+        "Oxygen",
+        "Hydrogen",
+        "Nitrogen",
+        "Carbon dioxide"
+      ],
+      "respuesta_correcta": "Hydrogen"
+    },
+    {
+      "id": 43,
+      "planet": "Jupiter",
+      "pregunta": "Which Jupiter moon is the most volcanically active?",
+      "opciones": [
+        "Io",
+        "Europa",
+        "Callisto",
+        "Ganymede"
+      ],
+      "respuesta_correcta": "Io"
+    },
+    {
+      "id": 44,
+      "planet": "Jupiter",
+      "pregunta": "Roughly how long is a day on Jupiter?",
+      "opciones": [
+        "48 hours",
+        "100 hours",
+        "24 hours",
+        "10 hours"
+      ],
+      "respuesta_correcta": "10 hours"
+    },
+    {
+      "id": 45,
+      "planet": "Jupiter",
+      "pregunta": "Which Jupiter moon is thought to hide an ocean under its ice?",
+      "opciones": [
+        "Europa",
+        "Triton",
+        "Titan",
+        "Phobos"
+      ],
+      "respuesta_correcta": "Europa"
+    },
+    {
+      "id": 46,
+      "planet": "Saturn",
+      "pregunta": "What are Saturn's rings mostly made of?",
+      "opciones": [
+        "Lava",
+        "Ice particles",
+        "Solid metal",
+        "Hot gas"
+      ],
+      "respuesta_correcta": "Ice particles"
+    },
+    {
+      "id": 47,
+      "planet": "Saturn",
+      "pregunta": "What is Saturn's largest moon?",
+      "opciones": [
+        "Rhea",
+        "Enceladus",
+        "Titan",
+        "Mimas"
+      ],
+      "respuesta_correcta": "Titan"
+    },
+    {
+      "id": 48,
+      "planet": "Saturn",
+      "pregunta": "Which probe orbited Saturn from 2004 to 2017?",
+      "opciones": [
+        "Galileo",
+        "Cassini",
+        "Juno",
+        "New Horizons"
+      ],
+      "respuesta_correcta": "Cassini"
+    },
+    {
+      "id": 49,
+      "planet": "Saturn",
+      "pregunta": "What shape is the storm pattern at Saturn's north pole?",
+      "opciones": [
+        "A star",
+        "A hexagon",
+        "A triangle",
+        "A square"
+      ],
+      "respuesta_correcta": "A hexagon"
+    },
+    {
+      "id": 50,
+      "planet": "Saturn",
+      "pregunta": "How does Saturn's average density compare with water?",
+      "opciones": [
+        "It is twice as high",
+        "It is ten times higher",
+        "It is exactly the same",
+        "It is lower"
+      ],
+      "respuesta_correcta": "It is lower"
+    },
+    {
+      "id": 51,
+      "planet": "Uranus",
+      "pregunta": "Who discovered Uranus in 1781?",
+      "opciones": [
+        "William Herschel",
+        "Galileo Galilei",
+        "Isaac Newton",
+        "Johannes Kepler"
+      ],
+      "respuesta_correcta": "William Herschel"
+    },
+    {
+      "id": 52,
+      "planet": "Uranus",
+      "pregunta": "Which gas gives Uranus its blue-green colour?",
+      "opciones": [
+        "Methane",
+        "Nitrogen",
+        "Oxygen",
+        "Helium"
+      ],
+      "respuesta_correcta": "Methane"
+    },
+    {
+      "id": 53,
+      "planet": "Uranus",
+      "pregunta": "Which is the only spacecraft to have flown past Uranus?",
+      "opciones": [
+        "Cassini",
+        "Juno",
+        "Voyager 1",
+        "Voyager 2"
+      ],
+      "respuesta_correcta": "Voyager 2"
+    },
+    {
+      "id": 54,
+      "planet": "Uranus",
+      "pregunta": "Roughly how long does Uranus take to orbit the Sun?",
+      "opciones": [
+        "29 years",
+        "84 years",
+        "165 years",
+        "12 years"
+      ],
+      "respuesta_correcta": "84 years"
+    },
+    {
+      "id": 55,
+      "planet": "Uranus",
+      "pregunta": "Which of these is a moon of Uranus?",
+      "opciones": [
+        "Triton",
+        "Titania",
+        "Titan",
+        "Deimos"
+      ],
+      "respuesta_correcta": "Titania"
+    },
+    {
+      "id": 56,
+      "planet": "Neptune",
+      "pregunta": "What is Neptune's largest moon?",
+      "opciones": [
+        "Triton",
+        "Oberon",
+        "Titan",
+        "Charon"
+      ],
+      "respuesta_correcta": "Triton"
+    },
+    {
+      "id": 57,
+      "planet": "Neptune",
+      "pregunta": "In what year was Neptune discovered?",
+      "opciones": [
+        "1905",
+        "1846",
+        "1781",
+        "1930"
+      ],
+      "respuesta_correcta": "1846"
+    },
+    {
+      "id": 58,
+      "planet": "Neptune",
+      "pregunta": "Roughly how long does Neptune take to orbit the Sun?",
+      "opciones": [
+        "248 years",
+        "165 years",
+        "84 years",
+        "29 years"
+      ],
+      "respuesta_correcta": "165 years"
+    },
+    {
+      "id": 59,
+      "planet": "Neptune",
+      "pregunta": "What is notable about Neptune's winds?",
+      "opciones": [
+        "They are weaker than on Mars",
+        "They are among the fastest in the solar system",
+        "They only blow at night",
+        "They do not exist"
+      ],
+      "respuesta_correcta": "They are among the fastest in the solar system"
+    },
+    {
+      "id": 60,
+      "planet": "Neptune",
+      "pregunta": "Where is Neptune in order from the Sun?",
+      "opciones": [
+        "Seventh",
+        "Fifth",
+        "Eighth",
+        "Sixth"
+      ],
+      "respuesta_correcta": "Eighth"
+    },
+    {
+      "id": 61,
+      "planet": "Mercury",
+      "pregunta": "Which planet is Mercury's neighbour farther from the Sun?",
+      "opciones": [
+        "Mars",
+        "Earth",
+        "Jupiter",
+        "Venus"
+      ],
+      "respuesta_correcta": "Venus"
+    },
+    {
+      "id": 62,
+      "planet": "Mercury",
+      "pregunta": "Mercury is named after the Roman god of what?",
+      "opciones": [
+        "Agriculture",
+        "War",
+        "Messengers and trade",
+        "The sea"
+      ],
+      "respuesta_correcta": "Messengers and trade"
+    },
+    {
+      "id": 63,
+      "planet": "Mercury",
+      "pregunta": "What has been found in permanently shadowed craters near Mercury's poles?",
+      "opciones": [
+        "Liquid lava",
+        "Water ice",
+        "Liquid oceans",
+        "Plants"
+      ],
+      "respuesta_correcta": "Water ice"
+    },
+    {
+      "id": 64,
+      "planet": "Mercury",
+      "pregunta": "What is unusually large inside Mercury compared with its size?",
+      "opciones": [
+        "Its water layer",
+        "Its gas envelope",
+        "Its crust of ice",
+        "Its iron core"
+      ],
+      "respuesta_correcta": "Its iron core"
+    },
+    {
+      "id": 65,
+      "planet": "Venus",
+      "pregunta": "Venus is named after the Roman goddess of what?",
+      "opciones": [
+        "Love and beauty",
+        "War",
+        "Wisdom",
+        "Hunting"
+      ],
+      "respuesta_correcta": "Love and beauty"
+    },
+    {
+      "id": 66,
+      "planet": "Venus",
+      "pregunta": "What is Venus often called when seen in the sky?",
+      "opciones": [
+        "The Morning Star",
+        "The Red Star",
+        "The Dog Star",
+        "The North Star"
+      ],
+      "respuesta_correcta": "The Morning Star"
+    },
+    {
+      "id": 67,
+      "planet": "Venus",
+      "pregunta": "How does the air pressure on Venus's surface compare with Earth's?",
+      "opciones": [
+        "About the same",
+        "There is no atmosphere",
+        "About 90 times higher",
+        "Half as much"
+      ],
+      "respuesta_correcta": "About 90 times higher"
+    },
+    {
+      "id": 68,
+      "planet": "Venus",
+      "pregunta": "Which Soviet programme landed probes on the surface of Venus?",
+      "opciones": [
+        "Venera",
+        "Luna",
+        "Vostok",
+        "Soyuz"
+      ],
+      "respuesta_correcta": "Venera"
+    },
+    {
+      "id": 69,
+      "planet": "Earth",
+      "pregunta": "How long does Earth take to orbit the Sun?",
+      "opciones": [
+        "About 400 days",
+        "About 365.25 days",
+        "Exactly 300 days",
+        "About 180 days"
+      ],
+      "respuesta_correcta": "About 365.25 days"
+    },
+    {
+      "id": 70,
+      "planet": "Earth",
+      "pregunta": "What protects Earth from much of the solar wind?",
+      "opciones": [
+        "Its mountains",
+        "The Moon",
+        "Its magnetic field",
+        "Its oceans"
+      ],
+      "respuesta_correcta": "Its magnetic field"
+    },
+    {
+      "id": 71,
+      "planet": "Earth",
+      "pregunta": "Roughly how old is Earth?",
+      "opciones": [
+        "45 billion years",
+        "450 million years",
+        "10,000 years",
+        "4.5 billion years"
+      ],
+      "respuesta_correcta": "4.5 billion years"
+    },
+    {
+      "id": 72,
+      "planet": "Earth",
+      "pregunta": "Where is Earth in order from the Sun?",
+      "opciones": [
+        "Fourth",
+        "Fifth",
+        "Third",
+        "Second"
+      ],
+      "respuesta_correcta": "Third"
+    },
+    {
+      "id": 73,
+      "planet": "Earth",
+      "pregunta": "What is Earth's innermost layer?",
+      "opciones": [
+        "Inner core",
+        "Crust",
+        "Outer core",
+        "Mantle"
+      ],
+      "respuesta_correcta": "Inner core"
+    },
+    {
+      "id": 74,
+      "planet": "Mars",
+      "pregunta": "Where is Mars in order from the Sun?",
+      "opciones": [
+        "Fourth",
+        "Third",
+        "Second",
+        "Fifth"
+      ],
+      "respuesta_correcta": "Fourth"
+    },
+    {
+      "id": 75,
+      "planet": "Mars",
+      "pregunta": "What is the main gas in Mars's atmosphere?",
+      "opciones": [
+        "Hydrogen",
+        "Carbon dioxide",
+        "Oxygen",
+        "Nitrogen"
+      ],
+      "respuesta_correcta": "Carbon dioxide"
+    },
+    {
+      "id": 76,
+      "planet": "Mars",
+      "pregunta": "Roughly how long is a day on Mars?",
+      "opciones": [
+        "24.6 hours",
+        "10 hours",
+        "48 hours",
+        "243 days"
+      ],
+      "respuesta_correcta": "24.6 hours"
+    },
+    {
+      "id": 77,
+      "planet": "Mars",
+      "pregunta": "What can be seen at the poles of Mars?",
+      "opciones": [
+        "Ice caps",
+        "Lakes of lava",
+        "Cities",
+        "Forests"
+      ],
+      "respuesta_correcta": "Ice caps"
+    },
+    {
+      "id": 78,
+      "planet": "Jupiter",
+      "pregunta": "Where is Jupiter in order from the Sun?",
+      "opciones": [
+        "Fifth",
+        "Fourth",
+        "Sixth",
+        "Seventh"
+      ],
+      "respuesta_correcta": "Fifth"
+    },
+    {
+      "id": 79,
+      "planet": "Jupiter",
+      "pregunta": "Roughly how long does Jupiter take to orbit the Sun?",
+      "opciones": [
+        "12 years",
+        "29 years",
+        "2 years",
+        "84 years"
+      ],
+      "respuesta_correcta": "12 years"
+    },
+    {
+      "id": 80,
+      "planet": "Jupiter",
+      "pregunta": "Which astronomer discovered Jupiter's four largest moons in 1610?",
+      "opciones": [
+        "William Herschel",
+        "Galileo Galilei",
+        "Edmond Halley",
+        "Isaac Newton"
+      ],
+      "respuesta_correcta": "Galileo Galilei"
+    },
+    {
+      "id": 81,
+      "planet": "Saturn",
+      "pregunta": "Where is Saturn in order from the Sun?",
+      "opciones": [
+        "Fifth",
+        "Sixth",
+        "Eighth",
+        "Seventh"
+      ],
+      "respuesta_correcta": "Sixth"
+    },
+    {
+      "id": 82,
+      "planet": "Saturn",
+      "pregunta": "Which Saturn moon shoots jets of water ice into space?",
+      "opciones": [
+        "Enceladus",
+        "Hyperion",
+        "Titan",
+        "Iapetus"
+      ],
+      "respuesta_correcta": "Enceladus"
+    },
+    {
+      "id": 83,
+      "planet": "Saturn",
+      "pregunta": "Roughly how long does Saturn take to orbit the Sun?",
+      "opciones": [
+        "29 years",
+        "12 years",
+        "165 years",
+        "84 years"
+      ],
+      "respuesta_correcta": "29 years"
+    },
+    {
+      "id": 84,
+      "planet": "Saturn",
+      "pregunta": "Which two gases make up most of Saturn?",
+      "opciones": [
+        "Oxygen and nitrogen",
+        "Hydrogen and helium",
+        "Carbon dioxide and neon",
+        "Methane and argon"
+      ],
+      "respuesta_correcta": "Hydrogen and helium"
+    },
+    {
+      "id": 85,
+      "planet": "Uranus",
+      "pregunta": "Where is Uranus in order from the Sun?",
+      "opciones": [
+        "Seventh",
+        "Sixth",
+        "Eighth",
+        "Fifth"
+      ],
+      "respuesta_correcta": "Seventh"
+    },
+    {
+      "id": 86,
+      "planet": "Uranus",
+      "pregunta": "What type of planet is Uranus usually classed as?",
+      "opciones": [
+        "Dwarf planet",
+        "Hot Jupiter",
+        "Rocky planet",
+        "Ice giant"
+      ],
+      "respuesta_correcta": "Ice giant"
+    },
+    {
+      "id": 87,
+      "planet": "Uranus",
+      "pregunta": "In what year did Voyager 2 fly past Uranus?",
+      "opciones": [
+        "2006",
+        "1986",
+        "1999",
+        "1969"
+      ],
+      "respuesta_correcta": "1986"
+    },
+    {
+      "id": 88,
+      "planet": "Uranus",
+      "pregunta": "Uranus's moons are mostly named after characters by Shakespeare and which other writer?",
+      "opciones": [
+        "Charles Dickens",
+        "Dante",
+        "Homer",
+        "Alexander Pope"
+      ],
+      "respuesta_correcta": "Alexander Pope"
+    },
+    {
+      "id": 89,
+      "planet": "Neptune",
+      "pregunta": "Neptune is named after the Roman god of what?",
+      "opciones": [
+        "War",
+        "The sea",
+        "Fire",
+        "The sky"
+      ],
+      "respuesta_correcta": "The sea"
+    },
+    {
+      "id": 90,
+      "planet": "Neptune",
+      "pregunta": "What gives Neptune its blue appearance, at least in part?",
+      "opciones": [
+        "Liquid water oceans",
+        "Iron oxide",
+        "Oxygen",
+        "Methane"
+      ],
+      "respuesta_correcta": "Methane"
+    },
+    {
+      "id": 91,
+      "planet": "Neptune",
+      "pregunta": "Which is the only spacecraft to have visited Neptune?",
+      "opciones": [
+        "Voyager 1",
+        "Cassini",
+        "Voyager 2",
+        "New Horizons"
+      ],
+      "respuesta_correcta": "Voyager 2"
+    },
+    {
+      "id": 92,
+      "planet": "Neptune",
+      "pregunta": "What type of planet is Neptune usually classed as?",
+      "opciones": [
+        "Dwarf planet",
+        "Red dwarf",
+        "Rocky planet",
+        "Ice giant"
+      ],
+      "respuesta_correcta": "Ice giant"
+    },
+    {
+      "id": 93,
+      "planet": "Neptune",
+      "pregunta": "What helped astronomers predict Neptune before seeing it?",
+      "opciones": [
+        "A passing comet",
+        "Radio signals",
+        "Light from its rings",
+        "Irregularities in Uranus's orbit"
+      ],
+      "respuesta_correcta": "Irregularities in Uranus's orbit"
+    }
+  ]
+}
