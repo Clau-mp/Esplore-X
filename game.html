@@ -49,7 +49,19 @@
             <h3 id="subtitle-header-trivial">Show off your knowledge of the cosmos. Take the challenge, or filter for questions about your chosen planet using the carousel.</h3>
             <div id="filter-header-trivial">
                 <button class="pill pill--active" type="button" id="btn-general">General knowledge</button>
-                <button class="pill" type="button">Choose a planet</button>
+                <details class="dropdown">
+                <summary class="pill">Choose a planet</summary>
+                    <ul>
+                        <li><button type="button" data-planet="mercury">Mercury</button></li>
+                        <li><button type="button" data-planet="venus">Venus</button></li>
+                        <li><button type="button" data-planet="earth">Earth</button></li>
+                        <li><button type="button" data-planet="mars">Mars</button></li>
+                        <li><button type="button" data-planet="jupiter">Jupiter</button></li>
+                        <li><button type="button" data-planet="saturn">Saturn</button></li>
+                        <li><button type="button" data-planet="uranus">Uranus</button></li>
+                        <li><button type="button" data-planet="neptune">Neptune</button></li>
+                    </ul>
+                </details>                
             </div>
         </section>
 
