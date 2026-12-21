@@ -33,6 +33,17 @@ function arrancarTemporizador() {
   }, 1000);
 }
 
+// INICIO
+
+botones.forEach((b, i) => b.addEventListener("click", () => responder(i)));
+
+btnNext.addEventListener("click", () => {
+  if (terminado) return iniciar();
+  actual++;
+  if (actual < preguntas.length) mostrar(); else fin();
+})
+
+iniciar();
 
 
 // TRIVIAL PREGUNTAS
@@ -85,25 +96,28 @@ function mostrar() {
 
 // RESPUESTA TRIVIAL
 
-$(document).ready(function () {
+function responder(i) {
+  if (respondido) return;
+  respondido = true;
+  clearInterval(timer);
 
-    $('.choice-question-trivial').on('click', function () {
-        if ($('#options-question-trivial').hasClass('answered')) return;
+  const q = preguntas[actual];
+  const acierto = i !== null && opciones[i] === q.correctAnswer;
 
-        $('#options-question-trivial').addClass('answered');
-        $(this).addClass('selected');
+  botones.forEach((b, j) => {
+    b.disabled = true;
+    if (opciones[j] === q.correctAnswer) b.classList.add("correct");
+  });
+  if (i !== null && !acierto) botones[i].classList.add("incorrect");
 
-        $('#answer-question-trivial').addClass('visible');
-    });
+  if (acierto) { aciertos++; racha++; } else { racha = 0; }
 
-    $('#next-question').on('click', function () {
-        $('#answer-question-trivial').removeClass('visible');
-        $('#options-question-trivial').removeClass('answered');
-        $('.choice-question-trivial').removeClass('selected');
-
-    });
-
-});
+  elResultado.textContent = acierto ? "¡Correcto!" : (i === null ? "Se acabó el tiempo" : "Incorrecto");
+  elExplic.textContent = `Respuesta correcta: ${q.correctAnswer}`;
+  txtNext.textContent = actual === preguntas.length - 1 ? "Ver resultado" : "Next ->";
+  panel.style.display = "";
+  actualizarStats(true);
+}
 
 // TEMPORIZADOR
 
@@ -116,4 +130,32 @@ function arrancarTemporizador() {
     elTiempo.textContent = `${restante} s`;
     if (restante <= 0) responder(null);
   }, 1000);
+}
+
+// BARRA DE PROGRESO
+
+function actualizarStats(contarActual = false) {
+  const total = preguntas.length || 10;
+  const respondidas = actual + (contarActual ? 1 : 0);
+  const pct = respondidas ? Math.round((aciertos / respondidas) * 100) : 0;
+
+  elProgreso.textContent = `${Math.min(actual + 1, total)} / ${total}`;
+  elRacha.textContent = racha;
+  elPrecision.textContent = `${pct} %`;
+
+  const avance = Math.round((respondidas / total) * 100);
+  barra.style.width = `${avance}%`;
+  barraCont.setAttribute("aria-valuenow", avance);
+}
+
+// FINAL
+
+function fin() {
+  terminado = true;
+  clearInterval(timer);
+  elPregunta.textContent = `Fin del juego: ${aciertos} de ${preguntas.length} aciertos`;
+  contOpc.style.display = "none";
+  elResultado.textContent = "¡Gracias por jugar!";
+  elExplic.textContent = "";
+  txtNext.textContent = "Jugar de nuevo";
 }
