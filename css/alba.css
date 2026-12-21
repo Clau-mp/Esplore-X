@@ -15,14 +15,14 @@
 #CTO-trivial{
     font-family: var(--title-font);
     color: var(--blanco);
-    font-size: 5rem;
+    font-size: 5.5rem;
 }
 
 #CTO-trivial h1 {
     width: 100%;
     max-width: none;
     margin-inline: auto;
-    text-align: center;
+    text-align: left;
     line-height: 1.1;
 }
 #CTO-trivial { font-size: clamp(2rem, 8.5vw, 5.75rem); }
