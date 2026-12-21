@@ -314,6 +314,11 @@ body {
 
 .modal.open {
     display: flex;
+    animation: modal-fade-in 0.3s ease;
+}
+
+.modal.open .modal-content {
+    animation: modal-zoom-in 0.3s ease-out;
 }
 
 .modal-backdrop {
@@ -411,6 +416,38 @@ body {
     font-size: 0.85rem;
     color: var(--blanco);
 }
+
+
+/* ANIMACIÓN DE APERTURA DEL MODAL */
+
+@keyframes modal-fade-in {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* ANIMACIÓN DE ENTRADA DE LA VENTANA */
+
+@keyframes modal-zoom-in {
+
+    from {
+        transform: scale(0.97);
+    }
+
+    to {
+        transform: scale(1);
+    }
+
+}
+
+
 
 /* RESPONSIVE TABLET (768px) */
 
