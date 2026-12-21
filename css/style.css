@@ -74,51 +74,7 @@ body{
     background-color: var(--negro);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* FOOTER */
-
-/* FOOTER */
-
 #footer{
     background-color: var(--negro-claro);
     color: var(--blanco);
@@ -293,9 +249,12 @@ body{
     margin: 0;
 }
 
+
 /* Tablet */
 
 @media (min-width:768px) {
+
+    /* FOOTER */
     #footer{
         padding: 3rem 2.5rem 2.25rem;
         width: calc(100% - 4rem);
@@ -315,7 +274,6 @@ body{
         justify-content: center;
         width: 100%;
     }
-
 }
 
 /* Ordenador  */
@@ -355,7 +313,6 @@ body{
     }
 }
 
-/* INDEX-NAVBAR */
 
 /* NAVBAR */
 

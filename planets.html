@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/clau.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 <body>
     <!-- NAVBAR -->
@@ -38,14 +39,13 @@
     <section class="planets-hero">
         <div class="hero-planets-visual">
             <h1 id="hero-planet-title" class="hero-planet-title">EARTH</h1>
-            <img id="planet-hero-img" class="hero-planet-img" src="media/img/tierra-portada.webp" alt="Earth">
+            <img id="planet-hero-img" class="hero-planet-img" src="media/img/tierra-portada.webp" alt="Earth" data-aos="fade-up" >
         </div>
         <div class="hero-planets-intro">
             <p id="hero-planet-intro-title" class="hero-planet-into-title">EXPLORE THE <span id="hero-planet-accent" class="hero-planet-accent">EARTH</span></p>
             <p id="hero-planet-intro" class="hero-planet-intro">EARTH IS THE THIRD PLANET FROM THE SUN, THE FIFTH LARGEST IN THE SOLAR SYSTEM, AND THE ONLY ASTRONOMICAL OBJECT KNOWN TO HARBOR LIQUID WATER OCEANS AND COMPLEX LIFE. PROTECTED BY A DYNAMIC MAGNETIC FIELD AND A NITROGEN-OXYGEN ATMOSPHERE, IT REMAINS OUR BENCHMARK FOR HABITABILITY.</p>
         </div>
     </section>
-
     <section class="planets-about" id="planets-about">
         <div class="planets-about-wrapped">
             <div class=" planets-about-top-title">
@@ -53,27 +53,27 @@
                 <h2 class="planets-about-title">ABOUT</h2>
                 <span class="planets-about-line"></span>
             </div>
-            <p class="planet-about-description" id="planet-about-description">Unlike every other planet in the solar system, Earth's English name comes from Old English and Germanic roots simply meaning "the ground." It is the largest of the four rocky inner planets and the only one sustaining stable liquid water on its surface. Hospitable temperatures, a balanced chemical mix, and vast global oceans allowed life to emerge billions of years ago, forming an interconnected system of atmosphere, oceans, ice, and land that continues to evolve.</p>
+            <p class="planet-about-description" id="planet-about-description" data-aos="fade-right" data-aos-offset="300" data-aos-easing="ease-in-sine">Unlike every other planet in the solar system, Earth's English name comes from Old English and Germanic roots simply meaning "the ground." It is the largest of the four rocky inner planets and the only one sustaining stable liquid water on its surface. Hospitable temperatures, a balanced chemical mix, and vast global oceans allowed life to emerge billions of years ago, forming an interconnected system of atmosphere, oceans, ice, and land that continues to evolve.</p>
             <div class="planets-about-showcase">
                 <div class="about-globe-wrap">
                     <img class="about-globe-img" id="about-globe-img" src="media/img/tierra-holograma.webp" alt="Earth">
                 </div>
                 <ul class="about-callouts" id="about-callouts">
-                    <li class="about-callouts-item">
+                    <li class="about-callouts-item"  data-aos="fade-up" data-aos-anchor-placement="center-center">
                         <span class="about-callouts-line" aria-hidden="true"></span>
                         <div class="about-callouts-content">
                             <h3 class="about-callouts-title" id="about-callouts-title-1">STRUCTURE</h3>
                             <p class="about-callouts-text" id="about-callouts-text-1">Earth is organized into four primary layers: a solid iron-nickel inner core, a fluid metallic outer core, a thick viscous mantle of molten rock, and a relatively thin continental and oceanic crust.</p>
                         </div>
                     </li>
-                    <li class="about-callouts-item">
+                    <li class="about-callouts-item"  data-aos="fade-up" data-aos-anchor-placement="center-center">
                         <span class="about-callouts-line" aria-hidden="true"></span>
                         <div class="about-callouts-content">
                             <h3 class="about-callouts-title" id="about-callouts-title-2">SURFACE</h3>
                             <p class="about-callouts-text" id="about-callouts-text-2">Its lithosphere is broken into shifting tectonic plates that build mountains, trigger earthquakes, and drive volcanism, while a global ocean covers most of the crust and hides the planet's longest mountain ranges.</p>
                         </div>
                     </li>
-                    <li class="about-callouts-item">
+                    <li class="about-callouts-item" data-aos="fade-up" data-aos-anchor-placement="center-center">
                         <span class="about-callouts-line" aria-hidden="true"></span>
                         <div class="about-callouts-content">
                             <h3 class="about-callouts-title" id="about-callouts-title-3">ATMOSPHERE AND MAGNETOSPHERE</h3>
@@ -82,11 +82,107 @@
                     </li>
                 </ul>
             </div>
-            <p class="about-quote" id="about-quote">A DYNAMIC OCEAN WORLD WITH A STEADY COMPANION</p>
-            <p class="about-footer-copy" id="about-footer-copy">Earth is the only planet with a single moon—a collision-born body that stabilizes our axial tilt and helps moderate long-term climate—and has no rings, though it occasionally captures temporary asteroid visitors. Its active geology, liquid oceans, and protective magnetic shield work together to keep surface conditions habitable over deep time.</p>
+            <p class="about-quote" id="about-quote" data-aos="fade-left" data-aos-offset="300" data-aos-easing="ease-in-sine">A DYNAMIC OCEAN WORLD WITH A STEADY COMPANION</p>
+            <p class="about-footer-copy" id="about-footer-copy" data-aos="fade-right" data-aos-offset="300" data-aos-easing="ease-in-sine">Earth is the only planet with a single moon—a collision-born body that stabilizes our axial tilt and helps moderate long-term climate—and has no rings, though it occasionally captures temporary asteroid visitors. Its active geology, liquid oceans, and protective magnetic shield work together to keep surface conditions habitable over deep time.</p>
         </div>
     </section>
 
+    <section class="planets-gallery-carrusel">
+        <div class="planets-gallery-carrusel-viewport">
+            <div class="planets-gallery-carrusel-track" id="planets-gallery-carrusel-track">
+                
+            </div>
+        </div>
+    </section>
+     <section class="planet-data" aria-label="Planet data">
+
+            <div class="planet-data-grid">
+
+                <!-- RADIO -->
+
+                <div class="data-card">
+
+                    <h3>Radius</h3>
+
+                    <p class="data-value">
+                        <span id="data-radius"></span>
+                        <span class="data-unit">KM</span>
+                    </p>
+
+                </div>
+
+
+                <!-- GRAVEDAD -->
+
+                <div class="data-card">
+
+                    <h3>Gravity</h3>
+
+                    <p class="data-value">
+                        <span id="data-gravity"></span>
+                        <span class="data-unit">M/S²</span>
+                    </p>
+
+                </div>
+
+
+                <!-- TEMPERATURA -->
+
+                <div class="data-card">
+
+                    <h3>Temperature</h3>
+
+                    <p class="data-value">
+                        <span id="data-temperature"></span>
+                        <span class="data-unit">°C</span>
+                    </p>
+
+                </div>
+
+
+                <!-- PERIODO ORBITAL -->
+
+                <div class="data-card">
+
+                    <h3>Orbital period</h3>
+
+                    <p class="data-value">
+                        <span id="data-orbit"></span>
+                        <span class="data-unit" id="data-orbit-unit"></span>
+                    </p>
+
+                </div>
+
+
+                <!-- LUNAS -->
+
+                <div class="data-card">
+
+                    <h3>Moons</h3>
+
+                    <p class="data-value">
+                        <span id="data-moons"></span>
+                    </p>
+
+                </div>
+
+
+                <!-- POSICIÓN DESDE EL SOL -->
+
+                <div class="data-card">
+
+                    <h3>Order from the Sun</h3>
+
+                    <p class="data-value">
+                        <span id="data-position"></span>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+    
     <footer id="footer">
         <div class="footer-wrapped">
             <div class="footer-logo-container">
@@ -118,6 +214,7 @@
     </footer>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="js/navbar.js"></script>
     <script src="js/planets.js"></script>
     <script src="js/footer.js"></script> 

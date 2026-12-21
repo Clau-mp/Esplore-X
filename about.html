@@ -5,10 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ABOUT</title>
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/mario.css">
 </head>
-<body>
+<body class="about-body">
     <!-- NAVBAR -->
 
     <header class="navbar">
@@ -36,22 +39,147 @@
 
     </header>
 
+    <!-- CONTENIDO PRINCIPAL -->
 
+    <main class="about-main">
 
+        <!-- PRIMERA PARTE -->
+        <section class="about-project" aria-labelledby="about-project-title">
+            <div class="about-hero" data-aos="fade-up">
+                <h1 id="about-project-title" class="about-title">ABOUT THE PROJECT &amp; US</h1>
+                <p class="about-subtitle">Connecting you with <span id="typed-about"></span></p>
+            </div>
 
+            <div class="about-split">
+                <!-- TEXTO IZQ -->
+                <div class="project-timeline">
+                    <article class="timeline-item" data-aos="fade-right" data-aos-duration="700">
+                        <span class="timeline-dot"></span>
+                        <h2>THE PROJECT</h2>
+                        <p>ESPLORE-X is an immersive space exploration platform designed to make astronomical discoveries, planetary data, and space missions visual, interactive, and engaging.</p>
+                    </article>
 
+                    <article class="timeline-item" data-aos="fade-right" data-aos-duration="700" data-aos-delay="150">
+                        <span class="timeline-dot"></span>
+                        <h2>THE APIS</h2>
+                        <p>Powered by live dynamic data from The Solar System OpenData, Wikimedia Commons, and The Trivia API, delivering authentic space imagery and scientific facts in real time.</p>
+                    </article>
 
+                    <article class="timeline-item" data-aos="fade-right" data-aos-duration="700" data-aos-delay="300">
+                        <span class="timeline-dot"></span>
+                        <h2>THE EXPERIENCE</h2>
+                        <p>Combining responsive web design, gamified space trivia, and cosmic visuals to inspire curiosity about the universe across any device.</p>
+                    </article>
+                </div>
 
+                <!-- Satélite 1 -->
+                <div class="satellite-box" data-aos="zoom-in" data-aos-duration="800">
+                    <img class="satellite-img parallax-up" src="media/img/satelite1.png" alt="Space satellite">
+                </div>
+            </div>
+        </section>
 
+        <!-- SEGUNDA PARTE -->
+        <section class="about-story" aria-label="About us, mission and vision">
+            <div class="about-split about-split-reverse">
 
+                <!-- Satélite 2 -->
+                <div class="satellite-box" data-aos="zoom-in" data-aos-duration="800">
+                    <img class="satellite-img parallax-down" src="media/img/satelite2.png" alt="Space satellite 2">
+                </div>
 
+                <!-- TEXTO DRCHA -->
+                <div class="story-timeline">
+                    <article class="story-item" data-aos="fade-left" data-aos-duration="700">
+                        <span class="story-dot dot-red"></span>
+                        <h2>ABOUT US</h2>
+                        <p>We are a creative team of multimedia and graphic design students bridging cutting-edge web technology and cosmic storytelling.</p>
+                    </article>
 
+                    <article class="story-item" data-aos="fade-left" data-aos-duration="700" data-aos-delay="150">
+                        <span class="story-dot dot-cyan"></span>
+                        <h2>OUR MISSION</h2>
+                        <p>To make scientific cosmic data accessible and visually breathtaking through live, interactive web experiences.</p>
+                    </article>
 
+                    <article class="story-item" data-aos="fade-left" data-aos-duration="700" data-aos-delay="300">
+                        <span class="story-dot dot-red"></span>
+                        <h2>OUR VISION</h2>
+                        <p>To inspire a new generation of stargazers and space enthusiasts through interactive design, real-time data, and gamification.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
+        <!-- FOTOS NOSOTROS -->
+        <section class="about-team" aria-labelledby="team-title">
+            <h2 id="team-title" class="team-heading" data-aos="fade-up">OUR TEAM</h2>
 
+            <div class="team-grid">
+                <article class="team-card" data-aos="fade-up" data-aos-duration="700">
+                    <div class="team-photo-wrapper">
+                        <img src="media/img/team-mario.gif" alt="Mario Rodríguez as an astronaut">
+                    </div>
+                    <h3 class="team-name">MARIO RODRÍGUEZ</h3>
+                </article>
 
+                <article class="team-card" data-aos="fade-up" data-aos-duration="700">
+                    <div class="team-photo-wrapper">
+                        <img src="media/img/team-claudia.gif" alt="Claudia Muñiz as an astronaut">
+                    </div>
+                    <h3 class="team-name">CLAUDIA MUÑIZ</h3>
+                </article>
 
+                <article class="team-card" data-aos="fade-up" data-aos-duration="700" data-aos-delay="150">
+                    <div class="team-photo-wrapper">
+                        <img src="media/img/team-alba.gif" alt="Alba Gaitán as an astronaut">
+                    </div>
+                    <h3 class="team-name">ALBA GAITÁN</h3>
+                </article>
+                
+                <article class="team-card" data-aos="fade-up" data-aos-duration="700" data-aos-delay="150">
+                    <div class="team-photo-wrapper">
+                        <img src="media/img/team-pablo.gif" alt="Pablo Salvador as an astronaut">
+                    </div>
+                    <h3 class="team-name">PABLO SALVADOR</h3>
+                </article>
 
+            </div>
+        </section>
+
+        <!-- SECCIÓN OTROS APARTADOS -->
+        <section class="gallery-more" aria-label="Explore other sections">
+            <div class="more-divider">
+                <span class="divider-line"></span>
+                <h2 class="more-heading">EXPLORE</h2>
+                <span class="divider-line"></span>
+            </div>
+
+            <div class="more-grid">
+                <a href="index.html" class="more-card" data-aos="fade-up">
+                    <img src="media/img/planets.jpg" alt="Explore Planets">
+                    <div class="more-card-overlay">
+                        <h3>PLANETS</h3>
+                    </div>
+                </a>
+
+                <a href="game.html" class="more-card" data-aos="fade-up" data-aos-delay="150">
+                    <img src="media/img/trivia.jpg" alt="Space Trivia Game">
+                    <div class="more-card-overlay">
+                        <h3>GAME</h3>
+                    </div>
+                </a>
+
+                <a href="about.html" class="more-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="media/img/about.jpg" alt="About ESPLORE-X">
+                    <div class="more-card-overlay">
+                        <h3>ABOUT</h3>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </main>
 
 
     <!-- FOOTER -->
@@ -88,6 +216,12 @@
 
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="js/mario.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@3.0.0/dist/typed.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/simple-parallax-js@7.0.0/dist/vanilla/simpleParallaxVanilla.umd.js"></script>
+    <script src="js/about.js"></script>
+    <script src="js/navbar.js"></script> 
+    <script src="js/footer.js"></script> 
+
 </body>
 </html>
