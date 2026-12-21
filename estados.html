@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ESPLORE-X | States</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/estados.css">
+</head>
+
+<body class="states-page">
+
+    <main>
+
+        <!-- BOTONES DE PRUEBA -->
+
+        <div class="state-test">
+
+            <button type="button" id="test-loading">
+                LOADING
+            </button>
+
+            <button type="button" id="test-empty">
+                NO RESULTS
+            </button>
+
+            <button type="button" id="test-error">
+                ERROR
+            </button>
+
+        </div>
+
+
+        <!-- ESTADOS DE LA API -->
+
+        <section class="api-states"
+            aria-live="polite"
+            aria-atomic="true">
+
+
+            <!-- CARGANDO -->
+
+            <div class="api-state" id="state-loading" hidden>
+
+                <img src="media/img/logo.svg"
+                    alt=""
+                    class="state-logo">
+
+                <h2 class="state-title">
+                    SEARCHING THE UNIVERSE
+                </h2>
+
+                <div class="loading-dots" aria-hidden="true">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+            </div>
+
+
+            <!-- SIN RESULTADOS -->
+
+            <div class="api-state" id="state-empty" hidden>
+            
+                <img src="media/img/astronaut.svg"
+                    alt=""
+                    class="state-illustration">
+            
+                <h2 class="state-title">
+                    LOST IN SPACE
+                </h2>
+            
+                <p class="state-description">
+                    WE COULDN'T FIND ANYTHING MATCHING YOUR SEARCH.
+                    TRY ANOTHER PLANET OR KEYWORD.
+                </p>
+            
+            </div>
+            
+            
+            <!-- ERROR DE CONEXIÓN -->
+            
+            <div class="api-state" id="state-error" hidden>
+            
+                <img src="media/img/satellite.svg"
+                    alt=""
+                    class="state-illustration">
+            
+                <h2 class="state-title">
+                    SIGNAL LOST
+                </h2>
+            
+                <p class="state-description">
+                    WE'VE LOST CONTACT WITH EARTH.
+                    PLEASE TRY AGAIN.
+                </p>
+            
+                <button class="state-retry" type="button">
+                    TRY AGAIN
+                </button>
+            
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JQUERY -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/estados.js"></script>
+
+</body>
+</html>

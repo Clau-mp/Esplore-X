@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<style>
+@media(prefers-reduced-motion:no-preference){
+.float{animation:drift 5s ease-in-out infinite;transform-origin:120px 80px}
+@keyframes drift{50%{transform:translateY(-6px) rotate(5deg)}}
+.wave{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,80%,100%{opacity:.15}35%{opacity:1}}
+}
+</style>
+<path d="M37 78h8m-4-4v8m151 33h12m-6-6v12M76 22h6m-3-3v6" stroke-width="1.5"/>
+<path stroke="#9454ff" stroke-width="3" d="M63 103h.1M55 39h.1M175 136h.1M211 83h.1M144 13h.1"/>
+<g transform="translate(193 40) rotate(-9)">
+<path d="M-15-3a15.3 15.3 0 0 1 30 0M-15 3a15.3 15.3 0 0 0 30 0"/>
+<path stroke="#9454ff" d="M-30 0H30"/>
+</g>
+<g class="float">
+<path stroke="#9454ff" d="M97 84C52 72 105 145 54 138S47 105 52 122"/>
+<g transform="rotate(22 120 80)" fill="#131313">
+<rect x="92" y="58" width="48" height="44" rx="8"/>
+<path d="M105 67Q91 75 82 62L77 56Q72 50 68 55Q64 58 69 65Q84 89 104 83M136 68Q149 69 153 53L155 43Q157 37 163 39Q168 41 166 48Q162 80 136 84"/>
+<path d="M73 70l10-8m70-11 12 3" stroke="#9454ff" stroke-width="4"/>
+<path d="M101 93L91 117Q88 126 80 127Q75 134 84 138L95 137Q102 135 105 128L119 108L128 129Q131 136 137 136H149Q157 130 147 125L137 96Z"/>
+<path d="M91 117l15 7m20 0 16-6M81 132l15-1m38 0h16"/>
+<rect x="100" y="60" width="39" height="43" rx="9"/>
+<rect x="108" y="75" width="23" height="17" rx="3"/>
+<path stroke="#9454ff" d="M113 81h12m-12 5h3m5 0h1"/>
+<circle cx="120" cy="45" r="24"/>
+<rect x="102" y="32" width="37" height="26" rx="12" fill="#221931"/>
+<path d="M109 43q1-6 8-6"/>
+<path stroke="#9454ff" d="M122 53q10 1 12-6"/>
+</g></g></svg>
