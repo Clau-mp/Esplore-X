@@ -569,6 +569,7 @@ $(function (){
         });
     }
     initPlanetHero();
+    showPlanetData();
 });
 $(document).on("planet-hero:ready", function(){
     if(typeof AOS === "undefined") return;
