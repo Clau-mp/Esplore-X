@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>ESPLORE-X</title>
+  <g transform="translate(32 32) rotate(-9)">
+    <path fill="#fff" d="M-21-5A21.59 21.59 0 0 1 21-5C16-20-16-20-21-5ZM21 5A21.59 21.59 0 0 1-21 5C-16 20 16 20 21 5Z"/>
+    <path fill="#9454FF" d="M-31 0Q0-7 31 0Q0 7-31 0Z"/>
+  </g>
+</svg>
