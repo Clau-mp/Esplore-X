@@ -1,161 +1,153 @@
-var API = "https://the-trivia-api.com/v2/questions?limit=10&difficulties=easy,medium";
-var TIEMPO = 30;
+// Todo va dentro de una función para no pisar el $ de jQuery ni variables de pablo.js
+(() => {
+var API = "https://the-trivia-api.com/v2/questions?limit=10&categories=science";
+var TIEMPO = 20;
 var PUNTOS = 100;
 
-var barraCont = $(".progress");
-var barra     = $(".progress-bar");
-
-var elCategoria = $("#category-question-trivial p");
-var elPuntos    = $("#pointer-question-trivial p");
-var elPregunta  = $("#promt-question-trivial");
-
-var contOpc = $("#options-question-trivial");
+var q$ = (s) => document.querySelector(s);
+var barraCont = q$("#question-trivial .progress");
+var barra = q$("#question-trivial .progress-bar");
+var elPuntos = q$("#pointer-question-trivial");
+var elPregunta = q$("#promt-question-trivial");
+var contOpc = q$("#options-question-trivial");
 var botones = document.querySelectorAll(".choice-question-trivial");
-
-var panel       = $("#answer-question-trivial");
-var elResultado = $("#correct-incorrect");
-var elExplic    = $("#explanation");
-var btnNext     = $("#next-question");
-
-var $ = (s) => document.querySelector(s);
-
+var panel = q$("#answer-question-trivial");
+var elResultado = q$("#correct-incorrect");
+var elExplic = q$("#explanation");
+var btnNext = q$("#next-question");
 var [elProgreso, elTiempo, elRacha, elPrecision] =
   document.querySelectorAll("#counter-trivial .value-stat-trivial");
 
-function arrancarTemporizador() {
-  clearInterval(timer);
-  restante = TIEMPO;
-  elTiempo.textContent = `${restante} s`;
-  timer = setInterval(() => {
-    restante--;
-    elTiempo.textContent = `${restante} s`;
-    if (restante <= 0) responder(null);
-  }, 1000);
-}
-
-// INICIO
-
-botones.forEach((b, i) => b.addEventListener("click", () => responder(i)));
-
-btnNext.addEventListener("click", () => {
-  if (terminado) return iniciar();
-  actual++;
-  if (actual < preguntas.length) mostrar(); else fin();
-})
-
-iniciar();
-
-
-// TRIVIAL PREGUNTAS
-
-let preguntas = [];
-let opciones = [];
-let actual = 0;
-let aciertos = 0;
-let racha = 0;
-let respondido = false;
-let terminado = false;
-let timer = null;
-let restante = TIEMPO;
+var preguntas = [], opciones = [];
+var actual = 0, aciertos = 0, racha = 0, puntos = 0, restante = TIEMPO;
+var respondido = true, timer = null, carga = 0;
 
 async function iniciar() {
-  actual = 0; aciertos = 0; racha = 0; terminado = false;
+  var estaCarga = ++carga; // evita que dos cargas se mezclen
+  clearInterval(timer);
+  preguntas = [];
+  actual = aciertos = racha = puntos = 0;
+  respondido = true;
   elPregunta.textContent = "Cargando preguntas...";
-  contOpc.style.display = "";
-  panel.style.display = "none";
+  elPuntos.textContent = `+${PUNTOS} pt`;
+  elTiempo.textContent = `${TIEMPO}s`;
+  contOpc.hidden = false;
+  botones.forEach((b) => {
+    b.disabled = true;
+    b.classList.remove("correct", "incorrect");
+    b.querySelector(".option-text").textContent = "";
+  });
+  panel.classList.remove("visible");
   actualizarStats();
+
   try {
-    const res = await fetch(API);
+    var res = await fetch(API);
     if (!res.ok) throw new Error(res.status);
-    preguntas = await res.json();
+    var datos = await res.json();
+    if (estaCarga !== carga) return;
+    if (!datos.length) throw new Error("Sin preguntas");
+    preguntas = datos;
     mostrar();
   } catch (e) {
-    elPregunta.textContent = "No se pudieron cargar las preguntas. Inténtalo de nuevo.";
+    if (estaCarga !== carga) return;
+    console.error(e);
+    elPregunta.textContent = "No se pudieron cargar las preguntas.";
+    mostrarPanel("Error de conexión", "Revisa tu conexión y vuelve a intentarlo.", "REINTENTAR");
   }
 }
 
+function mezclar(lista) {
+  for (var i = lista.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    [lista[i], lista[j]] = [lista[j], lista[i]];
+  }
+  return lista;
+}
+
 function mostrar() {
-  const q = preguntas[actual];
+  var q = preguntas[actual];
   respondido = false;
   opciones = mezclar([...q.incorrectAnswers, q.correctAnswer]);
-
-  elCategoria.textContent = q.category;
-  elPuntos.textContent = `+${PUNTOS} pt`;
   elPregunta.textContent = q.question.text;
-
   botones.forEach((b, i) => {
     b.disabled = false;
     b.classList.remove("correct", "incorrect");
-    b.querySelectorAll("p")[1].textContent = opciones[i];
+    b.querySelector(".option-text").textContent = opciones[i];
   });
-
-  panel.style.display = "none";
+  panel.classList.remove("visible");
   actualizarStats();
   arrancarTemporizador();
 }
 
-// RESPUESTA TRIVIAL
+function arrancarTemporizador() {
+  clearInterval(timer);
+  restante = TIEMPO;
+  elTiempo.textContent = `${restante}s`;
+  timer = setInterval(() => {
+    restante--;
+    elTiempo.textContent = `${restante}s`;
+    if (restante <= 0) responder(null);
+  }, 1000);
+}
 
 function responder(i) {
   if (respondido) return;
   respondido = true;
   clearInterval(timer);
 
-  const q = preguntas[actual];
-  const acierto = i !== null && opciones[i] === q.correctAnswer;
-
+  var correcta = preguntas[actual].correctAnswer;
+  var acierto = i !== null && opciones[i] === correcta;
   botones.forEach((b, j) => {
     b.disabled = true;
-    if (opciones[j] === q.correctAnswer) b.classList.add("correct");
+    if (opciones[j] === correcta) b.classList.add("correct");
   });
   if (i !== null && !acierto) botones[i].classList.add("incorrect");
 
-  if (acierto) { aciertos++; racha++; } else { racha = 0; }
+  if (acierto) { aciertos++; racha++; puntos += PUNTOS; } else { racha = 0; }
 
-  elResultado.textContent = acierto ? "¡Correcto!" : (i === null ? "Se acabó el tiempo" : "Incorrecto");
-  elExplic.textContent = `Respuesta correcta: ${q.correctAnswer}`;
-  txtNext.textContent = actual === preguntas.length - 1 ? "Ver resultado" : "Next ->";
-  panel.style.display = "";
+  mostrarPanel(
+    acierto ? "¡CORRECTA!" : i === null ? "SE ACABÓ EL TIEMPO" : "INCORRECTA",
+    `Respuesta correcta: ${correcta}`,
+    actual === preguntas.length - 1 ? "VER RESULTADO" : "NEXT"
+  );
   actualizarStats(true);
 }
 
-// TEMPORIZADOR
-
-function arrancarTemporizador() {
-  clearInterval(timer);
-  restante = TIEMPO;
-  elTiempo.textContent = `${restante} s`;
-  timer = setInterval(() => {
-    restante--;
-    elTiempo.textContent = `${restante} s`;
-    if (restante <= 0) responder(null);
-  }, 1000);
+function mostrarPanel(titulo, texto, boton) {
+  elResultado.textContent = titulo;
+  elExplic.textContent = texto;
+  btnNext.textContent = boton;
+  panel.classList.add("visible");
 }
 
-// BARRA DE PROGRESO
-
 function actualizarStats(contarActual = false) {
-  const total = preguntas.length || 10;
-  const respondidas = actual + (contarActual ? 1 : 0);
-  const pct = respondidas ? Math.round((aciertos / respondidas) * 100) : 0;
+  var total = preguntas.length || 10;
+  var respondidas = actual + (contarActual ? 1 : 0);
+  var pct = respondidas ? (aciertos / respondidas) * 100 : 0;
+  var avance = Math.round((respondidas / total) * 100);
 
-  elProgreso.textContent = `${Math.min(actual + 1, total)} / ${total}`;
+  elProgreso.textContent = `${Math.min(actual + 1, total)}/${total}`;
   elRacha.textContent = racha;
-  elPrecision.textContent = `${pct} %`;
-
-  const avance = Math.round((respondidas / total) * 100);
+  elPrecision.textContent = `${pct.toFixed(1).replace(".", ",")}%`;
   barra.style.width = `${avance}%`;
   barraCont.setAttribute("aria-valuenow", avance);
 }
 
-// FINAL
-
 function fin() {
-  terminado = true;
-  clearInterval(timer);
   elPregunta.textContent = `Fin del juego: ${aciertos} de ${preguntas.length} aciertos`;
-  contOpc.style.display = "none";
-  elResultado.textContent = "¡Gracias por jugar!";
-  elExplic.textContent = "";
-  txtNext.textContent = "Jugar de nuevo";
+  elPuntos.textContent = `${puntos} pt`;
+  contOpc.hidden = true;
+  preguntas = []; // el siguiente clic inicia una partida nueva
+  mostrarPanel("¡GRACIAS POR JUGAR!", `Has conseguido ${puntos} puntos.`, "JUGAR DE NUEVO");
 }
+
+botones.forEach((b, i) => b.addEventListener("click", () => responder(i)));
+q$("#btn-general").addEventListener("click", iniciar);
+btnNext.addEventListener("click", () => {
+  if (!preguntas.length) return iniciar();
+  actual++;
+  if (actual < preguntas.length) mostrar(); else fin();
+});
+
+iniciar();
+})();
