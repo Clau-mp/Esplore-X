@@ -391,34 +391,59 @@ $(document).ready(function () {
 
     /* ABRIR DETALLE DE LA IMAGEN */
 
-    $(document).on("click", ".gallery-card", function () {
+$(document).on("click", ".gallery-card", function () {
 
-        const id = $(this).attr("data-id");
+    const id = $(this).attr("data-id");
 
-        const foto = fotosGuardadas[id];
+    const foto = fotosGuardadas[id];
 
-        if (!foto) return;
+    if (!foto) return;
 
-        $("#modal-img")
-            .attr("src", foto.imagen)
-            .attr("alt", foto.titulo);
 
-        $("#modal-title").text(foto.titulo);
+    /* MOSTRAR MINIATURA INMEDIATAMENTE */
 
-        $("#modal-description").text(foto.descripcion);
+    const miniatura = $(this).find("img").clone();
 
-        $("#modal-artist").text(foto.artista);
+    miniatura.removeAttr("loading");
 
-        $("#modal-license").text(foto.licencia);
+    $(".modal-image-wrapper").empty().append(miniatura);
 
-        $("#image-modal")
-            .addClass("open")
-            .attr("aria-hidden", "false");
 
-        $("body").addClass("menu-open");
+    /* CARGAR IMAGEN EN ALTA RESOLUCIÓN */
 
-    });
+    const imagenGrande = new Image();
 
+    imagenGrande.alt = foto.titulo;
+
+    imagenGrande.onload = function () {
+
+        miniatura.replaceWith(imagenGrande);
+
+    };
+
+    imagenGrande.src = foto.imagen;
+
+
+    /* ACTUALIZAR INFORMACIÓN */
+
+    $("#modal-title").text(foto.titulo);
+
+    $("#modal-description").text(foto.descripcion);
+
+    $("#modal-artist").text(foto.artista);
+
+    $("#modal-license").text(foto.licencia);
+
+
+    /* MOSTRAR MODAL */
+
+    $("#image-modal")
+        .addClass("open")
+        .attr("aria-hidden", "false");
+
+    $("body").addClass("menu-open");
+
+});
 
     /* CERRAR MODAL */
 
