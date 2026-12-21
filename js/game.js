@@ -1,34 +1,37 @@
 (() => {
-var API = "https://the-trivia-api.com/v2/questions?limit=10&categories=science";
-var TIEMPO = 20;
-var PUNTOS = 100;
-var API = "preguntas_espacio.json";
 
-var q$ = (s) => document.querySelector(s);
-var barraCont = q$("#question-trivial .progress");
-var barra = q$("#question-trivial .progress-bar");
-var elPuntos = q$("#pointer-question-trivial");
-var elPregunta = q$("#promt-question-trivial");
-var contOpc = q$("#options-question-trivial");
-var botones = document.querySelectorAll(".choice-question-trivial");
-var panel = q$("#answer-question-trivial");
-var elResultado = q$("#correct-incorrect");
-var elExplic = q$("#explanation");
-var btnNext = q$("#next-question");
-var btnGeneral = q$("#btn-general");
-var dropdown = q$("#filter-header-trivial .dropdown");
-var resumen = dropdown.querySelector("summary");
-var botonesPlaneta = dropdown.querySelectorAll("[data-planet]");
-var [elProgreso, elTiempo, elRacha, elPrecision] =
-  document.querySelectorAll("#counter-trivial .value-stat-trivial");
-var elCategoria = q$("#category-question-trivial p") || q$("#category-question-trivial");
+    /* CONFIGURACIÓN DEL JUEGO */
 
-var preguntas = [], opciones = [];
-var actual = 0, aciertos = 0, racha = 0, puntos = 0, restante = TIEMPO;
-var respondido = true, timer = null, carga = 0;
-var planeta = null;
+    var TIEMPO = 20;
+    var PUNTOS = 100;
 
-async function iniciar() {
+    const archivoPreguntas = "preguntas_espacio.json";
+
+  var q$ = (s) => document.querySelector(s);
+  var barraCont = q$("#question-trivial .progress");
+  var barra = q$("#question-trivial .progress-bar");
+  var elPuntos = q$("#pointer-question-trivial");
+  var elPregunta = q$("#promt-question-trivial");
+  var contOpc = q$("#options-question-trivial");
+  var botones = document.querySelectorAll(".choice-question-trivial");
+  var panel = q$("#answer-question-trivial");
+  var elResultado = q$("#correct-incorrect");
+  var elExplic = q$("#explanation");
+  var btnNext = q$("#next-question");
+  var btnGeneral = q$("#btn-general");
+  var dropdown = q$("#filter-header-trivial .dropdown");
+  var resumen = dropdown.querySelector("summary");
+  var botonesPlaneta = dropdown.querySelectorAll("[data-planet]");
+  var [elProgreso, elTiempo, elRacha, elPrecision] =
+    document.querySelectorAll("#counter-trivial .value-stat-trivial");
+  var elCategoria = q$("#category-question-trivial p") || q$("#category-question-trivial");
+
+  var preguntas = [], opciones = [];
+  var actual = 0, aciertos = 0, racha = 0, puntos = 0, restante = TIEMPO;
+  var respondido = true, timer = null, carga = 0;
+  var planeta = null;
+
+  async function iniciar() {
   var estaCarga = ++carga;
   clearInterval(timer);
   preguntas = [];
@@ -47,7 +50,7 @@ async function iniciar() {
   actualizarStats();
 
   try {
-    var res = await fetch(API);
+    var res = await fetch(archivoPreguntas);
     if (!res.ok) throw new Error(res.status);
     var datos = await res.json();
     if (estaCarga !== carga) return;

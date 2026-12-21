@@ -1,3 +1,7 @@
+/* ==================================================
+   01. TIPOGRAFÍAS, VARIABLES Y BASE
+   ================================================== */
+
 @font-face {
     font-family:'Rostex';
     src: url(../media/fonts/Rostex-Regular.ttf);
@@ -29,7 +33,10 @@
     font-display: swap;
 }
 
-:root{
+:root {
+    --acierto: #54FF73;
+    --error: #ff3939;
+    --planet-accent: var(--tierra);
 
     --title-font:'Rostex', sans-serif;
     --title-font-outline: 'Rostex Outline', sans-serif;
@@ -42,7 +49,7 @@
     --negro-claro:#242323;
     --blanco: #FFFFFF;
     --mercurio: #9da3ad;
-    --venus: #f2c57c; 
+    --venus: #f2c57c;
     --tierra:#3b82f6;
     --marte: #e05a47;
     --jupiter: #d99b66;
@@ -50,14 +57,11 @@
     --urano:#67e8f9;
     --neptuno:#4f46e5;
 
-    
     --background-color-transition:background-color 0.2s ease;
     --color-transition:color 0.2s ease;
     --transform-transition:transform 0.12s ease;
     --btn-scale-transition:scale(1.04);
     --btn-opacity-transition:opacity 0.2s ease;
-
-
 
 }
 
@@ -74,7 +78,2210 @@ body{
     background-color: var(--negro);
 }
 
-/* FOOTER */
+/* ==================================================
+   02. NAVEGACIÓN
+   ================================================== */
+
+.navbar {
+    width: 100%;
+    height: 4.5rem;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    /* EFECTO CRISTAL */
+
+    background-color: rgba(255, 255, 255, 0.025);
+
+    backdrop-filter: blur(1.25rem) saturate(160%);
+    -webkit-backdrop-filter: blur(1.25rem) saturate(160%);
+
+    border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.08);
+
+    box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.15);
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--blanco);
+}
+
+.logo img {
+    display: block;
+    width: 3.5rem;
+    height: auto;
+    transition: transform 0.4s ease;
+}
+
+.logo span {
+    font-family: var(--title-font);
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.logo:hover img {
+    transform: rotate(-10deg);
+}
+
+/* MENÚ DE NAVEGACIÓN */
+
+.nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+    height: calc(100dvh - 4.5rem);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+
+    background-color: var(--negro);
+    overflow-y: auto;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-1rem);
+
+    transition: opacity 0.35s ease,
+                transform 0.35s ease,
+                visibility 0.35s;
+}
+
+.nav-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nav-menu a {
+    font-family: var(--title-font);
+    font-size: 1.8rem;
+    color: var(--blanco);
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+/* ANIMACIÓN DE LOS ENLACES */
+
+.nav-menu a::after {
+    content: "";
+    position: absolute;
+    bottom: -0.4rem;
+    left: 0;
+    width: 100%;
+    height: 0.1rem;
+    background-color: var(--blanco);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+.nav-menu a:hover::after,
+.nav-menu a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* MENÚ HAMBURGUESA */
+
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+
+    width: 3rem;
+    height: 3rem;
+
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 1.75rem;
+    height: 0.125rem;
+    background-color: var(--blanco);
+    transition: transform 0.3s ease;
+}
+
+/* ANIMACIÓN DEL MENÚ HAMBURGUESA */
+
+.hamburger.active span:first-child {
+    transform: translateY(0.3125rem) rotate(45deg);
+}
+
+.hamburger.active span:last-child {
+    transform: translateY(-0.3125rem) rotate(-45deg);
+}
+
+/* ==================================================
+   03. INTRO
+   ================================================== */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    width: 100%;
+    height: 100dvh;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 1rem;
+
+    background-color: var(--negro);
+    color: var(--blanco);
+
+    border: none;
+    overflow: hidden;
+
+    font-family: var(--title-font);
+}
+
+.intro[open] {
+    display: flex;
+}
+
+.intro::backdrop {
+    background-color: transparent;
+}
+
+/* CONTENEDOR DE LA INTRO */
+
+.intro-frame {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* MARCO ANIMADO */
+
+.intro-border {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+    pointer-events: none;
+}
+
+.intro-border rect {
+    width: calc(100% - 2px);
+    height: calc(100% - 2px);
+
+    fill: none;
+    stroke: var(--blanco);
+    stroke-width: 1.5;
+
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+}
+
+/* LOGOTIPO */
+
+.intro-logo {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+
+    font-family: var(--title-font);
+    font-size: 0.9rem;
+    font-weight: normal;
+
+    color: var(--blanco);
+
+    opacity: 0;
+}
+
+/* CUENTA ATRÁS */
+
+.intro-countdown {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 0.15rem;
+
+    font-family: var(--title-font);
+    font-size: min(10vw, 15dvh);
+    font-weight: normal;
+    line-height: 1;
+
+    color: var(--blanco);
+
+    white-space: nowrap;
+
+    opacity: 0;
+}
+
+.intro-countdown span {
+    display: block;
+    text-align: center;
+}
+
+.intro-countdown span:nth-child(odd) {
+    min-width: 2em;
+}
+
+/* MENSAJE DE LANZAMIENTO */
+
+.intro-message {
+    position: absolute;
+    bottom: 2rem;
+    left: 1.5rem;
+
+    width: calc(100% - 3rem);
+
+    font-family: var(--title-font);
+    font-size: clamp(0.9rem, 3.6vw, 1.5rem);
+    font-weight: normal;
+    line-height: 1.3;
+
+    color: var(--blanco);
+
+    white-space: pre-line;
+}
+
+/* ==================================================
+   04. HOME Y CARRUSEL
+   ================================================== */
+
+body.home {
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    background-image: url("../media/img/fondo-espacio-portada-planetas.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.home main {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.home .navbar {
+    flex-shrink: 0;
+}
+
+/* CARRUSEL DE PLANETAS */
+
+.planet-slider {
+    --planet-color: var(--tierra);
+    --planet-size: min(145vw, 95dvh);
+
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    color: var(--blanco);
+}
+
+/* NOMBRE DEL PLANETA */
+
+.planet-title {
+    position: absolute;
+    top: 34%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 100%;
+
+    font-family: var(--title-font);
+    font-size: clamp(2rem, 11vw, 5rem);
+    font-weight: normal;
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    color: var(--blanco);
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ANIMACIÓN DEL NOMBRE */
+
+.planet-title span {
+    display: inline-block;
+}
+
+/* NOMBRES DE PLANETAS LARGOS */
+
+.planet-title.long-title {
+    font-size: min(8vw, 13dvh);
+}
+
+/* SWIPER */
+
+.planet-swiper {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    z-index: 2;
+
+    touch-action: pan-y;
+}
+
+.planet-swiper .swiper-wrapper {
+    align-items: center;
+
+    transition-timing-function:
+        cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.planet-swiper .swiper-slide {
+    position: relative;
+
+    width: 48%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: visible;
+}
+
+/* IMÁGENES DE LOS PLANETAS */
+
+.planet-image {
+    --image-scale: 1.33;
+
+    position: absolute;
+    top: 40%;
+    left: 50%;
+
+    width: var(--planet-size);
+    height: var(--planet-size);
+
+    object-fit: contain;
+    max-width: none;
+
+    transform:
+        translate(-50%, -50%)
+        translateY(0)
+        scale(0.25)
+        rotate(-20deg)
+        scale(var(--image-scale));
+
+    opacity: 0;
+
+    pointer-events: none;
+    user-select: none;
+
+    transition:
+        transform 0.75s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.5s ease;
+}
+
+/* AJUSTES INDIVIDUALES DE LOS PLANETAS */
+
+.swiper-slide[data-planet="tierra"] .planet-image {
+    --image-scale: 1;
+}
+
+.swiper-slide[data-planet="venus"] .planet-image {
+    --image-scale: 1.11;
+}
+
+.swiper-slide[data-planet="saturno"] .planet-image {
+    --image-scale: 1.08;
+}
+
+/* PLANETA CENTRAL */
+
+.planet-swiper .swiper-slide-active {
+    z-index: 3;
+}
+
+.swiper-slide-active .planet-image {
+    opacity: 1;
+
+    transform:
+        translate(-50%, -50%)
+        translateY(calc(var(--planet-size) * 0.47))
+        scale(1)
+        rotate(0deg)
+        scale(var(--image-scale));
+}
+
+/* PLANETAS LATERALES */
+
+.planet-swiper .swiper-slide-prev,
+.planet-swiper .swiper-slide-next {
+    z-index: 2;
+}
+
+.swiper-slide-prev .planet-image {
+    opacity: 0.85;
+
+    transform:
+        translate(-50%, -50%)
+        translateY(0)
+        scale(0.25)
+        rotate(-20deg)
+        scale(var(--image-scale));
+}
+
+.swiper-slide-next .planet-image {
+    opacity: 0.85;
+
+    transform:
+        translate(-50%, -50%)
+        translateY(0)
+        scale(0.25)
+        rotate(20deg)
+        scale(var(--image-scale));
+}
+
+/* CONTROLES DEL CARRUSEL */
+
+.planet-controls {
+    position: absolute;
+    top: 56%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 88%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* FLECHAS DE NAVEGACIÓN */
+
+.planet-prev,
+.planet-next {
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgba(0, 0, 0, 0.35);
+
+    backdrop-filter: blur(0.35rem);
+    -webkit-backdrop-filter: blur(0.35rem);
+
+    border: 0.125rem solid var(--blanco);
+    border-radius: 50%;
+
+    color: var(--blanco);
+
+    cursor: pointer;
+    pointer-events: auto;
+
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.planet-prev svg,
+.planet-next svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.planet-prev:active,
+.planet-next:active {
+    transform: scale(0.92);
+}
+
+/* BOTÓN DISCOVER */
+
+.discover-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 0.8rem 1.6rem;
+
+    font-family: var(--main-font-extraBold);
+    font-size: 1rem;
+
+    text-decoration: none;
+    text-transform: uppercase;
+
+    color: var(--planet-color);
+
+    background-color: rgba(0, 0, 0, 0.65);
+
+    backdrop-filter: blur(0.5rem);
+    -webkit-backdrop-filter: blur(0.5rem);
+
+    border: 0.15rem solid var(--planet-color);
+    border-radius: 5rem;
+
+    cursor: pointer;
+    pointer-events: auto;
+
+    transition:
+        color 0.35s ease,
+        border-color 0.35s ease,
+        background-color 0.35s ease,
+        transform 0.3s ease;
+}
+
+.discover-button:active {
+    transform: scale(0.95);
+}
+
+/* EFECTOS HOVER */
+
+@media (hover: hover) {
+
+    .planet-prev:hover,
+    .planet-next:hover {
+        background-color: var(--blanco);
+        color: var(--negro);
+        transform: scale(1.08);
+    }
+
+    .discover-button:hover {
+        background-color: var(--planet-color);
+        color: var(--negro);
+        transform: scale(1.05);
+    }
+
+}
+
+/* DEGRADADO INFERIOR */
+
+.planet-slider::after {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 38%;
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.85),
+        rgba(0, 0, 0, 0.45),
+        transparent
+    );
+
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* INFORMACIÓN DEL PLANETA */
+
+.planet-info {
+    position: absolute;
+    bottom: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 92%;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1.5rem;
+
+    text-align: center;
+
+    pointer-events: none;
+    z-index: 4;
+}
+
+.planet-stat {
+    width: 33.333%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.planet-stat dt {
+    font-family: var(--main-font-extraBold);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+
+    color: var(--blanco);
+}
+
+.planet-stat dd {
+    font-family: var(--main-font);
+    font-size: 0.8rem;
+
+    color: var(--blanco);
+}
+
+/* ==================================================
+   05. PLANETS Y DATOS
+   ================================================== */
+
+.planets-hero{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 5.5rem 1.25rem 2.5rem;
+    background-image: url(../media/img/fondo-espacio-portada-planetas.webp);
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+.planets-hero::after{
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 46%;
+    min-height: 13rem;
+    background: linear-gradient( to bottom, transparent 0%, color-mix(in srgb, var(--negro) 80%, transparent) 65%, var(--negro)100%);
+    pointer-events: none;
+    z-index: 1;
+}
+.hero-planets-visual{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 0;
+}
+.hero-planet-title{
+    position: relative;
+    z-index: 1;
+    font-family: var(--title-font);
+    font-size:clamp(3.5rem, 16vw, 5.2rem);
+    align-items: center;
+    text-transform: uppercase;
+    color: var(--blanco);
+    user-select: none;
+}
+.hero-planet-img{
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    max-width: 26rem;
+    height: auto;
+    margin-top: -1rem;
+    display: block;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom,#000 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+}
+.hero-planets-intro{
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 90rem;
+    margin: -5.5rem auto 0 0;
+    text-align: left;
+}
+.hero-planet-into-title{
+    font-family: var(--main-font-extraBold);
+    font-size: 0.92rem;
+    text-transform: uppercase;
+    color: var(--blanco);
+    margin-bottom: 0.6rem;
+}
+.hero-planet-accent{
+    color: var(--planet-accent);
+}
+.hero-planet-intro{
+    font-family: var(--main-font-extraBold);
+    font-size: 0.73rem;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--blanco);
+}
+
+.planets-about{
+    background-color: var(--negro);
+    color: var(--blanco);
+    padding: 5.2rem 1.25rem 3.5rem;
+}
+.planets-about-wrapped{
+    width: 100%;
+    max-width: 90rem;
+    margin: 0 auto;
+}
+.planets-about-top-title{
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 1.75rem;
+}
+.planets-about-line{
+    flex: 1;
+    height: 1px;
+    background-color: var(--blanco);
+}
+.planets-about-title{
+    font-family: var(--main-font-extraBold);
+    font-size: 1.65rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    color: var(--planet-accent);
+    white-space: nowrap;
+}
+.planet-about-description{
+    font-family: var(--main-font);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--blanco);
+    margin-bottom: 2.5rem;
+}
+.planets-about-showcase{
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    margin-bottom: 4.75rem;
+}
+.about-globe-wrap{
+    display: flex;
+    justify-content: center;
+}
+.about-globe-img{
+    width: 100%;
+    max-width: 21rem;
+    height: auto;
+    display: block;
+    animation: about-float 4s ease-in-out infinite;
+    will-change: tramsform;
+}
+
+.about-callouts{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3.75rem;
+}
+.about-callouts-item{
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+}
+.about-callouts-line{
+    display: none;
+}
+.about-callouts-content{
+    min-width: 0;
+}
+.about-callouts-title{
+    font-family: var(--main-font-extraBold);
+    font-size:  0.9rem;
+    text-transform: uppercase;
+    color: var(--planet-accent);
+    margin-bottom: 0.35rem;
+}
+.about-callouts-text{
+    font-family: var(--main-font);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--blanco);
+}
+.about-quote{
+    font-family: var(--main-font-extraBold);
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    text-align:  right;
+    color: var(--planet-accent);
+    margin-bottom: 0.5rem;
+    max-width: 100%;
+}
+.about-footer-copy{
+    font-family: var(--main-font);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--blanco);
+}
+
+.planets-gallery-carrusel{
+    width: 100%;
+    padding: 1.25rem 0;
+    overflow: hidden;
+}
+.planets-gallery-carrusel-viewport{
+    width: 100%;
+    overflow: hidden;
+}
+.planets-gallery-carrusel-track{
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: max-content;
+    animation: planet-carrusel-scroll 30s linear infinite;
+    will-change: transform;
+}
+.planets-gallery-carrusel-viewport:hover .planets-gallery-carrusel-track{
+    animation-play-state: paused;
+}
+.planets-gallery-carrusel-item{
+    flex: 0 0 auto;
+    width: clamp(14rem, 72vw, 17rem);
+    aspect-ratio: 4 / 3;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background: var(--blanco);
+}
+.planets-gallery-carrusel-item img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .planets-gallery-carrusel-track{
+        animation: none;
+        width: 100%;
+        overflow-x: auto;
+    }
+}
+/* DATOS DEL PLANETA */
+
+.planet-data {
+    --data-color: var(--tierra);
+
+    width: 90%;
+    max-width: 90rem;
+
+    margin: 4rem auto;
+
+    color: var(--blanco);
+}
+
+/* DISTRIBUCIÓN DE LAS TARJETAS */
+
+.planet-data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+/* TARJETAS */
+
+.planet-data .data-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-width: 0;
+    min-height: 8.5rem;
+
+    padding: 0.85rem;
+
+    background-color: #202020;
+
+    border: 0.0625rem solid rgba(255, 255, 255, 0.65);
+    border-radius: 0.35rem;
+
+    transition: border-color 0.3s ease,
+                background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+/* TÍTULO DE LA TARJETA */
+
+.planet-data .data-card h3 {
+    font-family: var(--main-font-extraBold);
+    font-size: 0.75rem;
+    font-weight: normal;
+    line-height: 1.3;
+    text-transform: uppercase;
+
+    color: var(--data-color);
+}
+
+/* VALOR NUMÉRICO */
+
+.planet-data .data-value {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+
+    margin-top: 1.5rem;
+
+    font-family: var(--title-font);
+    font-size: clamp(1rem, 4.5vw, 2rem);
+    line-height: 1.1;
+
+    color: var(--blanco);
+    text-align: right;
+}
+
+/* UNIDADES DE MEDIDA */
+
+.planet-data .data-unit {
+    font-family: var(--main-font);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+/* EFECTO HOVER */
+
+@media (hover: hover) {
+
+    .planet-data .data-card:hover {
+        border-color: var(--data-color);
+        background-color: var(--negro-claro);
+        transform: translateY(-0.3rem);
+    }
+
+}
+
+/* ==================================================
+   06. GALLERY, MODAL Y EXPLORE
+   ================================================== */
+
+body:not(.home) {
+    color: var(--blanco);
+    font-family: var(--main-font);
+    overflow-x: hidden;
+}
+
+.typed-cursor {
+    color: var(--urano);
+}
+
+.gallery-main {
+    width: 100%;
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: 3rem 5% 4rem;
+}
+
+/* TÍTULOS */
+
+.gallery-header {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.gallery-title {
+    font-family: var(--title-font);
+    font-size: 2.6rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--blanco);
+}
+
+/* FILTROS */
+
+.gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.filter-btn {
+    background-color: transparent;
+    color: var(--blanco);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0.25rem;
+    padding: 0.6rem 1.1rem;
+    font-family: var(--main-font-extraBold);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--background-color-transition), var(--color-transition), var(--transform-transition), border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--blanco);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.filter-btn.active {
+    background-color: var(--blanco);
+    color: var(--negro);
+    border-color: var(--blanco);
+}
+
+.filter-btn:active {
+    transform: var(--btn-scale-transition);
+}
+
+/* BUSCADOR */
+
+.gallery-search {
+    display: flex;
+    width: 100%;
+    background-color: var(--negro-claro);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0.25rem;
+    overflow: hidden;
+}
+
+.gallery-search input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    padding: 0.85rem 1rem;
+    font-family: var(--main-font);
+    font-size: 0.9rem;
+    color: var(--blanco);
+    outline: none;
+}
+
+.gallery-search input::placeholder {
+    color: var(--mercurio);
+}
+
+.search-btn {
+    background-color: var(--mercurio);
+    color: var(--blanco);
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 0 1.25rem;
+    font-family: var(--title-font);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--background-color-transition), var(--color-transition), var(--transform-transition);
+}
+
+.search-btn:hover {
+    background-color: var(--blanco);
+    color: var(--tierra);
+}
+
+.search-btn:active {
+    transform: var(--btn-scale-transition);
+}
+
+/* REJILLA PRINCIPAL DE IMÁGENES */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.gallery-card {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background-color: var(--negro-claro);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0.35rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blanco);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease, filter 0.3s ease;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.06);
+    filter: brightness(1.1);
+}
+
+.gallery-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(19, 19, 19, 0.9) 0%, transparent 55%);
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-card:hover .gallery-card-overlay {
+    opacity: 1;
+}
+
+.gallery-card-title {
+    font-family: var(--main-font-extraBold);
+    font-size: 0.85rem;
+    color: var(--blanco);
+    line-height: 1.3;
+}
+
+/* BOTÓN CARGAR MÁS FOTOS DE LA API */
+
+.load-more-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.5rem;
+}
+
+.load-more-btn {
+    background-color: transparent;
+    color: var(--blanco);
+    border: 1px solid var(--blanco);
+    border-radius: 0.25rem;
+    padding: 0.9rem 2rem;
+    font-family: var(--title-font);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--background-color-transition), var(--color-transition), var(--transform-transition);
+}
+
+.load-more-btn:hover {
+    background-color: var(--blanco);
+    color: var(--negro);
+}
+
+.load-more-btn:active {
+    transform: var(--btn-scale-transition);
+}
+
+/* SECCIÓN MORE (OTROS APARTADOS DE LA WEB) */
+
+.gallery-more {
+    margin-top: 5rem;
+}
+
+.more-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.divider-line {
+    flex: 1;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.more-heading {
+    color: var(--blanco);
+    font-family: var(--title-font);
+    font-size: 1.15rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: normal;
+}
+
+.more-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.more-card {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4;
+    background-color: var(--negro-claro);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0.35rem;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--blanco);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.more-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blanco);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.more-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease, filter 0.3s ease;
+}
+
+.more-card:hover img {
+    transform: scale(1.06);
+    filter: brightness(0.75);
+}
+
+.more-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(19, 19, 19, 0.88) 0%, rgba(19, 19, 19, 0.25) 55%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+    gap: 0.35rem;
+}
+
+.more-card-overlay h3 {
+    font-family: var(--title-font);
+    font-size: 1.4rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blanco);
+}
+
+/* MODAL DE DETALLE */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.modal.open {
+    display: flex;
+    animation: modal-fade-in 0.3s ease;
+}
+
+.modal.open .modal-content {
+    animation: modal-zoom-in 0.3s ease-out;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(19, 19, 19, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 56rem;
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: var(--negro-claro);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: var(--negro);
+    color: var(--blanco);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--background-color-transition), var(--color-transition);
+}
+
+.modal-close:hover {
+    background-color: var(--blanco);
+    color: var(--negro);
+}
+
+.modal-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.modal-image-wrapper {
+    width: 100%;
+    background-color: var(--negro);
+    border-radius: 0.35rem;
+    overflow: hidden;
+}
+
+.modal-image-wrapper img {
+    width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    display: block;
+}
+
+.modal-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.modal-info h2 {
+    font-family: var(--title-font);
+    font-size: 1.3rem;
+    color: var(--blanco);
+    line-height: 1.2;
+}
+
+.modal-info p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--mercurio);
+}
+
+.modal-meta {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.85rem;
+    color: var(--blanco);
+}
+
+/* ==================================================
+   07. ESTADOS DE LA API
+   ================================================== */
+
+.api-states {
+    width: 100%;
+    color: var(--blanco);
+}
+
+.api-state {
+    width: 100%;
+    min-height: 22rem;
+    padding: 3rem 5%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    animation: state-entry 0.5s ease;
+}
+
+/* OCULTAR ESTADOS INACTIVOS */
+
+.api-state[hidden] {
+    display: none;
+}
+
+/* LOGO DE CARGA */
+
+.state-logo {
+    display: block;
+
+    width: 7rem;
+    height: auto;
+
+    margin-bottom: 1.5rem;
+
+    animation: rotate-logo 3s linear infinite;
+}
+
+/* ILUSTRACIONES DE LOS ESTADOS */
+
+.state-illustration {
+    display: block;
+
+    width: 12rem;
+    max-width: 100%;
+    height: auto;
+
+    margin-bottom: 1.5rem;
+}
+
+/* TÍTULOS */
+
+.state-title {
+    font-family: var(--title-font);
+    font-size: 1.15rem;
+    font-weight: normal;
+    line-height: 1.4;
+
+    text-transform: uppercase;
+    color: var(--blanco);
+}
+
+/* DESCRIPCIÓN */
+
+.state-description {
+    max-width: 24rem;
+    margin-top: 1rem;
+
+    font-family: var(--main-font);
+    font-size: 0.95rem;
+    line-height: 1.6;
+
+    color: var(--mercurio);
+}
+
+/* PUNTOS DE CARGA */
+
+.loading-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+
+    margin-top: 1.5rem;
+}
+
+.loading-dots span {
+    width: 0.45rem;
+    height: 0.45rem;
+
+    border-radius: 50%;
+    background-color: var(--blanco);
+
+    animation: loading-dots 1.2s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* BOTÓN DE REINTENTAR */
+
+.state-retry {
+    margin-top: 2rem;
+    padding: 0.9rem 2rem;
+
+    background-color: transparent;
+
+    border: 0.125rem solid var(--blanco);
+    border-radius: 5rem;
+
+    font-family: var(--main-font-extraBold);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+
+    color: var(--blanco);
+    cursor: pointer;
+
+    transition: var(--background-color-transition),
+                var(--color-transition),
+                var(--transform-transition);
+}
+
+.state-retry:hover {
+    background-color: var(--blanco);
+    color: var(--negro);
+}
+
+.state-retry:active {
+    transform: scale(0.96);
+}
+
+/* OCULTAR BOTÓN CUANDO NO HAY RESULTADOS */
+
+#load-more-btn[hidden] {
+    display: none;
+}
+
+/* ==================================================
+   08. ABOUT
+   ================================================== */
+
+/* Fondo de estrellas continuo en el tono --negro de la web */
+.about-body {
+    background-color: var(--negro);
+    background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1.5px 1.5px at 28% 42%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1px 1px at 45% 15%, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(2px 2px at 68% 30%, rgba(103, 232, 249, 0.55), transparent),
+        radial-gradient(1px 1px at 82% 22%, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(1.5px 1.5px at 90% 65%, rgba(255, 255, 255, 0.65), transparent),
+        radial-gradient(1px 1px at 18% 78%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 55% 85%, rgba(224, 90, 71, 0.45), transparent),
+        radial-gradient(1px 1px at 74% 72%, rgba(255, 255, 255, 0.8), transparent);
+    background-size: 320px 320px;
+}
+
+.about-main {
+    width: 100%;
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: 3rem 5% 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+}
+
+/* TÍTULO PRINCIPAL */
+
+.about-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 7rem;
+}
+
+.about-title {
+    font-family: var(--title-font);
+    letter-spacing: 0.1rem;
+    font-size: 2.6rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--blanco);
+}
+
+.about-subtitle {
+    font-family: var(--main-font);
+    font-size: 1rem;
+    color: var(--mercurio);
+}
+
+#typed-about {
+    color: var(--urano);
+    font-family: var(--main-font-extraBold);
+}
+
+/* TEXTO + SATÉLITE */
+
+.about-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+/* TEXTO IZQ */
+
+.project-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-left: 2rem;
+    border-left: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.timeline-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -2.4rem;
+    top: 0.35rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background-color: var(--blanco);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+}
+
+.timeline-item h2,
+.story-item h2 {
+    font-family: var(--title-font);
+    font-size: 1.15rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blanco);
+    font-weight: normal;
+}
+
+.timeline-item p,
+.story-item p {
+    font-family: var(--main-font);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--mercurio);
+}
+
+/* SATÉLITES */
+
+.satellite-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    overflow: visible;
+    border-radius: 0.5rem;
+}
+
+.satellite-img {
+    width: 100%;
+    max-width: 24rem;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.65));
+}
+
+/* TEXTO DERECHA */
+
+.about-split-reverse .satellite-box {
+    order: 2;
+}
+
+.about-split-reverse .story-timeline {
+    order: 1;
+}
+
+.story-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-right: 2rem;
+    border-right: 2px solid rgba(255, 255, 255, 0.25);
+    text-align: right;
+}
+
+.story-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.story-dot {
+    position: absolute;
+    right: -2.4rem;
+    top: 0.35rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background-color: var(--blanco);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+}
+
+/* NOSOTROS */
+
+.about-team {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    margin-top: 1rem;
+}
+
+.team-heading {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blanco);
+    font-weight: normal;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    width: 100%;
+    max-width: 68rem;
+    margin: 0 auto;
+}
+
+.team-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+}
+
+.team-photo-wrapper {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background-color: var(--negro-claro);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 0.45rem;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-card:hover .team-photo-wrapper {
+    transform: translateY(-6px);
+    border-color: var(--blanco);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+}
+
+.team-photo-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%) contrast(1.08);
+    transition: transform 0.4s ease, filter 0.35s ease;
+}
+
+.team-card:hover .team-photo-wrapper img {
+    transform: scale(1.05);
+    filter: grayscale(0%) contrast(1.05);
+}
+
+.team-name {
+    font-family: var(--title-font);
+    font-size: 1.35rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blanco);
+    margin-top: 0.25rem;
+}
+
+/* ==================================================
+   09. GAME
+   ================================================== */
+
+#game {
+    padding: 0 24px;
+    max-width: 920px;
+    margin: 40px auto 0;
+}
+
+/* CTO trivial */
+
+#CTO-trivial{
+    font-family: var(--title-font);
+    color: var(--blanco);
+    font-size: clamp(2rem, 8.5vw, 5.75rem);
+}
+
+#CTO-trivial h1 {
+    font-size: 1em;
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    text-align: left;
+    line-height: 1.1;
+}
+
+/* TITULO */
+
+#header-trivial {
+    margin-top: 40px;
+    text-align: center;
+}
+
+#header-trivial > #title-header-trivial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-justify:auto;
+    gap: 32px;
+    font-family: var(--title-font);
+    color: var(--blanco);
+    font-size: 23px;
+}
+
+#header-trivial > #subtitle-header-trivial {
+    max-width: 640px;
+    margin: 20px auto;
+    font-family: var(--main-font);
+    font-size: clamp(0.95rem, 2.5vw, 1.125rem);
+    text-align: center;
+    color: var(--blanco);
+}
+
+#header-trivial > #filter-header-trivial {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 40px;
+}
+
+#header-trivial > #filter-header-trivial .pill {
+    display: flex;
+    align-items: center;
+    font-family: var(--main-font);
+    font-size: 13px;
+    color: var(--blanco);
+    background: transparent;
+    border: 1px solid var(--blanco);
+    border-radius: 999px;
+    padding: 0 22px;
+    height: 38px;
+    cursor: pointer;
+    transition: 0.35s;
+}
+
+#filter-header-trivial .dropdown ul {
+    width: max-content;
+    min-width: 100%;
+    box-sizing: border-box;
+    padding-right: 1.5rem;
+}
+
+#filter-header-trivial .dropdown li button {
+    white-space: nowrap;
+}
+
+.dropdown { position: relative; }
+
+.dropdown summary {
+  display: block;
+  box-sizing: border-box;
+  list-style: none;
+  text-align: center;
+  cursor: pointer;
+}
+.dropdown summary::-webkit-details-marker { display: none; }
+
+.dropdown ul {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: var(--negro);
+  border: 1px solid var(--blanco);
+  border-radius: 24px;
+}
+
+.dropdown li button {
+  width: 100%;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--blanco);
+  font-family: var(--main-font);
+  text-align: left;
+  cursor: pointer;
+}
+.dropdown li button:hover { background: var(--negro); color: var(--urano); }
+
+#header-trivial > #filter-header-trivial > .pill:hover { border-color: var(--urano); color: var(--urano); }
+#header-trivial > #filter-header-trivial > .pill--active {
+    font-weight: 800;
+    color: var(--urano);
+    background: var(--negro);
+    border-color: var(--urano);
+  }
+
+  /* STATS */
+
+#counter-trivial {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+    color: var(--blanco);
+}
+
+.stat-trivial {
+    background: var(--negro-claro);
+    border: 1px solid var(--blanco);
+    border-radius: 18px;
+    padding: 22px 17px 18px;
+}
+
+.title-stat-trivial {
+    font-family: var(--main-font);
+    margin-bottom: 10px;
+}
+
+.value-stat-trivial {
+    font-family: var(--title-font);
+    font-size: 30px;
+}
+
+/* PREGUNTA BLOQUE */
+
+#question-trivial {
+    margin-top: 40px;
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    background: var(--negro-claro);
+    border: 1px solid var(--blanco);
+    border-radius: 28px;
+    padding: 17px;
+}
+
+.progress {
+    height: 4px;
+    background-color: var(--negro);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 23px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 10%;
+    background-color: var(--urano);
+    border-radius: 999px;
+}
+
+#subtitle-question-trivial {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--main-font);
+    margin-top: 23px;
+}
+
+#subtitle-question-trivial > #category-question-trivial {
+    color: var(--urano);
+    font-size: 13px;
+    border: 1px solid var(--urano);
+    background: var(--negro);
+    padding: 8px 14px;
+    border-radius: 999px;
+}
+
+#subtitle-question-trivial > #pointer-question-trivial {
+    color: var(--mercurio);
+    font-size: 13px;
+}
+
+#promt-question-trivial {
+    font-family: var(--main-font);
+    font-size: 25px;
+    color: var(--blanco);
+    margin-top: 23px;
+
+}
+
+/* PREGUNTAS TEST */
+
+#options-question-trivial {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 23px;
+}
+
+#options-question-trivial > .choice-question-trivial {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 20px;
+    height: 74px;
+    background: var(--negro);
+    border: 1px solid var(--blanco);
+    border-radius: 15px;
+    color: var(--blanco);
+    font-family: var(--main-font);
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.35s;
+}
+
+.option-letter {
+    border: 1px solid var(--blanco);
+    border-radius: 15px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#options-question-trivial > .choice-question-trivial:hover {
+    background-color: var(--mercurio);
+}
+
+/* RESPUESTA TEST */
+
+#answer-question-trivial {
+    display: none;
+}
+
+#answer-question-trivial.visible {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid var(--mercurio);
+    border-radius: 12px;
+}
+
+#answer-question-trivial > #clar-answer-question-trivial > #correct-incorrect {
+    font-family: var(--main-font-extraBold);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--error);
+    margin-bottom: 10px;
+}
+
+#answer-question-trivial > #clar-answer-question-trivial {
+    color: var(--blanco);
+    font-family: var(--main-font);
+    font-size: 14px;
+}
+
+#answer-question-trivial > #next-question {
+    flex: none;
+    font-family: var(--main-font-extraBold);
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--negro);
+    background: var(--urano);
+    border-color: var(--urano);
+    border-radius: 999px;
+    padding: 10px 32px;
+    cursor: pointer;
+    transition: 0.35s;
+}
+
+#answer-question-trivial > #clar-answer-question-trivial > #correct-incorrect.es-correcta {
+    color: var(--acierto);
+}
+
+#answer-question-trivial > #next-question:hover {background: 50%; color: var(--urano);}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    #game {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .game-page .logo span { font-size: 1rem; }
+    .game-page .logo img  { height: 28px; width: auto; }
+
+    #CTO-trivial h1 {
+        font-size: 2rem;
+        padding: 0 5px 0;
+ }
+
+    #title-header-trivial h1 { font-size: 1.6rem; }
+    #subtitle-header-trivial { font-size: .95rem; margin: 0;
+}
+
+    #filter-header-trivial { flex-direction: column; }
+    #filter-header-trivial .pill { width: 100%; }
+
+    #counter-trivial { gap: 8px; }
+    .stat-trivial { padding: 10px 8px; }
+    .title-stat-trivial { font-size: .75rem; }
+    .value-stat-trivial { font-size: 1.1rem; }
+
+    #subtitle-question-trivial {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: space-between;
+        font-size: .85rem;
+    }
+
+    #promt-question-trivial {
+        font-size: 1.15rem;
+        line-height: 1.35;
+    }
+
+    #options-question-trivial {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .choice-question-trivial {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        min-height: 52px;
+        padding: 10px 14px;
+        text-align: left;
+    }
+
+    #options-question-trivial > .choice-question-trivial:hover {
+    background-color: var(--mercurio);
+}
+
+    .choice-question-trivial p { margin: 0; }
+    .option-letter { flex-shrink: 0; }
+
+    #explanation { font-size: .9rem; }
+}
+
+/* ==================================================
+   10. FOOTER
+   ================================================== */
+
 #footer{
     background-color: var(--negro-claro);
     color: var(--blanco);
@@ -239,7 +2446,6 @@ body{
 }
 .footer-bottom{
     text-align: center;
-    padding-top: 2.5rem;
     font-size: 0.85rem;
     color: var(--blanco);
     padding: 2.25rem 0 1rem;
@@ -249,235 +2455,99 @@ body{
     margin: 0;
 }
 
+/* ==================================================
+   11. ANIMACIONES
+   ================================================== */
 
-/* Tablet */
-
-@media (min-width:768px) {
-
-    /* FOOTER */
-    #footer{
-        padding: 3rem 2.5rem 2.25rem;
-        width: calc(100% - 4rem);
-        max-width: 90rem;
-        margin: 4rem auto;
+@keyframes about-float {
+    0%, 100%{
+        transform: translateY(0);
     }
-    .footer-logo{
-        font-size: 4.5rem;
-    }
-    .footer-content{
-        grid-template-columns:1fr 1fr ;
-        align-items: center;
-        gap: 3rem;
-        padding: 3rem 0;
-    }
-    .footer-social-media{
-        justify-content: center;
-        width: 100%;
+    50%{
+        transform: translateY(-5rem);
     }
 }
 
-/* Ordenador  */
-
-@media (min-width:1024px) {
-    .footer-logo{
-        font-size:6.3rem;
+@keyframes planet-carrusel-scroll {
+    0%{
+        transform:translateX(0);
     }
-    .footer-newsletter{
-        max-width: 38rem;
-    }
-    .newsletter-intro{
-        font-size: 1.15rem;
-    }
-    .newsletter-group-input input{
-        font-size: 1.1rem;
-        padding: 1.15rem 1.4rem;
-    }
-    .newsletter-btn{
-        padding: 0 2rem;
-        font-size: 1.05rem;
-    }
-    .newsletter-privacy{
-        font-size: 1rem;
-    }
-    .footer-social-media{
-        gap: 1.75rem;
-    }
-    .social-media-link{
-        width: 3.35rem;
-        height: 3.35rem;
-        font-size: 1.45rem;
-    }
-    .footer-bottom{
-        padding-top: 2rem;
-        font-size: 1.05rem;
+    100%{
+        transform:translateX(-50%);
     }
 }
 
+@keyframes modal-fade-in {
 
-/* NAVBAR */
+    from {
+        opacity: 0;
+    }
 
-.navbar {
-    width: 100%;
-    height: 4.5rem;
-    padding: 0 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    to {
+        opacity: 1;
+    }
 
-    position: sticky;
-    top: 0;
-    z-index: 100;
-
-    /* EFECTO CRISTAL */
-
-    background-color: rgba(255, 255, 255, 0.025);
-
-    backdrop-filter: blur(1.25rem) saturate(160%);
-    -webkit-backdrop-filter: blur(1.25rem) saturate(160%);
-
-    border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.08);
-
-    box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.15);
 }
 
+@keyframes modal-zoom-in {
 
-/* LOGO */
+    from {
+        transform: scale(0.97);
+    }
 
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    text-decoration: none;
-    color: var(--blanco);
+    to {
+        transform: scale(1);
+    }
+
 }
 
-.logo img {
-    display: block;
-    width: 3.5rem;
-    height: auto;
-    transition: transform 0.4s ease;
+@keyframes state-entry {
+
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
 }
 
-.logo span {
-    font-family: var(--title-font);
-    font-size: 1rem;
-    white-space: nowrap;
+@keyframes rotate-logo {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
 }
 
-.logo:hover img {
-    transform: rotate(-10deg);
+@keyframes loading-dots {
+
+    0%, 100% {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-0.4rem);
+    }
+
 }
 
-
-/* MENÚ DE NAVEGACIÓN */
-
-.nav-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-
-    width: 100%;
-    height: calc(100dvh - 4.5rem);
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 2.5rem;
-
-    background-color: var(--negro);
-    overflow-y: auto;
-
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-1rem);
-
-    transition: opacity 0.35s ease,
-                transform 0.35s ease,
-                visibility 0.35s;
-}
-
-.nav-menu.active {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-.nav-menu a {
-    font-family: var(--title-font);
-    font-size: 1.8rem;
-    color: var(--blanco);
-    text-decoration: none;
-    text-transform: uppercase;
-    position: relative;
-}
-
-body.menu-open {
-    overflow: hidden;
-}
-
-
-/* ANIMACIÓN DE LOS ENLACES */
-
-.nav-menu a::after {
-    content: "";
-    position: absolute;
-    bottom: -0.4rem;
-    left: 0;
-    width: 100%;
-    height: 0.1rem;
-    background-color: var(--blanco);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.3s ease;
-}
-
-.nav-menu a:hover::after,
-.nav-menu a:focus-visible::after {
-    transform: scaleX(1);
-    transform-origin: left;
-}
-
-
-/* MENÚ HAMBURGUESA */
-
-.hamburger {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 0.5rem;
-
-    width: 3rem;
-    height: 3rem;
-
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-
-.hamburger span {
-    width: 1.75rem;
-    height: 0.125rem;
-    background-color: var(--blanco);
-    transition: transform 0.3s ease;
-}
-
-
-/* ANIMACIÓN DEL MENÚ HAMBURGUESA */
-
-.hamburger.active span:first-child {
-    transform: translateY(0.3125rem) rotate(45deg);
-}
-
-.hamburger.active span:last-child {
-    transform: translateY(-0.3125rem) rotate(-45deg);
-}
-
-
-/* RESPONSIVE TABLET */
+/* ==================================================
+   12. TABLET
+   ================================================== */
 
 @media (min-width: 768px) {
+
+    /* NAVEGACIÓN */
 
     .navbar {
         height: 5rem;
@@ -508,12 +2578,319 @@ body.menu-open {
         width: 2rem;
     }
 
+    /* HOME Y CARRUSEL */
+
+    /* INTRO */
+    .intro {
+        padding: 2rem;
+    }
+
+    .intro-logo {
+        top: 2rem;
+        right: 2rem;
+        font-size: 1.2rem;
+    }
+
+    .intro-countdown {
+        font-size: min(9vw, 15dvh);
+        gap: 0.3rem;
+    }
+
+    .intro-message {
+        bottom: 3rem;
+        left: 2.5rem;
+
+        width: calc(100% - 5rem);
+
+        font-size: 2rem;
+    }
+
+    .planet-slider {
+        --planet-size: min(110vw, 105dvh);
+    }
+
+    .planet-title {
+        top: 35%;
+        font-size: 10vw;
+    }
+
+    .planet-swiper .swiper-slide {
+        width: 46%;
+    }
+
+    .planet-controls {
+        width: 78%;
+        top: 54%;
+    }
+
+    .planet-prev,
+    .planet-next {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .planet-prev svg,
+    .planet-next svg {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .discover-button {
+        padding: 1rem 2.5rem;
+        font-size: 1.4rem;
+        border-width: 0.2rem;
+    }
+
+    .planet-info {
+        width: 92%;
+        bottom: 8%;
+        flex-wrap: nowrap;
+    }
+
+    .planet-stat {
+        width: 20%;
+        gap: 0.6rem;
+    }
+
+    .planet-stat dt {
+        font-size: 0.9rem;
+    }
+
+    .planet-stat dd {
+        font-size: 0.9rem;
+    }
+
+    /* PLANETS Y DATOS */
+
+    /* PLANETS */
+   .planets-hero{
+        padding: 6.5rem 3rem 3rem;
+   }
+   .planets-hero::after{
+        height: 22%;
+        min-height: 8.5rem;
+   }
+   .hero-planet-title{
+        font-size: 6rem;
+   }
+   .hero-planet-img{
+     max-width: 36rem;
+     margin-top: -1.8rem;
+   }
+   .hero-planets-intro{
+
+        margin-top: -8rem;
+   }
+   .hero-planet-intro-title{
+        font-size: 1.2rem;
+   }
+   .hero-planet-intro{
+        font-size:0.9rem ;
+        max-width: 90rem;
+   }
+   .planets-about{
+        padding: 6.5rem 3rem 5rem;
+   }
+   .planets-about-top-title{
+        gap: 1.5rem;
+        margin-bottom: 2.25rem;
+   }
+   .planets-about-title{
+        font-size: 2.3rem;
+   }
+   .planets-about-description{
+        font-size: 0.95rem;
+        max-width: 68rem;
+   }
+   .planets-about-showcase{
+        display: grid;
+        grid-template-columns: minmax(18rem, 1.05fr) minmax(20rem, 1.15fr);
+        align-items: center;
+        gap: 1.5rem;
+   }
+   .about-globe-wrap{
+    justify-content: flex-start;
+   }
+   .about-callouts-item{
+     align-items: flex-start;
+     gap: 0.9rem;
+   }
+   .about-globe-img{
+     max-width: 100%;
+   }
+   .about-callouts{
+        gap: 3.75rem;
+   }
+   .about-callouts-line{
+        display: block;
+        width: clamp(6rem, 14vw, 13rem);
+        height: 1px;
+        margin-top: 0.65rem;
+        flex-shrink: 0;
+        background-color: var(--blanco);
+        transform-origin: right center;
+   }
+   .about-callouts > :nth-child(1) .about-callouts-line{
+        transform: translateY(0.35rem) rotate(-13deg);
+   }
+   .about-callouts > :nth-child(2) .about-callouts-line{
+        transform: rotate(0deg);
+   }
+   .about-callouts > :nth-child(3) .about-callouts-line{
+        transform: translateY(-0.35rem)  rotate(13deg);
+   }
+   .about-quote{
+        font-size: 1.65rem;
+        text-align: right;
+        max-width: 40rem;
+        margin: 0 0 1.5rem auto;
+        width: 100%;
+        margin-top: 7rem;
+   }
+   .about-footer-copy{
+        font-size: 0.9rem;
+        max-width: 36rem;
+   }
+
+   .planets-gallery-carrusel{
+    padding: 1.75rem 0;
+   }
+   .planets-gallery-carrusel-track{
+        gap: 1rem;
+        animation-duration: 36s;
+   }
+   .planets-gallery-carrusel-item{
+    width: clamp(15rem, 34vw, 19rem);
+    border-radius: 0.625rem;
+   }
+   .planet-data {
+        margin: 5rem auto;
+    }
+
+    .planet-data-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .planet-data .data-card {
+        min-height: 11rem;
+        padding: 1.25rem;
+        border-radius: 0.4rem;
+    }
+
+    .planet-data .data-card h3 {
+        font-size: 0.9rem;
+    }
+
+    .planet-data .data-value {
+        font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+        gap: 0.4rem;
+    }
+
+    .planet-data .data-unit {
+        font-size: 1rem;
+    }
+
+    /* GALLERY, MODAL Y EXPLORE */
+
+    .gallery-title {
+        font-size: 4.2rem;
+    }
+
+    .gallery-grid,
+    .more-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.75rem;
+    }
+
+    .modal-content {
+        padding: 2rem;
+    }
+
+    /* ESTADOS DE LA API */
+
+    .api-state {
+        min-height: 28rem;
+        padding: 4rem 5%;
+    }
+
+    .state-logo {
+        width: 9rem;
+    }
+
+    .state-illustration {
+        width: 15rem;
+        margin-bottom: 2rem;
+    }
+
+    .state-title {
+        font-size: 1.7rem;
+    }
+
+    .state-description {
+        max-width: 32rem;
+        font-size: 1.1rem;
+    }
+
+    .state-retry {
+        padding: 1rem 2.5rem;
+        font-size: 1rem;
+    }
+
+    /* ABOUT */
+
+    .about-title {
+        font-size: 4.2rem;
+    }
+
+    .about-subtitle {
+        font-size: 1.15rem;
+    }
+
+    .team-heading {
+        font-size: 2.6rem;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem 2.5rem;
+    }
+
+    .team-name {
+        font-size: 1.5rem;
+    }
+
+    /* FOOTER */
+
+    /* FOOTER */
+    #footer{
+        padding: 3rem 2.5rem 2.25rem;
+        width: calc(100% - 4rem);
+        max-width: 90rem;
+        margin: 4rem auto;
+    }
+    .footer-logo{
+        font-size: 4.5rem;
+    }
+    .footer-content{
+        grid-template-columns:1fr 1fr ;
+        align-items: center;
+        gap: 3rem;
+        padding: 3rem 0;
+    }
+    .footer-social-media{
+        justify-content: center;
+        width: 100%;
+    }
 }
 
-
-/* RESPONSIVE DESKTOP */
+/* ==================================================
+   13. ESCRITORIO
+   ================================================== */
 
 @media (min-width: 1024px) {
+
+    /* NAVEGACIÓN */
 
     .navbar {
         height: 6rem;
@@ -554,4 +2931,369 @@ body.menu-open {
         font-size: 0.9rem;
     }
 
+    /* HOME Y CARRUSEL */
+
+    /* INTRO */
+    .intro {
+        padding: 3rem;
+    }
+
+    .intro-logo {
+        top: 2.5rem;
+        right: 3rem;
+        font-size: 1.5rem;
+    }
+
+    .intro-countdown {
+        font-size: min(8vw, 16dvh);
+        gap: 0.4rem;
+    }
+
+    .intro-message {
+        bottom: 4rem;
+        left: 4rem;
+
+        width: calc(100% - 8rem);
+
+        font-size: clamp(2rem, 3.5vw, 4rem);
+        line-height: 1.15;
+    }
+
+    .planet-slider {
+        --planet-size: min(73vw, 120dvh);
+    }
+
+    .planet-title {
+        top: 39%;
+        font-size: min(10vw, 16dvh);
+    }
+
+    .planet-image {
+        top: 45%;
+    }
+
+    .swiper-slide-prev .planet-image {
+        transform:
+            translate(-50%, -50%)
+            translateY(0)
+            scale(0.38)
+            rotate(-20deg)
+            scale(var(--image-scale));
+    }
+
+    .swiper-slide-next .planet-image {
+        transform:
+            translate(-50%, -50%)
+            translateY(0)
+            scale(0.38)
+            rotate(20deg)
+            scale(var(--image-scale));
+    }
+
+    .planet-controls {
+        width: 64%;
+        max-width: 75rem;
+        top: 56%;
+    }
+
+    .planet-prev,
+    .planet-next {
+        width: 5.5rem;
+        height: 5.5rem;
+        border-width: 0.18rem;
+    }
+
+    .planet-prev svg,
+    .planet-next svg {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .discover-button {
+        padding: 1.2rem 3rem;
+        font-size: 1.8rem;
+        border-width: 0.25rem;
+    }
+
+    .planet-info {
+        width: 88%;
+        max-width: 90rem;
+        bottom: 9%;
+    }
+
+    .planet-stat {
+        gap: 0.8rem;
+    }
+
+    .planet-stat dt {
+        font-size: 1.25rem;
+    }
+
+    .planet-stat dd {
+        font-size: 1.1rem;
+    }
+
+    .planet-slider::after {
+        height: 32%;
+    }
+
+    /* PLANETS Y DATOS */
+
+    /* PLANETS */
+
+    .planets-hero{
+        padding: 7rem 3.5rem 3rem;
+    }
+   .planets-hero::after{
+        height: 20%;
+        min-height: 10rem;
+    }
+   .hero-planet-title{
+        font-size:8.9rem;
+    }
+   .hero-planet-img{
+     max-width: 46rem;
+     margin-top: -2.8rem;
+    }
+   .hero-planets-intro{
+       margin-top: -10.5rem;
+    }
+   .hero-planet-into-title{
+        font-size: 1.8rem;
+    }
+   .hero-planet-intro{
+        font-size:1rem ;
+        max-width: 130rem;
+    }
+    .planets-about{
+        padding: 7.5rem 4rem 5.5rem;
+    }
+    .planets-about-top-title{
+        gap: 2rem;
+        margin-bottom: 3.75rem;
+    }
+    .planets-about-title{
+        font-size: 2.9rem;
+    }
+   .planets-about-description{
+        font-size: 1rem;
+        line-height: 1.75;
+        max-width: 73rem;
+        margin-bottom: 6rem;
+   }
+   .planets-about-showcase{
+        position: relative;
+        grid-template-columns: minmax(22rem, 1.05fr) minmax(24rem, 1.15fr);
+        align-items: center;
+        gap: 2rem;
+   }
+   .about-globe-img{
+        max-width: 37rem;
+   }
+   .about-callouts{
+     gap: 5rem;
+   }
+   .about-callouts-item{
+        position: relative;
+        gap: 1.25rem;
+   }
+   .about-callouts-line{
+        display: block;
+        width: clamp(10rem, 16vw, 17rem);
+        height: 1px;
+        margin-top: 0.7rem;
+        flex-shrink: 0;
+        transform-origin: right center;
+    }
+    .about-callouts-title{
+        font-size: 1.08rem;
+    }
+    .about-callouts-text{
+        font-size: 0.92rem;
+        max-width: 28rem;
+    }
+    .about-quote{
+        font-size: 2.2rem;
+        max-width: 80rem;
+        margin: 0 0 1.5rem auto;
+        margin-top: 10rem;
+
+    }
+    .about-footer-copy{
+        font-size: 1rem;
+        max-width: 60rem;
+    }
+    .planets-gallery-carrusel{
+        padding: 2.25rem 0;
+    }
+    .planets-gallery-carrusel-track{
+        gap: 1.25rem;
+        animation-duration: 42s;
+    }
+    .planets-gallery-carrusel-item{
+        width: clamp(17rem, 24vw, 22.5rem);
+    }
+
+    .planet-data {
+        margin: 7rem auto;
+    }
+
+    .planet-data-grid {
+        gap: 1.5rem;
+    }
+
+    .planet-data .data-card {
+        min-height: 15rem;
+        padding: 1.75rem;
+        border-radius: 0.5rem;
+    }
+
+    .planet-data .data-card h3 {
+        font-size: 1.1rem;
+    }
+
+    .planet-data .data-value {
+        font-size: clamp(2rem, 3.2vw, 3.5rem);
+        gap: 0.5rem;
+    }
+
+    .planet-data .data-unit {
+        font-size: 1.3rem;
+    }
+
+    /* GALLERY, MODAL Y EXPLORE */
+
+    .gallery-main {
+        padding: 4rem 5% 5rem;
+    }
+
+    .gallery-title {
+        font-size: 5.5rem;
+    }
+
+    .gallery-grid,
+    .more-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+
+    .modal-body {
+        grid-template-columns: 1.2fr 1fr;
+        align-items: start;
+        gap: 2rem;
+    }
+
+    /* ESTADOS DE LA API */
+
+    .api-state {
+        min-height: 32rem;
+        padding: 5rem 5%;
+    }
+
+    .state-logo {
+        width: 11rem;
+    }
+
+    .state-illustration {
+        width: 18rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .state-title {
+        font-size: 2.2rem;
+    }
+
+    .state-description {
+        font-size: 1.2rem;
+    }
+
+    .state-retry {
+        padding: 1.1rem 3rem;
+        font-size: 1.1rem;
+    }
+
+    /* ABOUT */
+
+    .about-main {
+        padding: 4rem 5% 5rem;
+        gap: 7rem;
+    }
+
+    .about-title {
+        font-size: 5.5rem;
+    }
+
+    .about-split {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 4rem;
+    }
+
+    .about-split-reverse {
+        grid-template-columns: 0.9fr 1.1fr;
+    }
+
+    .about-split-reverse .satellite-box {
+        order: 1;
+    }
+
+    .about-split-reverse .story-timeline {
+        order: 2;
+    }
+
+    .satellite-img {
+        max-width: 30rem;
+    }
+
+    .timeline-item h2,
+    .story-item h2 {
+        font-size: 1.35rem;
+    }
+
+    .timeline-item p,
+    .story-item p {
+        font-size: 1.05rem;
+    }
+
+    .team-grid {
+        gap: 4rem 3.5rem;
+    }
+
+    .team-name {
+        font-size: 1.75rem;
+    }
+
+    /* FOOTER */
+
+    .footer-logo{
+        font-size:6.3rem;
+    }
+    .footer-newsletter{
+        max-width: 38rem;
+    }
+    .newsletter-intro{
+        font-size: 1.15rem;
+    }
+    .newsletter-group-input input{
+        font-size: 1.1rem;
+        padding: 1.15rem 1.4rem;
+    }
+    .newsletter-btn{
+        padding: 0 2rem;
+        font-size: 1.05rem;
+    }
+    .newsletter-privacy{
+        font-size: 1rem;
+    }
+    .footer-social-media{
+        gap: 1.75rem;
+    }
+    .social-media-link{
+        width: 3.35rem;
+        height: 3.35rem;
+        font-size: 1.45rem;
+    }
+    .footer-bottom{
+        padding-top: 2rem;
+        font-size: 1.05rem;
+    }
 }

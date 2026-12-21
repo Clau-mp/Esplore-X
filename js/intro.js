@@ -260,13 +260,13 @@
     }, 0.7);
 
 
-    /* MENSAJE DE DESPEGUE */
+        /* MENSAJE DE DESPEGUE */
 
     animation.call(function () {
 
         message.textContent = "LIFT OFF.";
 
-    }, [], 2.7);
+    }, [], 3.7);
 
 
     /* DESAPARICIÓN DE LOS TEXTOS */
@@ -277,7 +277,7 @@
         duration: 0.3,
         ease: "power2.in"
 
-    }, 3);
+    }, 4);
 
 
     /* EXPANSIÓN DEL MARCO */
@@ -289,7 +289,7 @@
         duration: 0.5,
         ease: "power3.in"
 
-    }, 3);
+    }, 4);
 
 
     /* APARICIÓN DEL FONDO ESTRELLADO */
@@ -300,7 +300,7 @@
         duration: 0.7,
         ease: "power2.inOut"
 
-    }, 3.2);
+    }, 4.2);
 
 
     /* ENTRADA DE LOS PLANETAS */
@@ -312,7 +312,7 @@
         duration: 0.8,
         ease: "power3.out"
 
-    }, 3.6);
+    }, 4.6);
 
 
     /* APARICIÓN DEL NOMBRE DEL PLANETA */
@@ -323,7 +323,7 @@
         duration: 0.5,
         ease: "power2.out"
 
-    }, 3.7);
+    }, 4.7);
 
 
     /* ENTRADA DE LA NAVBAR */
@@ -335,7 +335,7 @@
         duration: 0.5,
         ease: "power2.out"
 
-    }, 3.8);
+    }, 4.8);
 
 
     /* APARICIÓN DE LOS CONTROLES */
@@ -346,7 +346,7 @@
         duration: 0.4,
         ease: "power2.out"
 
-    }, 3.9);
+    }, 4.9);
 
 
     /* APARICIÓN DE LOS DATOS CIENTÍFICOS */
@@ -357,6 +357,6 @@
         duration: 0.4,
         ease: "power2.out"
 
-    }, 4);
+    }, 5);
 
 })();

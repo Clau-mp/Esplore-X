@@ -11,12 +11,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/mario.css">
-    <link rel="stylesheet" href="css/pablo.css">
-    <link rel="stylesheet" href="css/alba.css">
 
 </head>
-<body>
+
+<body class="game-page">
     <header class="navbar">
 
         <a href="index.html" class="logo">
@@ -93,9 +91,17 @@
             </section>
 
             <section id="question-trivial">
-                <div class="progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress"
+                    role="progressbar"
+                    aria-label="Quiz progress"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0">
+
                     <div class="progress-bar"></div>
+
                 </div>
+
                 <div id="subtitle-question-trivial">
                     <div id="category-question-trivial">
                         <p>Space</p>
@@ -105,19 +111,61 @@
                     </div>
                 </div>
                 <h2 id="promt-question-trivial">Loading questions...</h2>
+
+
                 <div id="options-question-trivial">
+
+                    <!-- RESPUESTA A -->
+
                     <button class="choice-question-trivial" type="button" disabled>
-                        <span><p class="option-letter">A</p></span><span class="option-text"></span>
+
+                        <span>
+                            <span class="option-letter">A</span>
+                        </span>
+
+                        <span class="option-text"></span>
+
                     </button>
+
+
+                    <!-- RESPUESTA B -->
+
                     <button class="choice-question-trivial" type="button" disabled>
-                        <span><p class="option-letter">B</p></span><span class="option-text"></span>
+
+                        <span>
+                            <span class="option-letter">B</span>
+                        </span>
+
+                        <span class="option-text"></span>
+
                     </button>
+
+
+                    <!-- RESPUESTA C -->
+
                     <button class="choice-question-trivial" type="button" disabled>
-                        <span><p class="option-letter">C</p></span><span class="option-text"></span>
+
+                        <span>
+                            <span class="option-letter">C</span>
+                        </span>
+
+                        <span class="option-text"></span>
+
                     </button>
+
+
+                    <!-- RESPUESTA D -->
+
                     <button class="choice-question-trivial" type="button" disabled>
-                        <span><p class="option-letter">D</p></span><span class="option-text"></span>
+
+                        <span>
+                            <span class="option-letter">D</span>
+                        </span>
+
+                        <span class="option-text"></span>
+
                     </button>
+
                 </div>
                 <div id="answer-question-trivial" aria-live="polite">
                     <div id="clar-answer-question-trivial">
@@ -125,7 +173,7 @@
                         <p id="explanation"></p>
                     </div>
                     <button id="next-question" type="button">
-                        <p>Next -></p> 
+                        <span>Next →</span>
                     </button>
                 </div>
             </section>
@@ -140,7 +188,7 @@
                 </div>
 
                 <div class="more-grid">
-                    <a href="index.html" class="more-card" data-aos="fade-up">
+                    <a href="index.html?skipIntro=true" class="more-card" data-aos="fade-up">
                         <img src="media/img/planets.jpg" alt="Explore Planets">
                         <div class="more-card-overlay">
                             <h3>PLANETS</h3>
@@ -162,26 +210,6 @@
                     </a>
                 </div>
             </section>
-
-        <div id="image-modal" class="modal" aria-hidden="true">
-            <div class="modal-backdrop"></div>
-            <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-                <button type="button" id="modal-close" class="modal-close" aria-label="Close modal">&times;</button>
-                <div class="modal-body">
-                    <div class="modal-image-wrapper">
-                        <img id="modal-img" src="" alt="">
-                    </div>
-                    <div class="modal-info">
-                        <h2 id="modal-title"></h2>
-                        <p id="modal-description"></p>
-                        <ul class="modal-meta">
-                            <li><strong>Author / Agency:</strong> <span id="modal-artist"></span></li>
-                            <li><strong>License:</strong> <span id="modal-license"></span></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
         
     </main>
 
@@ -215,11 +243,18 @@
         </div>
     </footer>
     
+    <!-- JQUERY -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- AOS -->
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- TYPED -->
     <script src="https://cdn.jsdelivr.net/npm/typed.js@3.0.0/dist/typed.umd.js"></script>
+
+    <!-- JAVASCRIPT -->
     <script src="js/navbar.js"></script>
-    <script src="js/alba.js"></script>
-    <script src="js/mario.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/footer.js"></script>
 </body>
 </html>
