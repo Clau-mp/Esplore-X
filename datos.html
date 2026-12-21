@@ -3,9 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>ESPLORE-X | Planet Data</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/datos.css">
 </head>
-<body>
-    
+
+<body class="data-page">
+
+    <main>
+
+        <!-- DATOS DEL PLANETA -->
+
+        <section class="planet-data" aria-label="Planet data">
+
+            <div class="planet-data-grid">
+
+                <!-- RADIO -->
+
+                <div class="data-card">
+
+                    <h3>Radius</h3>
+
+                    <p class="data-value">
+                        <span id="data-radius"></span>
+                        <span class="data-unit">KM</span>
+                    </p>
+
+                </div>
+
+
+                <!-- GRAVEDAD -->
+
+                <div class="data-card">
+
+                    <h3>Gravity</h3>
+
+                    <p class="data-value">
+                        <span id="data-gravity"></span>
+                        <span class="data-unit">M/S²</span>
+                    </p>
+
+                </div>
+
+
+                <!-- TEMPERATURA -->
+
+                <div class="data-card">
+
+                    <h3>Temperature</h3>
+
+                    <p class="data-value">
+                        <span id="data-temperature"></span>
+                        <span class="data-unit">°C</span>
+                    </p>
+
+                </div>
+
+
+                <!-- PERIODO ORBITAL -->
+
+                <div class="data-card">
+
+                    <h3>Orbital period</h3>
+
+                    <p class="data-value">
+                        <span id="data-orbit"></span>
+                        <span class="data-unit" id="data-orbit-unit"></span>
+                    </p>
+
+                </div>
+
+
+                <!-- LUNAS -->
+
+                <div class="data-card">
+
+                    <h3>Moons</h3>
+
+                    <p class="data-value">
+                        <span id="data-moons"></span>
+                    </p>
+
+                </div>
+
+
+                <!-- POSICIÓN DESDE EL SOL -->
+
+                <div class="data-card">
+
+                    <h3>Order from the Sun</h3>
+
+                    <p class="data-value">
+                        <span id="data-position"></span>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/datos.js"></script>
+
 </body>
 </html>
